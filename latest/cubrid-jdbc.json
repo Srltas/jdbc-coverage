@@ -1,7 +1,7 @@
 {
   "driverName" : "CUBRID JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/cubrid-jdbc/src/jdbc",
-  "analyzedAt" : "2026-11-28T02:32:14.290807207Z",
+  "analyzedAt" : "2026-11-29T01:05:33.584735900Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDriver",
@@ -2768,7 +2768,7 @@
         "displayName" : "CallableStatement.getBigDecimal(String)",
         "matchKey" : "getBigDecimal(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2781,7 +2781,7 @@
         "displayName" : "CallableStatement.getBlob(String)",
         "matchKey" : "getBlob(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2794,7 +2794,7 @@
         "displayName" : "CallableStatement.getBoolean(String)",
         "matchKey" : "getBoolean(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2807,7 +2807,7 @@
         "displayName" : "CallableStatement.getByte(String)",
         "matchKey" : "getByte(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2820,7 +2820,7 @@
         "displayName" : "CallableStatement.getBytes(String)",
         "matchKey" : "getBytes(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2833,7 +2833,7 @@
         "displayName" : "CallableStatement.getClob(String)",
         "matchKey" : "getClob(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2846,7 +2846,7 @@
         "displayName" : "CallableStatement.getDate(String)",
         "matchKey" : "getDate(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2859,7 +2859,7 @@
         "displayName" : "CallableStatement.getDate(String, Calendar)",
         "matchKey" : "getDate(String,Calendar)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2872,7 +2872,7 @@
         "displayName" : "CallableStatement.getDouble(String)",
         "matchKey" : "getDouble(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2885,7 +2885,7 @@
         "displayName" : "CallableStatement.getFloat(String)",
         "matchKey" : "getFloat(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2898,7 +2898,7 @@
         "displayName" : "CallableStatement.getInt(String)",
         "matchKey" : "getInt(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2911,7 +2911,7 @@
         "displayName" : "CallableStatement.getLong(String)",
         "matchKey" : "getLong(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2924,7 +2924,7 @@
         "displayName" : "CallableStatement.getObject(String)",
         "matchKey" : "getObject(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2963,7 +2963,7 @@
         "displayName" : "CallableStatement.getShort(String)",
         "matchKey" : "getShort(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2976,7 +2976,7 @@
         "displayName" : "CallableStatement.getString(String)",
         "matchKey" : "getString(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -2989,7 +2989,7 @@
         "displayName" : "CallableStatement.getTime(String)",
         "matchKey" : "getTime(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3002,7 +3002,7 @@
         "displayName" : "CallableStatement.getTime(String, Calendar)",
         "matchKey" : "getTime(String,Calendar)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3015,7 +3015,7 @@
         "displayName" : "CallableStatement.getTimestamp(String)",
         "matchKey" : "getTimestamp(String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3028,7 +3028,7 @@
         "displayName" : "CallableStatement.getTimestamp(String, Calendar)",
         "matchKey" : "getTimestamp(String,Calendar)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3067,7 +3067,7 @@
         "displayName" : "CallableStatement.registerOutParameter(String, int)",
         "matchKey" : "registerOutParameter(String,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3080,7 +3080,7 @@
         "displayName" : "CallableStatement.registerOutParameter(String, int, int)",
         "matchKey" : "registerOutParameter(String,int,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3093,7 +3093,7 @@
         "displayName" : "CallableStatement.registerOutParameter(String, int, String)",
         "matchKey" : "registerOutParameter(String,int,String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3106,7 +3106,7 @@
         "displayName" : "CallableStatement.setAsciiStream(String, InputStream, int)",
         "matchKey" : "setAsciiStream(String,InputStream,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3119,7 +3119,7 @@
         "displayName" : "CallableStatement.setBigDecimal(String, BigDecimal)",
         "matchKey" : "setBigDecimal(String,BigDecimal)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3132,7 +3132,7 @@
         "displayName" : "CallableStatement.setBinaryStream(String, InputStream, int)",
         "matchKey" : "setBinaryStream(String,InputStream,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3145,7 +3145,7 @@
         "displayName" : "CallableStatement.setBoolean(String, boolean)",
         "matchKey" : "setBoolean(String,boolean)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3158,7 +3158,7 @@
         "displayName" : "CallableStatement.setByte(String, byte)",
         "matchKey" : "setByte(String,byte)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3171,7 +3171,7 @@
         "displayName" : "CallableStatement.setBytes(String, byte[])",
         "matchKey" : "setBytes(String,byte[])"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3184,7 +3184,7 @@
         "displayName" : "CallableStatement.setCharacterStream(String, Reader, int)",
         "matchKey" : "setCharacterStream(String,Reader,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3197,7 +3197,7 @@
         "displayName" : "CallableStatement.setDate(String, Date)",
         "matchKey" : "setDate(String,Date)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3210,7 +3210,7 @@
         "displayName" : "CallableStatement.setDate(String, Date, Calendar)",
         "matchKey" : "setDate(String,Date,Calendar)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3223,7 +3223,7 @@
         "displayName" : "CallableStatement.setDouble(String, double)",
         "matchKey" : "setDouble(String,double)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3236,7 +3236,7 @@
         "displayName" : "CallableStatement.setFloat(String, float)",
         "matchKey" : "setFloat(String,float)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3249,7 +3249,7 @@
         "displayName" : "CallableStatement.setInt(String, int)",
         "matchKey" : "setInt(String,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3262,7 +3262,7 @@
         "displayName" : "CallableStatement.setLong(String, long)",
         "matchKey" : "setLong(String,long)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3275,7 +3275,7 @@
         "displayName" : "CallableStatement.setNull(String, int)",
         "matchKey" : "setNull(String,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3288,7 +3288,7 @@
         "displayName" : "CallableStatement.setNull(String, int, String)",
         "matchKey" : "setNull(String,int,String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3301,7 +3301,7 @@
         "displayName" : "CallableStatement.setObject(String, Object)",
         "matchKey" : "setObject(String,Object)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3314,7 +3314,7 @@
         "displayName" : "CallableStatement.setObject(String, Object, int)",
         "matchKey" : "setObject(String,Object,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3327,7 +3327,7 @@
         "displayName" : "CallableStatement.setObject(String, Object, int, int)",
         "matchKey" : "setObject(String,Object,int,int)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3340,7 +3340,7 @@
         "displayName" : "CallableStatement.setShort(String, short)",
         "matchKey" : "setShort(String,short)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3353,7 +3353,7 @@
         "displayName" : "CallableStatement.setString(String, String)",
         "matchKey" : "setString(String,String)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3366,7 +3366,7 @@
         "displayName" : "CallableStatement.setTime(String, Time)",
         "matchKey" : "setTime(String,Time)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3379,7 +3379,7 @@
         "displayName" : "CallableStatement.setTime(String, Time, Calendar)",
         "matchKey" : "setTime(String,Time,Calendar)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3392,7 +3392,7 @@
         "displayName" : "CallableStatement.setTimestamp(String, Timestamp)",
         "matchKey" : "setTimestamp(String,Timestamp)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3405,7 +3405,7 @@
         "displayName" : "CallableStatement.setTimestamp(String, Timestamp, Calendar)",
         "matchKey" : "setTimestamp(String,Timestamp,Calendar)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3639,7 +3639,7 @@
         "displayName" : "CallableStatement.setBlob(String, Blob)",
         "matchKey" : "setBlob(String,Blob)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3652,7 +3652,7 @@
         "displayName" : "CallableStatement.setBlob(String, InputStream)",
         "matchKey" : "setBlob(String,InputStream)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3665,7 +3665,7 @@
         "displayName" : "CallableStatement.setBlob(String, InputStream, long)",
         "matchKey" : "setBlob(String,InputStream,long)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3704,7 +3704,7 @@
         "displayName" : "CallableStatement.setClob(String, Clob)",
         "matchKey" : "setClob(String,Clob)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3717,7 +3717,7 @@
         "displayName" : "CallableStatement.setClob(String, Reader)",
         "matchKey" : "setClob(String,Reader)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3730,7 +3730,7 @@
         "displayName" : "CallableStatement.setClob(String, Reader, long)",
         "matchKey" : "setClob(String,Reader,long)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3860,7 +3860,7 @@
         "displayName" : "CallableStatement.getObject(String, Class)",
         "matchKey" : "getObject(String,Class)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3886,7 +3886,7 @@
         "displayName" : "CallableStatement.registerOutParameter(String, SQLType)",
         "matchKey" : "registerOutParameter(String,SQLType)"
       },
-      "status" : "NOT_FOUND",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3925,7 +3925,7 @@
         "displayName" : "CallableStatement.registerOutParameter(String, SQLType, int)",
         "matchKey" : "registerOutParameter(String,SQLType,int)"
       },
-      "status" : "NOT_FOUND",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3938,7 +3938,7 @@
         "displayName" : "CallableStatement.registerOutParameter(String, SQLType, String)",
         "matchKey" : "registerOutParameter(String,SQLType,String)"
       },
-      "status" : "NOT_FOUND",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3951,7 +3951,7 @@
         "displayName" : "CallableStatement.setObject(String, Object, SQLType)",
         "matchKey" : "setObject(String,Object,SQLType)"
       },
-      "status" : "NOT_FOUND",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     }, {
@@ -3964,15 +3964,15 @@
         "displayName" : "CallableStatement.setObject(String, Object, SQLType, int)",
         "matchKey" : "setObject(String,Object,SQLType,int)"
       },
-      "status" : "NOT_FOUND",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
       "sourceLocation" : null
     } ],
     "total" : 121,
-    "implemented" : 27,
-    "stub" : 89,
-    "notFound" : 5,
-    "coveragePercent" : 22.31404958677686
+    "implemented" : 85,
+    "stub" : 36,
+    "notFound" : 0,
+    "coveragePercent" : 70.24793388429752
   }, {
     "interfaceName" : "java.sql.ResultSet",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDResultSet",
@@ -11869,20 +11869,20 @@
   "profileUsed" : "cubrid",
   "specVersion" : "spec-2",
   "toolVersion" : "2.0.0",
-  "sourceCommit" : "6e7d4237cc726010f304819e13d83d86d9f647be",
+  "sourceCommit" : "75451af4fbdeedb7bd59ff592566d12cccc18716",
   "totalMethods" : 816,
-  "totalImplemented" : 387,
-  "totalStub" : 333,
-  "totalNotFound" : 96,
-  "overallCoveragePercent" : 47.42647058823529,
+  "totalImplemented" : 445,
+  "totalStub" : 280,
+  "totalNotFound" : 91,
+  "overallCoveragePercent" : 54.53431372549019,
   "groupBreakdown" : {
     "MAIN" : {
       "group" : "MAIN",
       "total" : 816,
-      "implemented" : 387,
-      "stub" : 333,
-      "notFound" : 96,
-      "coveragePercent" : 47.42647058823529
+      "implemented" : 445,
+      "stub" : 280,
+      "notFound" : 91,
+      "coveragePercent" : 54.53431372549019
     },
     "PERIPHERAL" : {
       "group" : "PERIPHERAL",
@@ -11918,31 +11918,31 @@
     },
     "V3_0" : {
       "total" : 144,
-      "implemented" : 61,
-      "stub" : 71,
+      "implemented" : 107,
+      "stub" : 25,
       "notFound" : 12,
-      "coveragePercent" : 42.36111111111111
+      "coveragePercent" : 74.30555555555556
     },
     "V4_0" : {
       "total" : 145,
-      "implemented" : 23,
-      "stub" : 108,
+      "implemented" : 29,
+      "stub" : 102,
       "notFound" : 14,
-      "coveragePercent" : 15.862068965517242
+      "coveragePercent" : 20.0
     },
     "V4_1" : {
       "total" : 15,
-      "implemented" : 7,
-      "stub" : 8,
+      "implemented" : 8,
+      "stub" : 7,
       "notFound" : 0,
-      "coveragePercent" : 46.666666666666664
+      "coveragePercent" : 53.333333333333336
     },
     "V4_2" : {
       "total" : 25,
-      "implemented" : 9,
+      "implemented" : 14,
       "stub" : 0,
-      "notFound" : 16,
-      "coveragePercent" : 36.0
+      "notFound" : 11,
+      "coveragePercent" : 56.00000000000001
     },
     "V4_3" : {
       "total" : 32,
@@ -11960,11 +11960,11 @@
     }
   },
   "statusDistribution" : {
-    "Fully Implemented" : 352,
+    "Fully Implemented" : 390,
     "Returns Default" : 129,
-    "Throws Unsupported" : 204,
-    "Delegates" : 35,
-    "Not Found" : 96
+    "Throws Unsupported" : 151,
+    "Delegates" : 55,
+    "Not Found" : 91
   },
   "cumulativeCoverage" : [ {
     "version" : "V1_0",
@@ -11979,32 +11979,32 @@
   }, {
     "version" : "V3_0",
     "total" : 591,
-    "implemented" : 348,
-    "coveragePercent" : 58.88324873096447
+    "implemented" : 394,
+    "coveragePercent" : 66.66666666666666
   }, {
     "version" : "V4_0",
     "total" : 736,
-    "implemented" : 371,
-    "coveragePercent" : 50.40760869565217
+    "implemented" : 423,
+    "coveragePercent" : 57.472826086956516
   }, {
     "version" : "V4_1",
     "total" : 751,
-    "implemented" : 378,
-    "coveragePercent" : 50.33288948069241
+    "implemented" : 431,
+    "coveragePercent" : 57.39014647137151
   }, {
     "version" : "V4_2",
     "total" : 776,
-    "implemented" : 387,
-    "coveragePercent" : 49.871134020618555
+    "implemented" : 445,
+    "coveragePercent" : 57.345360824742265
   }, {
     "version" : "V4_3",
     "total" : 808,
-    "implemented" : 387,
-    "coveragePercent" : 47.896039603960396
+    "implemented" : 445,
+    "coveragePercent" : 55.07425742574258
   }, {
     "version" : "V4_5",
     "total" : 816,
-    "implemented" : 387,
-    "coveragePercent" : 47.42647058823529
+    "implemented" : 445,
+    "coveragePercent" : 54.53431372549019
   } ]
 }
