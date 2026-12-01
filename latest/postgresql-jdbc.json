@@ -1,7 +1,7 @@
 {
   "driverName" : "PostgreSQL JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/pgjdbc/pgjdbc/src/main/java",
-  "analyzedAt" : "2026-11-30T01:52:24.565424388Z",
+  "analyzedAt" : "2026-12-01T09:18:50.725211370Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "org.postgresql.Driver",
@@ -11869,7 +11869,7 @@
   "profileUsed" : "pgjdbc",
   "specVersion" : "spec-2",
   "toolVersion" : "2.0.0",
-  "sourceCommit" : "b45b0db8c9c7a2653839389ea11bc2879518e8fa",
+  "sourceCommit" : "30146e33c87f03010d279a0dce3b3ca604e57b59",
   "totalMethods" : 816,
   "totalImplemented" : 468,
   "totalStub" : 297,
