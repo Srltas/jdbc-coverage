@@ -1,7 +1,7 @@
 {
   "driverName" : "CUBRID JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/cubrid-jdbc/src/jdbc",
-  "analyzedAt" : "2026-12-09T04:37:17.462682797Z",
+  "analyzedAt" : "2026-12-10T08:45:10.017380983Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDriver",
@@ -9526,7 +9526,7 @@
         "displayName" : "Clob.setString(long, String)",
         "matchKey" : "setString(long,String)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "DELEGATES",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDClob",
       "sourceLocation" : null
     }, {
@@ -10076,7 +10076,7 @@
     "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.Wrapper",
-    "implementingClass" : "cubrid.jdbc.driver.CUBRIDResultSetWithoutQuery",
+    "implementingClass" : "cubrid.jdbc.lb.LoadBalanceConnection",
     "methods" : [ {
       "specMethod" : {
         "interfaceName" : "java.sql.Wrapper",
@@ -10088,7 +10088,7 @@
         "matchKey" : "isWrapperFor(Class)"
       },
       "status" : "FULLY_IMPLEMENTED",
-      "implementingClass" : "cubrid.jdbc.driver.CUBRIDResultSetWithoutQuery",
+      "implementingClass" : "cubrid.jdbc.lb.LoadBalanceConnection",
       "sourceLocation" : null
     }, {
       "specMethod" : {
@@ -10101,7 +10101,7 @@
         "matchKey" : "unwrap(Class)"
       },
       "status" : "FULLY_IMPLEMENTED",
-      "implementingClass" : "cubrid.jdbc.driver.CUBRIDResultSetWithoutQuery",
+      "implementingClass" : "cubrid.jdbc.lb.LoadBalanceConnection",
       "sourceLocation" : null
     } ],
     "total" : 2,
@@ -11869,7 +11869,7 @@
   "profileUsed" : "cubrid",
   "specVersion" : "spec-2",
   "toolVersion" : "2.0.0",
-  "sourceCommit" : "a6b9bf918a5d6f81b8c78aff6cd834fdd79aca4c",
+  "sourceCommit" : "dd28a5862c1459270830ffdec92cf67854d0d5cf",
   "totalMethods" : 816,
   "totalImplemented" : 445,
   "totalStub" : 280,
@@ -11960,10 +11960,10 @@
     }
   },
   "statusDistribution" : {
-    "Fully Implemented" : 390,
+    "Fully Implemented" : 389,
     "Returns Default" : 129,
     "Throws Unsupported" : 151,
-    "Delegates" : 55,
+    "Delegates" : 56,
     "Not Found" : 91
   },
   "cumulativeCoverage" : [ {
