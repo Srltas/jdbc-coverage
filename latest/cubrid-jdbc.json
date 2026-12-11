@@ -1,7 +1,7 @@
 {
   "driverName" : "CUBRID JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/cubrid-jdbc/src/jdbc",
-  "analyzedAt" : "2026-12-10T08:45:10.017380983Z",
+  "analyzedAt" : "2026-12-11T10:01:42.574346359Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDriver",
@@ -726,7 +726,7 @@
         "displayName" : "Connection.abort(Executor)",
         "matchKey" : "abort(Executor)"
       },
-      "status" : "THROWS_UNSUPPORTED",
+      "status" : "FULLY_IMPLEMENTED",
       "implementingClass" : "cubrid.jdbc.driver.CUBRIDConnection",
       "sourceLocation" : null
     }, {
@@ -913,10 +913,10 @@
       "sourceLocation" : null
     } ],
     "total" : 62,
-    "implemented" : 36,
-    "stub" : 16,
+    "implemented" : 37,
+    "stub" : 15,
     "notFound" : 10,
-    "coveragePercent" : 58.06451612903226
+    "coveragePercent" : 59.67741935483871
   }, {
     "interfaceName" : "java.sql.Statement",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDStatement",
@@ -11869,20 +11869,20 @@
   "profileUsed" : "cubrid",
   "specVersion" : "spec-2",
   "toolVersion" : "2.0.0",
-  "sourceCommit" : "dd28a5862c1459270830ffdec92cf67854d0d5cf",
+  "sourceCommit" : "203fcde415ac2b7a458ce877b0efda5a895e539f",
   "totalMethods" : 816,
-  "totalImplemented" : 445,
-  "totalStub" : 280,
+  "totalImplemented" : 446,
+  "totalStub" : 279,
   "totalNotFound" : 91,
-  "overallCoveragePercent" : 54.53431372549019,
+  "overallCoveragePercent" : 54.65686274509803,
   "groupBreakdown" : {
     "MAIN" : {
       "group" : "MAIN",
       "total" : 816,
-      "implemented" : 445,
-      "stub" : 280,
+      "implemented" : 446,
+      "stub" : 279,
       "notFound" : 91,
-      "coveragePercent" : 54.53431372549019
+      "coveragePercent" : 54.65686274509803
     },
     "PERIPHERAL" : {
       "group" : "PERIPHERAL",
@@ -11932,10 +11932,10 @@
     },
     "V4_1" : {
       "total" : 15,
-      "implemented" : 8,
-      "stub" : 7,
+      "implemented" : 9,
+      "stub" : 6,
       "notFound" : 0,
-      "coveragePercent" : 53.333333333333336
+      "coveragePercent" : 60.0
     },
     "V4_2" : {
       "total" : 25,
@@ -11960,9 +11960,9 @@
     }
   },
   "statusDistribution" : {
-    "Fully Implemented" : 389,
+    "Fully Implemented" : 390,
     "Returns Default" : 129,
-    "Throws Unsupported" : 151,
+    "Throws Unsupported" : 150,
     "Delegates" : 56,
     "Not Found" : 91
   },
@@ -11989,22 +11989,22 @@
   }, {
     "version" : "V4_1",
     "total" : 751,
-    "implemented" : 431,
-    "coveragePercent" : 57.39014647137151
+    "implemented" : 432,
+    "coveragePercent" : 57.52330226364847
   }, {
     "version" : "V4_2",
     "total" : 776,
-    "implemented" : 445,
-    "coveragePercent" : 57.345360824742265
+    "implemented" : 446,
+    "coveragePercent" : 57.47422680412371
   }, {
     "version" : "V4_3",
     "total" : 808,
-    "implemented" : 445,
-    "coveragePercent" : 55.07425742574258
+    "implemented" : 446,
+    "coveragePercent" : 55.1980198019802
   }, {
     "version" : "V4_5",
     "total" : 816,
-    "implemented" : 445,
-    "coveragePercent" : 54.53431372549019
+    "implemented" : 446,
+    "coveragePercent" : 54.65686274509803
   } ]
 }
