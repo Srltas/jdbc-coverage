@@ -221,6 +221,24 @@ class ImplementationDetectorSpec3Test {
     }
 
     @Test
+    fun `every bundled JDK default declaration has its spec method's match key`() {
+        // Given
+        val defaults = SPEC.values.filter { it.jdkDefault != null }
+
+        // When: parse each declaration as the detector does and rebuild its match key
+        val mismatched = defaults.filter { spec ->
+            val method = StaticJavaParser.parse("interface JdkDefault {\n${spec.jdkDefault}}")
+                .findAll(MethodDeclaration::class.java).single()
+            val params = method.parameters.joinToString(",") { it.type.asString().substringBefore('<') }
+            "${method.nameAsString}($params)" != spec.matchKey
+        }
+
+        // Then
+        assertThat(defaults).hasSize(50)
+        assertThat(mismatched.map { it.displayName }).isEmpty()
+    }
+
+    @Test
     fun `a driver override or inherited method wins over the JDK declaration`() {
         // Given
         val entry = entryClassOf(
