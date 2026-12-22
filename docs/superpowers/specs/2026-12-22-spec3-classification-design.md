@@ -1,7 +1,7 @@
 # spec-3 분류 개편 설계
 
 - **작성일**: 2026-12-22
-- **상태**: 설계 확정, 구현 전
+- **상태**: 구현 완료 (`spec-3` 브랜치, 구현 계획 `docs/superpowers/plans/2026-12-22-spec3-classification.md`)
 - **요청**: CUBRID JDBC 4.2 추적 도구(jdbc-verification/docs/jdbc42, 이하 추적 도구)를 맡은 root 세션. 추적 도구는 이 도구의 gh-pages 결과(`latest/cubrid-jdbc.json`)를 읽어 항목별 진행을 보여 주려고 한다.
 - **근거 자료**: `docs/audit/`. CUBRID ab164c88의 889개 메서드를 전수 감사한 결과다.
 - **이전 설계**: `docs/superpowers/specs/2026-07-05-jdbc-checker-simplification-design.md`
