@@ -1,7 +1,7 @@
 # 대시보드 Method map 설계
 
 - **작성일**: 2026-12-22
-- **상태**: 사용자 승인 (`method-map` 브랜치에서 구현)
+- **상태**: 구현 완료 (`method-map` 브랜치)
 - **이전 설계**: `docs/superpowers/specs/2026-07-05-jdbc-checker-simplification-design.md`의 대시보드 절, `docs/superpowers/specs/2026-12-22-spec3-classification-design.md` 7장
 
 ## 1. 배경

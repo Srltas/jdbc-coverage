@@ -77,6 +77,9 @@ jdbc-coverage dashboard ./reports -o ./reports/index.html
 `.github/workflows/daily.yml`이 매일 5개 드라이버를 분석해 `gh-pages` 브랜치에 히스토리를
 쌓고 대시보드를 게시합니다. 수동 실행: Actions 탭 → daily-coverage → Run workflow.
 
+대시보드의 Method map은 표준 메서드 하나를 칸 하나로 그려, 드라이버마다 어떤 메서드가 구현, 스텁,
+없음인지 보여 줍니다. 같은 메서드는 드라이버와 날짜가 달라도 늘 같은 자리에 있습니다.
+
 ## 측정 스코프
 
 "DB 벤더가 구현하는 JDBC API를 얼마나 구현했는가"를 재는 것이 목적이므로, 세는 메서드는

@@ -2,6 +2,9 @@ package com.jdbccoverage.report.dashboard
 
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.jdbccoverage.history.HistoryEntry
+import com.jdbccoverage.model.ImplementationStatus.Companion.toLevel1
+import com.jdbccoverage.model.JdbcScope
+import com.jdbccoverage.model.SpecGroup
 import com.jdbccoverage.report.json.createObjectMapper
 
 /**
@@ -45,9 +48,40 @@ class DashboardRenderer {
                     ),
             )
         }
-        // </script> inside the JSON would close the data block early — escape it.
-        val json = mapper.writeValueAsString(payload).replace("</", "<\\/")
-        return TEMPLATE.replace("__DATA__", json)
+        return TEMPLATE.replace("__DATA__", embed(payload)).replace("__MAP__", embed(methodMap(drivers)))
+    }
+
+    // An unescaped </script> inside the JSON would close the data block early.
+    private fun embed(value: Any?): String = mapper.writeValueAsString(value).replace("</", "<\\/")
+
+    /**
+     * Data of the method map: every MAIN method once, in an order only the spec decides, and
+     * one index into the status list per method and driver. Null when there is no report.
+     */
+    private fun methodMap(drivers: List<DriverDashboardData>): Map<String, Any>? {
+        val latest = drivers.mapNotNull { it.latest }
+        val newest = latest.maxByOrNull { it.analyzedAt } ?: return null
+        // Another spec version may measure other methods, which have no place in this map.
+        val reports = latest.filter { it.specVersion == newest.specVersion }
+        val interfaces = newest.interfaces
+            .filter { JdbcScope.groupOf(it.interfaceName) == SpecGroup.MAIN }
+            .sortedWith(compareBy({ -it.total }, { it.interfaceName.substringAfterLast('.') }))
+        val methods = interfaces.flatMap { it.methods }.map { it.specMethod.displayName }
+        val statuses = reports.flatMap { it.interfaces }.flatMap { it.methods }.map { it.status }.distinct()
+        return mapOf(
+            "interfaces" to interfaces.map { iface ->
+                mapOf(
+                    "name" to iface.interfaceName.substringAfterLast('.'),
+                    "methods" to iface.methods.map { it.specMethod.matchKey },
+                    "versions" to iface.methods.map { it.specMethod.jdbcVersion.display },
+                )
+            },
+            "statuses" to statuses.map { mapOf("label" to it.label, "level" to it.toLevel1()) },
+            "drivers" to reports.map { report ->
+                val status = report.interfaces.flatMap { it.methods }.associate { it.specMethod.displayName to it.status }
+                mapOf("name" to report.driverName, "statuses" to methods.map { statuses.indexOf(status.getValue(it)) })
+            },
+        )
     }
 
     companion object {
@@ -113,6 +147,29 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 .change { font-family: ui-monospace, monospace; font-size: .82rem; }
 .spec-note { color: var(--text-2); font-size: .8rem; }
 .spec-note a { color: inherit; }
+#map { --impl: #1a63a6; --stub: #c1121f; --hollow: #8b919d; }
+@media (prefers-color-scheme: dark) { #map { --impl: #4d9be0; --stub: #f0525e; --hollow: #6f7683; } }
+#map-drivers { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; }
+#map-drivers label { position: relative; border: 1px solid var(--grid); border-radius: 6px;
+                     padding: .3rem .7rem; font-size: .85rem; cursor: pointer; }
+#map-drivers input { position: absolute; opacity: 0; }
+#map-drivers label:has(:checked) { background: var(--card); border-color: var(--text-2); font-weight: 600; }
+#map-drivers label:has(:focus-visible), #map-body:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.sq { display: inline-block; width: 13px; height: 13px; border-radius: 2px; background: var(--impl); }
+.sq.STUB { background: var(--stub); }
+.sq.NOT_FOUND { background: none; box-shadow: inset 0 0 0 1.5px var(--hollow); }
+.sq.current { outline: 2px solid var(--text); outline-offset: 1px; }
+#map-legend, #map-read { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: 0; font-size: .88rem; }
+#map-legend .sq, #map-read .sq { width: 11px; height: 11px; margin-right: .4rem; vertical-align: -1px; }
+#map-body { display: flex; flex-wrap: wrap; gap: 14px 26px; margin: .9rem 0; }
+#map-body > div { max-width: 100%; }
+#map-body > .wide { flex: 1 0 100%; }
+#map-body h3 { font-size: .82rem; margin: 0 0 4px; }
+#map-body h3 span { font-weight: 400; color: var(--text-2); margin-left: .35rem; }
+.cells { display: flex; flex-wrap: wrap; gap: 2px; cursor: crosshair; }
+.cells .sq { scroll-margin-bottom: 10rem; }
+#map-read { position: sticky; bottom: 0; padding: .55rem 0; background: var(--surface); border-top: 1px solid var(--grid); }
+#map-read .method { flex: 1 0 100%; }
 </style>
 </head>
 <body>
@@ -135,6 +192,15 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
   <tbody></tbody>
 </table>
 
+<section id="map" hidden>
+<h2>Method map</h2>
+<p class="spec-note">One square is one JDBC (core) method, the set behind the coverage figure. A method keeps its place for every driver and every run, and newer JDBC versions come last in each interface.</p>
+<div id="map-drivers" role="radiogroup" aria-label="Driver"></div>
+<p id="map-legend"></p>
+<div id="map-body" tabindex="0" role="img"></div>
+<p id="map-read" aria-live="polite">Point at a square to see the method and its status in every driver. With the keyboard: left and right move by method, up and down by interface.</p>
+</section>
+
 <h2>Changes since previous run</h2>
 <div id="changes"></div>
 
@@ -142,6 +208,7 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 <div id="details"></div>
 
 <script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="map-data">__MAP__</script>
 <script>
 "use strict";
 var data = JSON.parse(document.getElementById("data").textContent);
@@ -287,6 +354,86 @@ data.forEach(function (d) {
     "<td><code>" + commit + "</code></td>";
   tbody.appendChild(tr);
 });
+
+// ---- method map ------------------------------------------------------------
+// One square per JDBC (core) method in spec order, so a method keeps its place across drivers and runs.
+(function () {
+  var map = JSON.parse(document.getElementById("map-data").textContent);
+  if (!map) return;
+  document.getElementById("map").hidden = false;
+  var body = document.getElementById("map-body"), read = document.getElementById("map-read");
+  var methods = [], starts = [], squares = [], shown = map.drivers[0], current = -1;
+  map.interfaces.forEach(function (f, k) {
+    starts.push(methods.length);
+    f.methods.forEach(function (m, j) { methods.push({ name: f.name + "." + m, version: f.versions[j], iface: k }); });
+  });
+  function add(parent, tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  function statusAt(d, i) { return map.statuses[d.statuses[i]]; }
+  function draw() {
+    var n = { IMPLEMENTED: 0, STUB: 0, NOT_FOUND: 0 };
+    squares = [];
+    body.textContent = "";
+    map.interfaces.forEach(function (f) {
+      var box = add(body, "div", f.methods.length > 40 ? "wide" : ""), head = add(box, "h3", "", f.name);
+      var cells = add(box, "div", "cells"), before = n.IMPLEMENTED;
+      f.methods.forEach(function () {
+        var level = statusAt(shown, squares.length).level;
+        n[level]++;
+        squares.push(add(cells, "i", "sq " + level));
+      });
+      add(head, "span", "", (n.IMPLEMENTED - before) + "/" + f.methods.length);
+    });
+    var legend = document.getElementById("map-legend");
+    legend.textContent = "";
+    add(legend, "b", "", (100 * n.IMPLEMENTED / methods.length).toFixed(1) + "%");
+    [["IMPLEMENTED", "implemented"], ["STUB", "stub"], ["NOT_FOUND", "missing"]].forEach(function (l) {
+      var item = add(legend, "span");
+      add(item, "i", "sq " + l[0]);
+      item.appendChild(document.createTextNode(n[l[0]] + " " + l[1]));
+    });
+    body.setAttribute("aria-label", shown.name + ": " + n.IMPLEMENTED + " implemented, " + n.STUB + " stub, " +
+      n.NOT_FOUND + " missing of " + methods.length + " methods");
+    if (current >= 0) squares[current].classList.add("current");
+  }
+  function show(i) {
+    if (!squares[i]) return;
+    if (current >= 0) squares[current].classList.remove("current");
+    current = i;
+    squares[i].classList.add("current");
+    read.textContent = "";
+    var line = add(read, "span", "method");
+    add(line, "code", "", methods[i].name);
+    add(line, "span", "flat", " JDBC " + methods[i].version);
+    map.drivers.forEach(function (d) {
+      var s = statusAt(d, i), item = add(read, "span");
+      add(item, "i", "sq " + s.level);
+      item.appendChild(document.createTextNode(d.name + ": " + s.label));
+    });
+  }
+  map.drivers.forEach(function (d) {
+    var label = add(document.getElementById("map-drivers"), "label"), input = add(label, "input");
+    input.type = "radio"; input.name = "map-driver"; input.checked = d === shown;
+    input.addEventListener("change", function () { shown = d; draw(); });
+    label.appendChild(document.createTextNode(d.name));
+  });
+  ["pointerover", "click"].forEach(function (type) {
+    body.addEventListener(type, function (ev) { show(squares.indexOf(ev.target)); });
+  });
+  body.addEventListener("keydown", function (ev) {
+    var step = { ArrowRight: 1, ArrowLeft: -1 }[ev.key], jump = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
+    if (!step && !jump) return;
+    ev.preventDefault();
+    show(current < 0 ? 0 : step ? current + step : starts[methods[current].iface + jump]);
+    squares[current].scrollIntoView({ block: "nearest" });
+  });
+  draw();
+})();
 
 // ---- changes ---------------------------------------------------------------
 var changesDiv = document.getElementById("changes");

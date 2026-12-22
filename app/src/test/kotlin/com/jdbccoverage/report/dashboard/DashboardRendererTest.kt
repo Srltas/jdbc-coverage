@@ -1,11 +1,20 @@
 package com.jdbccoverage.report.dashboard
 
+import com.fasterxml.jackson.databind.JsonNode
+import com.fasterxml.jackson.databind.ObjectMapper
 import com.jdbccoverage.history.CumulativePoint
 import com.jdbccoverage.history.GroupPoint
 import com.jdbccoverage.history.HistoryEntry
 import com.jdbccoverage.history.MethodChange
+import com.jdbccoverage.model.AnalysisReport
+import com.jdbccoverage.model.ImplementationStatus
+import com.jdbccoverage.model.InterfaceResult
+import com.jdbccoverage.model.JdbcVersion
+import com.jdbccoverage.model.MethodResult
+import com.jdbccoverage.model.MethodSignature
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import java.time.Instant
 
 class DashboardRendererTest {
 
@@ -127,5 +136,98 @@ class DashboardRendererTest {
         // Then
         assertThat(sameSpec).contains("\"prevPercent\":55.0")
         assertThat(newSpec).contains("\"prevPercent\":null")
+    }
+
+    private fun method(name: String, status: ImplementationStatus, version: JdbcVersion = JdbcVersion.V1_0) = MethodResult(
+        MethodSignature("java.sql.${name.substringBefore('.')}", name.substringAfter('.'), listOf("int"), "void", version),
+        status,
+    )
+
+    private fun report(driver: String, spec: String, day: String, vararg methods: MethodResult) = AnalysisReport(
+        driverName = driver,
+        sourcePath = "/tmp/src",
+        analyzedAt = Instant.parse("${day}T00:00:00Z"),
+        interfaces = methods.groupBy { it.specMethod.interfaceName }.map { (name, list) -> InterfaceResult(name, "d.C", list) },
+        specVersion = spec,
+    )
+
+    /** The method map data block of a page rendered from [reports]. */
+    private fun methodMap(vararg reports: AnalysisReport?): JsonNode {
+        val html = DashboardRenderer().render(
+            reports.map { DriverDashboardData(slug = "any", entries = listOf(entry("2026-12-22", 70.7)), latest = it) },
+        )
+        return ObjectMapper().readTree(html.substringAfter("id=\"map-data\">").substringBefore("</script>"))
+    }
+
+    private fun JsonNode.names(): List<String> = map { it["name"].asText() }
+
+    @Test
+    fun `method map lists the headline methods by interface with every driver's status`() {
+        // Given: the second driver reports its interfaces in another order, and SQLInput is peripheral
+        val map = methodMap(
+            report(
+                "CUBRID JDBC", "spec-3", "2026-12-22",
+                method("Wrapper.unwrap", ImplementationStatus.Delegates, JdbcVersion.V4_0),
+                method("Savepoint.getSavepointId", ImplementationStatus.NotFound, JdbcVersion.V3_0),
+                method("SQLInput.readInt", ImplementationStatus.NotFound, JdbcVersion.V2_0),
+                method("SQLInput.readLong", ImplementationStatus.NotFound, JdbcVersion.V2_0),
+                method("SQLInput.readByte", ImplementationStatus.NotFound, JdbcVersion.V2_0),
+                method("Statement.setMaxRows", ImplementationStatus.FullyImplemented),
+                method("Statement.setPoolable", ImplementationStatus.ReturnsDefault, JdbcVersion.V4_0),
+            ),
+            report(
+                "PostgreSQL JDBC", "spec-3", "2026-12-22",
+                method("Statement.setMaxRows", ImplementationStatus.FullyImplemented),
+                method("Statement.setPoolable", ImplementationStatus.FullyImplemented, JdbcVersion.V4_0),
+                method("Savepoint.getSavepointId", ImplementationStatus.Partial, JdbcVersion.V3_0),
+                method("Wrapper.unwrap", ImplementationStatus.ThrowsUnsupported, JdbcVersion.V4_0),
+            ),
+        )
+
+        // Then: the largest interface first, equal sizes by name, methods in spec order
+        assertThat(map["interfaces"].names()).containsExactly("Statement", "Savepoint", "Wrapper")
+        assertThat(map["interfaces"][0]["methods"].map { it.asText() }).containsExactly("setMaxRows(int)", "setPoolable(int)")
+        assertThat(map["interfaces"][0]["versions"].map { it.asText() }).containsExactly("1.0", "4.0")
+        // One status per method in the same order for each driver
+        val statuses = map["drivers"].associate { driver ->
+            driver["name"].asText() to driver["statuses"].map { i ->
+                map["statuses"][i.asInt()].let { it["label"].asText() to it["level"].asText() }
+            }
+        }
+        assertThat(statuses["CUBRID JDBC"]).containsExactly(
+            "Fully Implemented" to "IMPLEMENTED",
+            "Returns Default" to "STUB",
+            "Not Found" to "NOT_FOUND",
+            "Delegates" to "IMPLEMENTED",
+        )
+        assertThat(statuses["PostgreSQL JDBC"]).containsExactly(
+            "Fully Implemented" to "IMPLEMENTED",
+            "Fully Implemented" to "IMPLEMENTED",
+            "Partial" to "IMPLEMENTED",
+            "Throws Unsupported" to "STUB",
+        )
+    }
+
+    @Test
+    fun `method map leaves out drivers without a report or measured under an older spec`() {
+        // Given: under spec-2 the older report knows another set of methods
+        val map = methodMap(
+            report("CUBRID JDBC", "spec-3", "2026-12-23", method("Savepoint.getSavepointId", ImplementationStatus.Partial)),
+            null,
+            report("PostgreSQL JDBC", "spec-2", "2026-12-22", method("Savepoint.getSavepointName", ImplementationStatus.Partial)),
+        )
+
+        // Then
+        assertThat(map["drivers"].names()).containsExactly("CUBRID JDBC")
+    }
+
+    @Test
+    fun `without any report the method map stays hidden`() {
+        // When
+        val html = render(entry("2026-12-22", 70.7))
+
+        // Then
+        assertThat(html).contains("<section id=\"map\" hidden>")
+        assertThat(html).contains("id=\"map-data\">null</script>")
     }
 }
