@@ -102,8 +102,8 @@ h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
        border: 1px solid var(--grid); border-radius: 6px; padding: .4rem .6rem;
        font-size: .8rem; white-space: nowrap; }
 #legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; font-size: .85rem; }
-#legend .chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px;
-                margin-right: .35rem; vertical-align: -1px; }
+.chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+        margin-right: .35rem; vertical-align: -1px; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--grid); }
 th { color: var(--text-2); font-weight: 600; }
