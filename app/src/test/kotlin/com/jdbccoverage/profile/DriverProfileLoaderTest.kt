@@ -79,4 +79,32 @@ class DriverProfileLoaderTest {
         val profile = DriverProfileLoader(mapper).loadBundled("does-not-exist-anywhere")
         assertThat(profile).isNull()
     }
+
+    @Test
+    fun `every bundled profile measures Wrapper on its Connection class`() {
+        // When
+        val profiles = DriverProfileLoader(mapper).listBundled()
+
+        // Then
+        assertThat(profiles.map { it.name }).containsExactlyInAnyOrder("mssql", "mysql", "pgjdbc", "mariadb", "cubrid")
+        profiles.forEach { profile ->
+            assertThat(profile.entryClasses["java.sql.Wrapper"])
+                .describedAs(profile.name)
+                .isNotNull()
+                .isEqualTo(profile.entryClasses["java.sql.Connection"])
+        }
+    }
+
+    @Test
+    fun `cubrid profile pins every interface the driver implements`() {
+        // When
+        val cubrid = DriverProfileLoader(mapper).loadBundled("cubrid")
+
+        // Then
+        assertThat(cubrid).isNotNull()
+        assertThat(cubrid!!.entryClasses).hasSize(20)
+            .containsEntry("java.sql.Wrapper", "cubrid.jdbc.driver.CUBRIDConnection")
+            .containsEntry("javax.sql.DataSource", "cubrid.jdbc.driver.CUBRIDDataSource")
+            .containsEntry("javax.transaction.xa.Xid", "cubrid.jdbc.driver.CUBRIDXid")
+    }
 }

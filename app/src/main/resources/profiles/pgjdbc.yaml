@@ -32,3 +32,5 @@ entryClasses:
   java.sql.Clob: org.postgresql.jdbc.PgClob
   java.sql.SQLXML: org.postgresql.jdbc.PgSQLXML
   java.sql.Array: org.postgresql.jdbc.PgArray
+  # spec-3: every profile measures java.sql.Wrapper on its Connection class.
+  java.sql.Wrapper: org.postgresql.jdbc.PgConnection

@@ -30,3 +30,5 @@ entryClasses:
   java.sql.Driver: org.mariadb.jdbc.Driver
   java.sql.Blob: org.mariadb.jdbc.MariaDbBlob
   java.sql.Clob: org.mariadb.jdbc.MariaDbClob
+  # spec-3: every profile measures java.sql.Wrapper on its Connection class.
+  java.sql.Wrapper: org.mariadb.jdbc.Connection

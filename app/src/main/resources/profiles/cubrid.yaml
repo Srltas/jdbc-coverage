@@ -8,7 +8,10 @@
 # driver-specific stub helpers exist.
 #
 # This profile is mostly metadata for auto-detection plus entry-class
-# pinning for stability.
+# pinning for stability. Since spec-3 every interface the driver implements
+# is pinned, so the measured classes cannot shift silently. java.sql.Wrapper
+# is measured on the Connection class; unpinned, the resolver's subclass
+# preference picked cubrid.jdbc.lb.LoadBalanceConnection.
 
 name: cubrid
 displayName: "CUBRID JDBC"
@@ -28,3 +31,13 @@ entryClasses:
   java.sql.Driver: cubrid.jdbc.driver.CUBRIDDriver
   java.sql.Blob: cubrid.jdbc.driver.CUBRIDBlob
   java.sql.Clob: cubrid.jdbc.driver.CUBRIDClob
+  java.sql.Savepoint: cubrid.jdbc.driver.CUBRIDSavepoint
+  java.sql.Wrapper: cubrid.jdbc.driver.CUBRIDConnection
+  javax.sql.CommonDataSource: cubrid.jdbc.driver.CUBRIDDataSource
+  javax.sql.DataSource: cubrid.jdbc.driver.CUBRIDDataSource
+  javax.sql.ConnectionPoolDataSource: cubrid.jdbc.driver.CUBRIDConnectionPoolDataSource
+  javax.sql.XADataSource: cubrid.jdbc.driver.CUBRIDXADataSource
+  javax.sql.PooledConnection: cubrid.jdbc.driver.CUBRIDPooledConnection
+  javax.sql.XAConnection: cubrid.jdbc.driver.CUBRIDXAConnection
+  javax.transaction.xa.XAResource: cubrid.jdbc.driver.CUBRIDXAResource
+  javax.transaction.xa.Xid: cubrid.jdbc.driver.CUBRIDXid

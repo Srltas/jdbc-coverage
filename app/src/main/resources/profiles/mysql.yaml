@@ -34,6 +34,8 @@ entryClasses:
   java.sql.Clob: com.mysql.cj.jdbc.Clob
   java.sql.NClob: com.mysql.cj.jdbc.NClob
   java.sql.SQLXML: com.mysql.cj.jdbc.MysqlSQLXML
+  # spec-3: every profile measures java.sql.Wrapper on its Connection class.
+  java.sql.Wrapper: com.mysql.cj.jdbc.ConnectionImpl
 
 stubExceptionClasses:
   - NotUpdatable

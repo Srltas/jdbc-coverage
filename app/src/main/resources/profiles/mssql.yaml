@@ -29,6 +29,8 @@ entryClasses:
   java.sql.Statement: com.microsoft.sqlserver.jdbc.SQLServerStatement
   java.sql.PreparedStatement: com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement
   java.sql.CallableStatement: com.microsoft.sqlserver.jdbc.SQLServerCallableStatement
+  # spec-3: every profile measures java.sql.Wrapper on its Connection class.
+  java.sql.Wrapper: com.microsoft.sqlserver.jdbc.SQLServerConnection43
 
 stubHelpers:
   - callPattern: "SQLServerException.throwNotSupportedException"
