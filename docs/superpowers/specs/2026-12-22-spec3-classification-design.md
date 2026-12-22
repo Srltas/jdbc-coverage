@@ -240,6 +240,7 @@ CUBRID는 핀 없이 자동으로 고르던 나머지 9개도 지금 뽑히는 �
   - 2026-07-06의 spec-1에서 spec-2로 넘어간 경계에도 같은 표시가 생긴다.
   - 세로선과 라벨은 기존 축 색(`--text-2`)을 쓴다. 마우스를 올리면 나오는 십자선도 같은 색의 점선(`3,3`)이므로, 경계선은 점선 간격을 달리해 구분한다. 구현할 때 dataviz 기준으로 점검한다.
 - 변경 당일의 "Spec version changed" 메모는 그대로 둔다.
+- Today 표의 "vs prev"는 직전 실행의 spec이 다르면 `-`로 표시한다. spec 경계를 넘는 차이는 진척이 아니기 때문이다.
 - 그래프 아래에 지표 정의를 영어로 한 줄 둔다. ANALYSIS_RULES.md(GitHub `main`)로 가는 링크를 단다.
   - 예: "Coverage counts spec methods whose body in the measured driver class is not a recognized stub. It does not check correctness."
 
@@ -338,7 +339,7 @@ CUBRID는 핀 없이 자동으로 고르던 나머지 9개도 지금 뽑히는 �
 - **JSON**: 세 필드가 항상 기록되는지, 예전 결과 파일(필드 없음)을 읽을 수 있는지.
 - **스펙 로더**: fixedAnswer 147개와 jdkDefault 50개를 읽는지, 그리고 SPEC_VERSION.
 - **프로필**: 5개 프로필의 Wrapper 핀, javax.sql과 javax.transaction.xa 키의 핀.
-- **대시보드**: 점에 spec이 들어가는지, spec이 바뀌면 선이 끊기고 경계 표시가 렌더링되는지, 점 하나짜리 구간이 그려지는지.
+- **대시보드**: 점에 spec이 들어가는지, spec이 바뀌면 선이 끊기고 경계 표시가 렌더링되는지, 점 하나짜리 구간이 그려지는지, spec이 다른 직전 실행과 "vs prev"를 비교하지 않는지.
 
 ## 14. 후속 과제 (이번 범위 밖)
 
