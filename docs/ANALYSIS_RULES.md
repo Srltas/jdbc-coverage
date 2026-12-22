@@ -56,7 +56,7 @@
 | `javax.transaction.xa.*` | 2 | XAResource, Xid |
 | **합계** | **34** | |
 
-소스: [JdbcSpecLoader.kt:91-130](../app/src/main/kotlin/com/jdbccoverage/spec/JdbcSpecLoader.kt:91)
+소스: [JdbcSpecLoader.kt:92-115](../app/src/main/kotlin/com/jdbccoverage/spec/JdbcSpecLoader.kt:92)
 
 ### 1.3 인터페이스 전체 목록 (참고)
 
@@ -172,7 +172,7 @@ Entry class에서 시작해서 spec method와 일치하는 소스 method를 찾�
 2. **파라미터 개수 일치**
 3. **파라미터 타입 일치** (정규화 후)
 
-[ImplementationDetector.kt:139-148](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:139)
+[ImplementationDetector.kt:162-171](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:162)
 
 ### 3.2 파라미터 타입 정규화
 
@@ -184,7 +184,7 @@ Entry class에서 시작해서 spec method와 일치하는 소스 method를 찾�
 | FQN ↔ Simple name 양방 매칭 | `java.lang.String` ↔ `String` |
 | Varargs 변환 | `String...` → `String[]` |
 
-[ImplementationDetector.kt:158-179](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:158)
+[ImplementationDetector.kt:181-202](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:181)
 
 ### 3.3 상속 체인 탐색
 
@@ -198,7 +198,7 @@ SQLServerPreparedStatement
 SQLServerStatement       ← 여기서 executeQuery(String) 발견
 ```
 
-[ImplementationDetector.kt:47-65](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:47)
+[ImplementationDetector.kt:72-82](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:72)
 
 ### 3.4 같은 simple name이 여러 package에 있을 때
 
@@ -206,7 +206,7 @@ SQLServerStatement       ← 여기서 executeQuery(String) 발견
 - 참조 클래스(자식 클래스)와 **같은 패키지**의 것을 우선
 - 그래도 없으면 첫 번째 후보
 
-[ImplementationDetector.kt:76-102](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:76)
+[ImplementationDetector.kt:99-125](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:99)
 
 ### 3.5 매칭 실패 시
 
@@ -231,7 +231,7 @@ SQLServerStatement       ← 여기서 executeQuery(String) 발견
 | `RETURNS_DEFAULT` | null/0/false/literal 같은 placeholder 반환, no-op | 1 | STUB |
 | `THROWS_UNSUPPORTED` | UnsupportedOperationException 또는 SQLFeatureNotSupportedException throw | 1 | STUB |
 | `THROWS_SQL_EXCEPTION` | SQLException 계열 throw (실질적으로 미지원) | 1 | STUB |
-| `NOT_FOUND` | spec에 있지만 source에서 매칭 실패 | 0 | NOT_FOUND |
+| `NOT_FOUND` | spec에 있지만 source에서 매칭 실패하고 JDK 기본 선언(`jdkDefault`)도 없음, 또는 구현 클래스 없음 | 0 | NOT_FOUND |
 
 점수는 diff 비교(IMPROVED/REGRESSED 판정)에 사용. CONSTANT_ANSWER를 FULLY_IMPLEMENTED보다 낮게 둔 것은, 고정 답이 나중에 서버 상태로 계산하는 답으로 바뀌면 개선으로 보이게 하려는 것. 소스: [ImplementationStatus.kt](../app/src/main/kotlin/com/jdbccoverage/model/ImplementationStatus.kt)
 
@@ -272,7 +272,7 @@ analyzeMethodBody(method, fixedAnswer, chain)
     └─ E. 그 외 → FULLY_IMPLEMENTED
 ```
 
-[ImplementationDetector.kt:204-307](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:204)
+[ImplementationDetector.kt:232-324](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:232)
 
 ### 4.3 throw 분류 (classifyThrow)
 
@@ -287,7 +287,7 @@ analyzeMethodBody(method, fixedAnswer, chain)
 | Profile `stubExceptionClasses`에 명시된 이름 | `THROWS_SQL_EXCEPTION` |
 | 그 외 | `THROWS_UNSUPPORTED` (fallback) |
 
-[ImplementationDetector.kt:322-345](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:322)
+[ImplementationDetector.kt:339-353](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:339)
 
 ### 4.4 "Validation/Logging call" 정의
 
@@ -296,7 +296,7 @@ analyzeMethodBody(method, fixedAnswer, chain)
 - `log*`, `trace*`, `debug*`, `warn*`
 - 정확히 일치: `info`, `fine`, `finer`, `finest`, `entering`, `exiting`, `severe`
 
-[ImplementationDetector.kt:537-550](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:537)
+[ImplementationDetector.kt:556-569](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:556)
 
 ### 4.5 "Literal expression" 정의 (Bug 9)
 
@@ -311,7 +311,7 @@ analyzeMethodBody(method, fixedAnswer, chain)
 
 **spec-3**: `fixedAnswer` 메서드에서는 null이 아닌 리터럴이 고정 답이므로 § 4.8의 CONSTANT_ANSWER가 먼저 적용된다. 이 절의 규칙은 그 밖의 메서드와 `return null`에 적용된다.
 
-[ImplementationDetector.kt:560-578](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:560)
+[ImplementationDetector.kt:590-599](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:590)
 
 ### 4.6 Throw-only body 판정 (Bug 4)
 
@@ -329,7 +329,7 @@ public final ResultSet executeQuery(String sql) {
 
 본문에 `return`이 있으면 (어딘가에 정상 경로 존재) → PARTIAL로 fallback.
 
-[ImplementationDetector.kt:354-395](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:354)
+[ImplementationDetector.kt:386-412](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:386)
 
 ### 4.7 검증 (Layer 3)
 
@@ -363,7 +363,7 @@ L3_independent_classifier.py(검증 스크립트는 리포 외부 아카이브�
 
 **판정**: 진입 클래스가 있고, 그 클래스와 상위 클래스 어디에도 메서드가 없으면 JDK 선언을 § 4.2의 같은 트리(§ 4.8 포함)로 분류하고 결과에 `jdkDefault: true`를 기록한다. 드라이버가 재정의했으면 드라이버 body로 판정한다. 진입 클래스가 없으면 `NOT_FOUND`다.
 
-JDK 26 body의 판정: 예외를 던지는 32개는 THROWS_UNSUPPORTED, 빈 body 2개(beginRequest, endRequest)와 getLargeMaxRows의 `return 0`은 RETURNS_DEFAULT, DatabaseMetaData 3개(getMaxLogicalLobSize, supportsRefCursors, supportsSharding)는 CONSTANT_ANSWER, enquote 계열 위임 7개는 DELEGATES, Connection.enquoteIdentifier와 close() 4개는 FULLY_IMPLEMENTED.
+JDK 26 body의 판정: 예외를 던지는 32개는 THROWS_UNSUPPORTED, 빈 body 2개(beginRequest, endRequest)와 getLargeMaxRows의 `return 0`은 RETURNS_DEFAULT, DatabaseMetaData 3개(getMaxLogicalLobSize, supportsRefCursors, supportsSharding)는 CONSTANT_ANSWER, enquote 계열 위임 7개는 DELEGATES, Connection.enquoteIdentifier 1개와 Array, Blob, Clob, SQLXML의 close() 4개는 FULLY_IMPLEMENTED.
 
 ### 4.10 unusedParams (spec-3)
 
@@ -502,7 +502,7 @@ public Array getArray(int i) throws SQLException {
 | 핵심 인자를 버리는 오버로드 | 구현 | 미구현 | 6개: 생성 키 `executeUpdate(String,int[])` 등. `unusedParams`가 모두 표시한다 |
 | 쓰기 전용 필드 | 구현 | 미구현 | 4개: DataSource 계열 setLoginTimeout (저장하지만 아무도 읽지 않음) |
 | 빈 결과 반환, 출력만 함 | 구현 | 미구현 | 2개: getVersionColumns, XAResource.forget |
-| 규격이 허용하는 최소 동작 | 구현 | 미구현으로 셈 | 9개: getClientInfo(), rowInserted 등 |
+| 규격이 허용하는 최소 동작 | 구현 | 미구현 (엄격 기준) | 9개: getClientInfo(), rowInserted 등 |
 | 개념이 없는 DB의 완전한 최소 동작 | 스텁 | 구현 | 8개: getCatalog, setCatalog, getCatalogSeparator 등 |
 
 ---
@@ -583,7 +583,7 @@ public Array getArray(int i) throws SQLException {
 | Layer 1 — Spec 완전성 | JDK 26 reflection ground truth vs 우리 spec | **100% 일치** (34/34, 889/889) |
 | Layer 2 — Source Matching | 5드라이버 658 NOT_FOUND를 grep으로 cross-check | False NOT_FOUND **3 / 658 (0.46%)** |
 | Layer 3: Classification (2026-05) | 독립 분류기와 4,480쌍 비교 | 동의율 **87.1%**, 진짜 오류 ~40건 |
-| 감사 (2026-12-22) | CUBRID ab164c88의 889개 전수: 리플렉션, 블라인드 검토 5명, 직접 판정 | 메서드 찾기 889/889 일치. MAIN 구현 여부 일치 spec-2 81.9%, spec-3 **96.8%** |
+| 감사 (2026-12-22) | CUBRID ab164c88의 889개 전수: 리플렉션, LLM 에이전트 5개의 블라인드 검토, 직접 판정 | 메서드 찾기 889/889 일치. MAIN 구현 여부 일치 spec-2 81.9%, spec-3 **96.8%** |
 
 Layer 3과 예전에 적던 종합 정확도(~98.6%)는 그때의 분류 정의와 얼마나 일치하는지를 잰 수치였다. 2026-12-22 감사는 분류 정의가 실제 구현 여부와 맞는지를 쟀고, 그 결과로 spec-3 규칙을 정했다. 감사 자료와 재현 방법: [docs/audit/](audit/README.md).
 
