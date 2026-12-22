@@ -4,9 +4,9 @@ JDBC 드라이버의 **소스 코드**를 정적 분석하여 JDBC API 구현 �
 CUBRID JDBC의 스펙 확장(→ JDBC 4.2, 이후 4.3+) 진행률을 매일 추적하고, 다른 오픈소스
 드라이버(MySQL/MariaDB/PostgreSQL/MSSQL)와 비교하는 것이 목적입니다.
 
-- 메서드 본문을 분석해 7단계로 분류하고(구현/스텁/부재), 스텁(`throw UnsupportedOperationException`,
+- 메서드 본문을 분석해 8단계로 분류하고(구현/스텁/부재), 스텁(`throw UnsupportedOperationException`,
   기본값만 반환 등)은 구현으로 치지 않습니다. 분류 규칙: [docs/ANALYSIS_RULES.md](docs/ANALYSIS_RULES.md)
-- 스펙은 JDK 26 기준 34개 인터페이스 **889 메서드로 동결**(`spec-2`)되어 있습니다. 대표 커버리지는
+- 스펙은 JDK 26 기준 34개 인터페이스 **889 메서드로 동결**(`spec-3`)되어 있습니다. 대표 커버리지는
   **주력 JDBC 816개** 기준이고, **주변부 60개**·**XA/JTA 13개**는 별도 지표로 병기합니다 —
   선별·분류 기준은 [측정 스코프](#측정-스코프)를 참조하세요. 스펙이나 분류 규칙이 바뀌면
   히스토리 전체의 의미가 변하므로, 변경 시 spec 버전을 올려야 합니다.
@@ -49,6 +49,28 @@ jdbc-coverage dashboard ./reports -o ./reports/index.html
 매핑과 드라이버 관용구(예: MSSQL의 throw 헬퍼)를 담습니다. 패키지명으로 자동 적용되며,
 프로파일이 고정한 클래스가 소스에 없으면 **분석이 실패**합니다(숫자가 조용히 바뀌는 것 방지 —
 드라이버 리팩터링 시 `app/src/main/resources/profiles/<name>.yaml`을 갱신하세요).
+
+**JSON 출력**: `interfaces[].methods[]`의 각 항목에 `status`(8단계 키)와 함께 아래 필드를 기록합니다.
+값이 `false`나 `[]`여도 항상 기록합니다.
+
+| 필드 | 뜻 |
+|---|---|
+| `level` | `IMPLEMENTED`, `STUB`, `NOT_FOUND` 중 하나. `status`에서 계산하므로, 상태 키가 늘어도 이 값으로 구현 여부를 읽을 수 있습니다. |
+| `jdkDefault` | 드라이버가 메서드를 재정의하지 않아 JDK 기본 구현으로 판정했으면 `true` |
+| `unusedParams` | 본문이 한 번도 참조하지 않는 인자 이름. FULLY_IMPLEMENTED, DELEGATES, PARTIAL에만 계산하고, 상태에는 영향을 주지 않습니다. |
+
+## 이 수치가 뜻하는 것
+
+- **세는 것**: 인터페이스마다 대표 구현 클래스 하나(프로파일 핀 또는 자동 탐지)를 정하고, 스펙
+  메서드 가운데 본문이 알려진 스텁 모양이 아닌 것의 비율을 셉니다. 메서드가 맞게 동작하는지는
+  보지 않습니다. 대표 클래스가 아닌 구현 클래스(예: 메타데이터 조회가 돌려주는 ResultSet)도 재지
+  않습니다.
+- **감사 결과** (2026-12-22, CUBRID ab164c88의 889개 전수, [docs/audit/](docs/audit/README.md)):
+  주력 JDBC 816개에서 메서드별 구현 여부가 감사와 96.8% 일치했습니다. 감사로 잰 구현율은 69.5%,
+  도구 값은 70.7%입니다.
+- **읽는 법**: 같은 spec 버전 안에서 한 드라이버의 추이는 믿을 만합니다. 절대값과 드라이버 간
+  비교는 참고치입니다. 코드 스타일에 따라 오차가 드라이버마다 다르게 들어가기 때문입니다.
+- **메서드별 `status`는 보조 신호입니다.** 완료 판정은 이슈, PR, 테스트로 하세요.
 
 ## 매일 자동 실행 (GitHub Actions)
 
@@ -112,6 +134,11 @@ jdbc-coverage dashboard ./reports -o ./reports/index.html
 추출되었고 JDK 26 리플렉션 대조로 검증되었습니다(누락 0). 재추출 도구(`extract-spec`)는
 v2.0.0에서 제거되었습니다 — 필요 시 git 히스토리의 `spec/extractor` 패키지를 참조하세요.
 스펙을 갱신하면 `JdbcSpecLoader.SPEC_VERSION`을 반드시 올리세요.
+
+spec-3부터 YAML에 분류용 속성이 두 가지 있습니다. `fixedAnswer: true`는 상수가 곧 답인 고정 답
+메서드 147개(DatabaseMetaData 144, Driver 3)에, `jdkDefault`는 JDK 26이 기본 구현을 둔 메서드
+50개에 붙습니다(값은 JDK 26의 메서드 선언). 둘 다 분류에만 쓰고 JSON으로 내보내지 않습니다.
+기준은 [docs/ANALYSIS_RULES.md](docs/ANALYSIS_RULES.md)의 4.8절과 4.9절에 있습니다.
 
 ## 라이선스
 

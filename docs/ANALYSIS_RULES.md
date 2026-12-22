@@ -212,32 +212,38 @@ SQLServerStatement       ← 여기서 executeQuery(String) 발견
 
 상속 체인을 끝까지 올라가도 메서드를 찾지 못하면 → `NOT_FOUND`
 
+단, 스펙에 JDK 기본 선언(`jdkDefault`)이 있으면 그 선언을 분류한다(§ 4.9, spec-3). 진입 클래스 자체가 없으면 언제나 `NOT_FOUND`다.
+
 ---
 
-## 4. 7단계 분류 룰셋 — 메서드 구현 상태 판단
+## 4. 8단계 분류 룰셋: 메서드 구현 상태 판단
 
-매칭된 메서드의 body를 분석하여 7개 분류 중 하나로 판정.
+매칭된 메서드의 body를 분석하여 8개 분류 중 하나로 판정.
 
-### 4.1 7단계 분류 정의
+### 4.1 8단계 분류 정의
 
 | 분류 | 의미 | 점수 | Level 1 |
 |---|---|---|---|
 | `FULLY_IMPLEMENTED` | 실제 로직 보유 | 4 | IMPLEMENTED |
 | `PARTIAL` | 일부 경로는 throw, 일부 경로는 실제 로직 | 3 | IMPLEMENTED |
+| `CONSTANT_ANSWER` | 고정 답 메서드(§ 4.8)가 상수로 답함 (spec-3) | 3 | IMPLEMENTED |
 | `DELEGATES` | 다른 메서드를 호출하여 결과 반환 (위임) | 2 | IMPLEMENTED |
 | `RETURNS_DEFAULT` | null/0/false/literal 같은 placeholder 반환, no-op | 1 | STUB |
 | `THROWS_UNSUPPORTED` | UnsupportedOperationException 또는 SQLFeatureNotSupportedException throw | 1 | STUB |
 | `THROWS_SQL_EXCEPTION` | SQLException 계열 throw (실질적으로 미지원) | 1 | STUB |
 | `NOT_FOUND` | spec에 있지만 source에서 매칭 실패 | 0 | NOT_FOUND |
 
-점수는 diff 비교(IMPROVED/REGRESSED 판정)에 사용. 소스: [ImplementationStatus.kt](../app/src/main/kotlin/com/jdbccoverage/model/ImplementationStatus.kt)
+점수는 diff 비교(IMPROVED/REGRESSED 판정)에 사용. CONSTANT_ANSWER를 FULLY_IMPLEMENTED보다 낮게 둔 것은, 고정 답이 나중에 서버 상태로 계산하는 답으로 바뀌면 개선으로 보이게 하려는 것. 소스: [ImplementationStatus.kt](../app/src/main/kotlin/com/jdbccoverage/model/ImplementationStatus.kt)
 
 ### 4.2 분류 의사결정 흐름 (Decision Tree)
 
+분류할 body는 드라이버 메서드의 body다. 드라이버가 메서드를 선언하지 않았고 스펙에 `jdkDefault`가 있으면, 그 JDK 선언의 body를 같은 트리로 분류한다(§ 4.9).
+
 ```
-analyzeMethodBody(method)
+analyzeMethodBody(method, fixedAnswer, chain)
 ├─ body 없음 (abstract / interface) → NOT_FOUND
 ├─ body 비어 있음 `{}` → RETURNS_DEFAULT
+├─ fixedAnswer 메서드 AND "(validation/logging)* return <고정 값>" → CONSTANT_ANSWER [§ 4.8, spec-3]
 │
 ├─ 단일 statement
 │   ├─ throw <Exception> → classifyThrow() [§ 4.3]
@@ -262,6 +268,7 @@ analyzeMethodBody(method)
     │       public boolean isReadOnly() { checkOpen(); return false; } ← literal false
     │       public boolean supportsX() { checkOpen(); return true; }   ← literal true (Bug 9)
     │       public int getMaxX() { checkOpen(); return 100; }          ← literal int
+    │     (fixedAnswer 메서드라면 위의 CONSTANT_ANSWER 분기가 먼저 적용됨)
     └─ E. 그 외 → FULLY_IMPLEMENTED
 ```
 
@@ -302,6 +309,8 @@ analyzeMethodBody(method)
 - 모든 string literal (빈 문자열뿐만 아니라 `"CUBRID"` 등)
 - 모든 char literal
 
+**spec-3**: `fixedAnswer` 메서드에서는 null이 아닌 리터럴이 고정 답이므로 § 4.8의 CONSTANT_ANSWER가 먼저 적용된다. 이 절의 규칙은 그 밖의 메서드와 `return null`에 적용된다.
+
 [ImplementationDetector.kt:560-578](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:560)
 
 ### 4.6 Throw-only body 판정 (Bug 4)
@@ -325,6 +334,42 @@ public final ResultSet executeQuery(String sql) {
 ### 4.7 검증 (Layer 3)
 
 L3_independent_classifier.py(검증 스크립트는 리포 외부 아카이브에 보관)가 우리 detector와 별개 알고리즘으로 분류 → cross-check. 최신 결과: **4,480쌍 중 87.1% 동의, 진짜 분석기 오류 추정 ~40건 = 정확도 ~99%**.
+
+이 수치는 2026-05 검증 당시의 분류 정의와 얼마나 일치하는지를 잰 것이다. 분류 정의 자체가 실제 구현 여부와 맞는지는 2026-12-22 감사에서 쟀다(§ 9).
+
+### 4.8 고정 답 메서드 (spec-3)
+
+**대상**: 스펙 YAML에서 `fixedAnswer: true`가 붙은 147개. 제품이나 드라이버의 고정 속성을 묻는 메서드라서, 상수가 곧 올바른 구현이다.
+
+- DatabaseMetaData 144개: 반환형이 boolean, int, long, String, RowIdLifetime인 메서드. 연결이나 서버 상태를 묻는 6개(getURL, getUserName, getDatabaseProductVersion, getDatabaseMajorVersion, getDatabaseMinorVersion, isReadOnly)는 뺀다. `supportsConvert(int,int)`처럼 인자를 받는 메서드도 포함한다.
+- Driver 3개: getMajorVersion, getMinorVersion, jdbcCompliant
+
+**판정**: body가 `(validation/logging 호출)* return <고정 값>;`이면 CONSTANT_ANSWER. 다른 규칙보다 먼저 적용하고, 문장 수 상한은 없다. validation/logging 호출의 정의는 § 4.4.
+
+**고정 값**:
+- null이 아닌 리터럴
+- static 필드: 대문자 상수 이름(`[A-Z][A-Z0-9_]*`), 진입 클래스와 그 상위 클래스(파싱한 소스에 있는 것)에 선언된 static 필드, `this.`로 읽은 그런 필드, 형식 이름으로 한정한 필드. 한정자 텍스트가 `([a-z]\w*\.)*[A-Z]\w*`에 맞으면 형식 이름으로 본다(예: `Connection.X`, `java.sql.Connection.X`, `CUBRIDDriver.version_string`).
+- 위 둘로만 된 식: 괄호, 단항, 형 변환, 이항(문자열 연결 포함)
+
+메서드 호출, 인스턴스 필드, 조건식, 객체 생성, null은 고정 값이 아니다. 그런 body는 기존 규칙을 따른다. 예: `return null` → RETURNS_DEFAULT, `checkIsOpen(); return con.isSchemaSupported();` → FULLY_IMPLEMENTED.
+
+`fixedAnswer`가 아닌 메서드는 바뀌지 않는다. 리터럴 반환은 RETURNS_DEFAULT, 상수 이름 반환은 FULLY_IMPLEMENTED다.
+
+**한계**: 답이 맞는지는 보지 않는다. 예를 들어 CUBRID의 supportsStoredProcedures() → false는 prepareCall이 구현돼 있어도 CONSTANT_ANSWER다.
+
+### 4.9 JDK 기본 메서드 (spec-3)
+
+**대상**: JDK가 기본 구현을 둔 메서드 50개. 스펙 YAML의 `jdkDefault`에 JDK 26의 메서드 선언(시그니처와 body, Javadoc과 애너테이션 제외)을 둔다. JDBC 4.2 이하의 27개는 JDK 8의 body와 같다.
+
+**판정**: 진입 클래스가 있고, 그 클래스와 상위 클래스 어디에도 메서드가 없으면 JDK 선언을 § 4.2의 같은 트리(§ 4.8 포함)로 분류하고 결과에 `jdkDefault: true`를 기록한다. 드라이버가 재정의했으면 드라이버 body로 판정한다. 진입 클래스가 없으면 `NOT_FOUND`다.
+
+JDK 26 body의 판정: 예외를 던지는 32개는 THROWS_UNSUPPORTED, 빈 body 2개(beginRequest, endRequest)와 getLargeMaxRows의 `return 0`은 RETURNS_DEFAULT, DatabaseMetaData 3개(getMaxLogicalLobSize, supportsRefCursors, supportsSharding)는 CONSTANT_ANSWER, enquote 계열 위임 7개는 DELEGATES, Connection.enquoteIdentifier와 close() 4개는 FULLY_IMPLEMENTED.
+
+### 4.10 unusedParams (spec-3)
+
+분류한 body(드라이버 body 또는 JDK 선언)가 이름으로 한 번도 참조하지 않는 인자 목록이다. 람다와 익명 클래스 안의 참조도 참조로 친다. FULLY_IMPLEMENTED, DELEGATES, PARTIAL에만 계산하고 그 밖은 빈 목록이다. 상태에는 영향을 주지 않는다.
+
+CUBRID ab164c88에서는 36개 메서드에 붙는다. 생성 키 오버로드 6개(예: `executeUpdate(String,int[])`의 `columnIndexes`)처럼 인자를 버리는 결함과, 카탈로그 인자처럼 무시하는 게 정당한 경우가 섞여 있어서 표시로만 둔다.
 
 ---
 
@@ -385,11 +430,13 @@ none                    (generic 분석만)
 
 | Profile | entry class 명시 | stubHelper | stubException |
 |---|---|---|---|
-| **mssql** | Connection→SQLServerConnection43, Statement/PreparedStatement/CallableStatement 각각 | `SQLServerException.throwNotSupportedException` | — |
-| **mysql** | 13개 인터페이스 명시 | — | `NotUpdatable`, `OperationNotSupportedException` |
-| **pgjdbc** | 13개 인터페이스 명시 | — | — |
-| **mariadb** | 11개 인터페이스 명시 | — | — |
-| **cubrid** | 10개 인터페이스 명시 | — | — |
+| **mssql** | Connection→SQLServerConnection43, Statement/PreparedStatement/CallableStatement 각각, Wrapper (5개) | `SQLServerException.throwNotSupportedException` | 없음 |
+| **mysql** | 14개 인터페이스 명시 (Wrapper 포함) | 없음 | `NotUpdatable`, `OperationNotSupportedException` |
+| **pgjdbc** | 14개 인터페이스 명시 (Wrapper 포함) | 없음 | 없음 |
+| **mariadb** | 12개 인터페이스 명시 (Wrapper 포함) | 없음 | 없음 |
+| **cubrid** | 20개: 드라이버가 구현하는 인터페이스 전부 (Wrapper 포함) | 없음 | 없음 |
+
+spec-3부터 5개 프로파일 모두 `java.sql.Wrapper`를 Connection 핀 클래스로 고정한다. 핀이 없으면 자동 탐지가 Wrapper를 구현하는 수많은 클래스 중 하나를 고른다(CUBRID에서는 `cubrid.jdbc.lb.LoadBalanceConnection`). CUBRID는 핀이 없던 나머지 9개(javax.sql 6개, Savepoint, XAResource, Xid)도 고정해, 소스가 바뀌어도 측정 클래스가 조용히 바뀌지 않게 했다.
 
 ---
 
@@ -444,7 +491,19 @@ public Array getArray(int i) throws SQLException {
 | 기타 분류 모호 케이스 | ~20 | 0.45% |
 | **합계 (보수적)** | **~63** | **~1.4%** |
 
-→ 분석기 정확도 약 **98.6% 이상**.
+→ 당시(2026-05) 분류 정의 기준으로 분석기 정확도 약 98.6%. 분류 정의 자체가 실제와 맞는지는 2026-12-22 감사에서 다시 쟀다(§ 6.7, § 9).
+
+### 6.7 감사에서 남는 오판 유형 (spec-3)
+
+2026-12-22 감사(CUBRID ab164c88, § 9)에서 spec-3 규칙으로도 실제와 다르게 나오는 29개의 유형이다. 규칙으로 막아도 효과가 작아 알려진 한계로 둔다.
+
+| 유형 | 도구 판정 | 감사 판정 | 개수와 예 |
+|---|---|---|---|
+| 핵심 인자를 버리는 오버로드 | 구현 | 미구현 | 6개: 생성 키 `executeUpdate(String,int[])` 등. `unusedParams`가 모두 표시한다 |
+| 쓰기 전용 필드 | 구현 | 미구현 | 4개: DataSource 계열 setLoginTimeout (저장하지만 아무도 읽지 않음) |
+| 빈 결과 반환, 출력만 함 | 구현 | 미구현 | 2개: getVersionColumns, XAResource.forget |
+| 규격이 허용하는 최소 동작 | 구현 | 미구현으로 셈 | 9개: getClientInfo(), rowInserted 등 |
+| 개념이 없는 DB의 완전한 최소 동작 | 스텁 | 구현 | 8개: getCatalog, setCatalog, getCatalogSeparator 등 |
 
 ---
 
@@ -453,10 +512,13 @@ public Array getArray(int i) throws SQLException {
 ### 보는 것 ✓
 - spec method가 source에 **존재하는지** (NOT_FOUND 여부)
 - 존재한다면 **의미 있는 로직이 있는지** (stub vs implementation)
-- 7단계로 **세부 분류** (FULLY/DELEGATES/PARTIAL/UNSUPPORTED/SQL_EXCEPTION/DEFAULT)
+- 8단계로 **세부 분류** (FULLY/CONSTANT/DELEGATES/PARTIAL/UNSUPPORTED/SQL_EXCEPTION/DEFAULT)
 
 ### 보지 않는 것 ✗
 - **메서드가 정확히 동작하는지** (정확성, 버그 유무)
+- **고정 답이 맞는지** (예: supportsStoredProcedures() → false가 사실인지)
+- **대표 클래스가 아닌 구현 클래스** (예: CUBRID의 메타데이터 ResultSet인 CUBRIDResultSetWithoutQuery, LB 계열 클래스)
+- **인자를 버리는 구현**: `unusedParams`로 표시만 하고 상태는 바꾸지 않음
 - **성능, 메모리, thread safety**
 - **트랜잭션 의미론, isolation level 정합성**
 - **SQL spec 호환성** (driver가 보낸 SQL이 정확한가)
@@ -495,19 +557,19 @@ public Array getArray(int i) throws SQLException {
 │ 4. 메서드 매칭 (spec method × 단계 3 entry class)           │
 │   이름 정확 + 파라미터 type 정규화 매칭                     │
 │   extends chain walking                                     │
-│   매칭 실패 → NOT_FOUND                                     │
+│   매칭 실패 → jdkDefault 선언 분류, 없으면 NOT_FOUND        │
 └─────────────────────┬───────────────────────────────────────┘
                       ▼
 ┌─────────────────────────────────────────────────────────────┐
-│ 5. BODY 분류 (7단계)                                        │
-│   body 분석으로 FULLY/DELEGATES/PARTIAL/UNSUP/SQL_EXC/      │
-│   DEFAULT 중 하나로 판정 (§ 4.2 결정 트리)                  │
+│ 5. BODY 분류 (8단계)                                        │
+│   body 분석으로 FULLY/CONSTANT/DELEGATES/PARTIAL/UNSUP/     │
+│   SQL_EXC/DEFAULT 중 하나로 판정 (§ 4.2 결정 트리)          │
 └─────────────────────┬───────────────────────────────────────┘
                       ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ Output: AnalysisReport                                      │
 │   - 인터페이스별 + 버전별 + 전체 coverage                   │
-│   - 메서드별 7단계 분류                                     │
+│   - 메서드별 8단계 분류 + level/jdkDefault/unusedParams     │
 │   - console / json / (dashboard — 별도 커맨드)              │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -520,8 +582,10 @@ public Array getArray(int i) throws SQLException {
 |---|---|---|
 | Layer 1 — Spec 완전성 | JDK 26 reflection ground truth vs 우리 spec | **100% 일치** (34/34, 889/889) |
 | Layer 2 — Source Matching | 5드라이버 658 NOT_FOUND를 grep으로 cross-check | False NOT_FOUND **3 / 658 (0.46%)** |
-| Layer 3 — Classification | 독립 분류기와 4,480쌍 비교 | 동의율 **87.1%**, 진짜 오류 ~40건 |
-| **종합 정확도 (보수적)** | | **~98.6%** |
+| Layer 3: Classification (2026-05) | 독립 분류기와 4,480쌍 비교 | 동의율 **87.1%**, 진짜 오류 ~40건 |
+| 감사 (2026-12-22) | CUBRID ab164c88의 889개 전수: 리플렉션, 블라인드 검토 5명, 직접 판정 | 메서드 찾기 889/889 일치. MAIN 구현 여부 일치 spec-2 81.9%, spec-3 **96.8%** |
+
+Layer 3과 예전에 적던 종합 정확도(~98.6%)는 그때의 분류 정의와 얼마나 일치하는지를 잰 수치였다. 2026-12-22 감사는 분류 정의가 실제 구현 여부와 맞는지를 쟀고, 그 결과로 spec-3 규칙을 정했다. 감사 자료와 재현 방법: [docs/audit/](audit/README.md).
 
 검증 스크립트 (검증 스크립트는 리포 외부 아카이브에 보관):
 - verification/scripts/JdbcSpecReflection.java — JDK 26 ground truth 생성
@@ -549,6 +613,10 @@ public Array getArray(int i) throws SQLException {
 | 9 | isLiteralExpression | `return true`/`return 100`/`return "CUBRID"` 등 모든 리터럴을 default로 인정 |
 | 10 | (알려진 한계) | helper-call + literal return 패턴은 여전히 PARTIAL (보수적) |
 | 11 | (알려진 한계) | enum 후보 미인식 (MysqlType) |
+| 12 | analyzeMethodBody | spec-3: `fixedAnswer` 메서드의 상수 답 → CONSTANT_ANSWER (§ 4.8). Bug 9는 그 밖의 메서드에만 적용 |
+| 13 | detect | spec-3: 재정의하지 않은 JDK 기본 메서드를 JDK 선언으로 분류하고 `jdkDefault: true` 기록 (§ 4.9) |
+| 14 | 출력 | spec-3: 메서드마다 `level`, `jdkDefault`, `unusedParams` 기록 (§ 4.10) |
+| 15 | Profile | spec-3: 5개 프로파일 Wrapper 핀, CUBRID는 구현하는 인터페이스 20개 전부 핀 (§ 5.4) |
 
 ---
 
