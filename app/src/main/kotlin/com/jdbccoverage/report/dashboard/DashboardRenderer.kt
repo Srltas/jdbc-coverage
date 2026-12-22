@@ -1,6 +1,7 @@
 package com.jdbccoverage.report.dashboard
 
 import com.fasterxml.jackson.databind.SerializationFeature
+import com.jdbccoverage.history.HistoryEntry
 import com.jdbccoverage.report.json.createObjectMapper
 
 /**
@@ -21,9 +22,12 @@ class DashboardRenderer {
                 "slug" to d.slug,
                 "color" to PALETTE_LIGHT[i % PALETTE_LIGHT.size],
                 "colorDark" to PALETTE_DARK[i % PALETTE_DARK.size],
-                "series" to d.entries.map { mapOf("date" to it.date, "percent" to it.overallPercent) },
+                "segments" to specSegments(d.entries).map { segment ->
+                    segment.map { mapOf("date" to it.date, "percent" to it.overallPercent, "spec" to it.specVersion) }
+                },
                 "last" to last,
-                "prevPercent" to prev?.overallPercent,
+                // A run measured under another spec is not comparable, so the table shows "-" (design 7).
+                "prevPercent" to prev?.takeIf { it.specVersion == last.specVersion }?.overallPercent,
                 "groups" to last.groups.map {
                     mapOf("group" to it.group, "implemented" to it.implemented, "total" to it.total)
                 },
@@ -52,6 +56,25 @@ class DashboardRenderer {
         val PALETTE_LIGHT = listOf("#2a78d6", "#1baf7a", "#eda100", "#008300", "#4a3aa7")
         val PALETTE_DARK = listOf("#3987e5", "#199e70", "#c98500", "#008300", "#9085e9")
     }
+}
+
+/**
+ * Splits a driver's history into runs of consecutive entries measured under the same
+ * spec version; the chart draws one line per segment (design 7). Boundaries come from
+ * comparing neighbours' [HistoryEntry.specVersion], not from [HistoryEntry.specChanged]:
+ * the first spec-2 entry (2026-07-06) was recorded with specChanged = false.
+ */
+internal fun specSegments(entries: List<HistoryEntry>): List<List<HistoryEntry>> {
+    val segments = mutableListOf<MutableList<HistoryEntry>>()
+    for (entry in entries) {
+        val current = segments.lastOrNull()
+        if (current != null && current.last().specVersion == entry.specVersion) {
+            current.add(entry)
+        } else {
+            segments.add(mutableListOf(entry))
+        }
+    }
+    return segments
 }
 
 private val TEMPLATE = """
@@ -89,6 +112,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 .change { font-family: ui-monospace, monospace; font-size: .82rem; }
 .spec-note { color: var(--text-2); font-size: .8rem; }
+.spec-note a { color: inherit; }
 </style>
 </head>
 <body>
@@ -101,6 +125,7 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
   <div id="tip" hidden></div>
 </div>
 <div id="legend"></div>
+<p class="spec-note">Coverage counts spec methods whose body in the measured driver class is not a recognized stub. It does not check correctness. <a href="https://github.com/Srltas/jdbc-coverage/blob/main/docs/ANALYSIS_RULES.md">How methods are classified</a></p>
 
 <h2>Today</h2>
 <table id="today">
@@ -120,6 +145,8 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 <script>
 "use strict";
 var data = JSON.parse(document.getElementById("data").textContent);
+// The trend arrives split into spec segments (one line each); series is the same points, flat.
+data.forEach(function (d) { d.series = [].concat.apply([], d.segments); });
 var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 function colorOf(d) { return dark ? d.colorDark : d.color; }
 function fmt(x) { return x == null ? "-" : x.toFixed(1); }
@@ -156,10 +183,30 @@ var first = allDates[0], mid = allDates[Math.floor((allDates.length - 1) / 2)], 
 [[first, 0], [mid, Math.floor((allDates.length - 1) / 2)], [lastD, allDates.length - 1]].forEach(function (pair) {
   svg.appendChild(el("text", { x: x(pair[1]), y: H - 8, "text-anchor": "middle", fill: text2, "font-size": 11 }, pair[0]));
 });
+// Spec boundaries (design 7): a dashed marker where a driver's spec version changes,
+// drawn under the data lines; one marker per date and spec across drivers.
+var marks = {};
 data.forEach(function (d) {
-  var pts = d.series.map(function (p) { return x(allDates.indexOf(p.date)) + "," + y(p.percent); }).join(" ");
-  svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: colorOf(d), "stroke-width": 2,
-    "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  d.segments.slice(1).forEach(function (seg) { marks[seg[0].date + " " + seg[0].spec] = seg[0]; });
+});
+Object.keys(marks).sort().forEach(function (k) {
+  var bx = x(allDates.indexOf(marks[k].date));
+  svg.appendChild(el("line", { x1: bx, y1: PAD.t, x2: bx, y2: PAD.t + ih, stroke: text2,
+    "stroke-width": 1.5, "stroke-dasharray": "6,4" }));
+  svg.appendChild(el("text", { x: bx + 4, y: PAD.t - 4, fill: text2, "font-size": 11 }, marks[k].spec));
+});
+data.forEach(function (d) {
+  // One line per spec segment; a segment with a single run is drawn as a dot.
+  d.segments.forEach(function (seg) {
+    if (seg.length === 1) {
+      svg.appendChild(el("circle", { cx: x(allDates.indexOf(seg[0].date)), cy: y(seg[0].percent), r: 4,
+        fill: colorOf(d) }));
+      return;
+    }
+    var pts = seg.map(function (p) { return x(allDates.indexOf(p.date)) + "," + y(p.percent); }).join(" ");
+    svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: colorOf(d), "stroke-width": 2,
+      "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  });
   var lastP = d.series[d.series.length - 1];
   var lx = x(allDates.indexOf(lastP.date)), ly = y(lastP.percent);
   svg.appendChild(el("circle", { cx: lx, cy: ly, r: 4, fill: colorOf(d) }));
