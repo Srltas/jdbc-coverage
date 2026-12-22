@@ -1,16 +1,27 @@
 package com.jdbccoverage.model
 
+import com.jdbccoverage.model.ImplementationStatus.Companion.toLevel1
 import java.time.Instant
 
 /**
  * Result of analyzing a single method.
+ *
+ * @property jdkDefault true when [status] was classified from the JDK's default
+ *     declaration because the driver does not declare the method (spec-3)
+ * @property unusedParams parameters the classified body never references by name;
+ *     filled for FULLY_IMPLEMENTED, DELEGATES, and PARTIAL only (spec-3)
  */
 data class MethodResult(
     val specMethod: MethodSignature,
     val status: ImplementationStatus,
     val implementingClass: String? = null,
     val sourceLocation: String? = null,
-)
+    val jdkDefault: Boolean = false,
+    val unusedParams: List<String> = emptyList(),
+) {
+    /** IMPLEMENTED, STUB, or NOT_FOUND, derived from [status] so consumers need no status-key list. */
+    val level: Level1Status get() = status.toLevel1()
+}
 
 /**
  * Result of analyzing a single JDBC interface.

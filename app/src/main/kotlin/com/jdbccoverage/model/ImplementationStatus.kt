@@ -54,6 +54,15 @@ sealed interface ImplementationStatus {
         override val key = "PARTIAL"
     }
 
+    /**
+     * spec-3: a fixed-answer method (spec trait `fixedAnswer`) answering with a constant,
+     * i.e. a literal, a static constant, or an expression built from those.
+     */
+    data object ConstantAnswer : ImplementationStatus {
+        override val label = "Constant Answer"
+        override val key = "CONSTANT_ANSWER"
+    }
+
     /** Method has full implementation */
     data object FullyImplemented : ImplementationStatus {
         override val label = "Fully Implemented"
@@ -62,7 +71,7 @@ sealed interface ImplementationStatus {
 
     /** Level 1 check: is this status considered "implemented"? */
     fun isImplemented(): Boolean = when (this) {
-        is Delegates, is Partial, is FullyImplemented -> true
+        is Delegates, is Partial, is ConstantAnswer, is FullyImplemented -> true
         else -> false
     }
 
@@ -75,12 +84,15 @@ sealed interface ImplementationStatus {
     /**
      * Numeric score used to determine improvement/regression direction.
      * Higher value = better implementation.
+     *
+     * ConstantAnswer sits below FullyImplemented so that a fixed answer later
+     * computed from server state shows up as an improvement.
      */
     fun score(): Int = when (this) {
         is NotFound -> 0
         is ThrowsUnsupported, is ThrowsSqlException, is ReturnsDefault -> 1
         is Delegates -> 2
-        is Partial -> 3
+        is Partial, is ConstantAnswer -> 3
         is FullyImplemented -> 4
     }
 
@@ -89,7 +101,7 @@ sealed interface ImplementationStatus {
         fun ImplementationStatus.toLevel1(): Level1Status = when (this) {
             is NotFound -> Level1Status.NOT_FOUND
             is ThrowsUnsupported, is ThrowsSqlException, is ReturnsDefault -> Level1Status.STUB
-            is Delegates, is Partial, is FullyImplemented -> Level1Status.IMPLEMENTED
+            is Delegates, is Partial, is ConstantAnswer, is FullyImplemented -> Level1Status.IMPLEMENTED
         }
 
         /** Deserialize from serialization key */
@@ -102,6 +114,7 @@ sealed interface ImplementationStatus {
             "RETURNS_DEFAULT" -> ReturnsDefault
             "DELEGATES" -> Delegates
             "PARTIAL" -> Partial
+            "CONSTANT_ANSWER" -> ConstantAnswer
             "FULLY_IMPLEMENTED" -> FullyImplemented
             else -> throw IllegalArgumentException("Unknown ImplementationStatus key: $key")
         }
