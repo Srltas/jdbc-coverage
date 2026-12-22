@@ -160,8 +160,7 @@ document.getElementById("meta").textContent =
   " - tool v" + data[0].last.toolVersion;
 
 // ---- trend chart -----------------------------------------------------------
-var W = 960, H = 380, PAD = { l: 48, r: 130, t: 16, b: 32 };
-var iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
+var W = 960, H = 380, PAD = { l: 48, r: 0, t: 16, b: 32 };
 var svgNS = "http://www.w3.org/2000/svg";
 var svg = document.getElementById("chart");
 function el(tag, attrs, text) {
@@ -170,6 +169,15 @@ function el(tag, attrs, text) {
   if (text) e.textContent = text;
   return e;
 }
+// Driver names at the line ends, created first because the right margin has to fit the longest one.
+var ends = data.map(function (d) {
+  var name = el("text", { fill: colorOf(d), "font-size": 12, "font-weight": 600 },
+    d.name + " " + fmt(d.series[d.series.length - 1].percent));
+  svg.appendChild(name);
+  PAD.r = Math.max(PAD.r, name.getComputedTextLength() + 16);
+  return { text: name };
+});
+var iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
 function x(i) { return PAD.l + (allDates.length < 2 ? iw / 2 : i * iw / (allDates.length - 1)); }
 function y(p) { return PAD.t + ih - (p / 100) * ih; }
 var css = getComputedStyle(document.documentElement);
@@ -195,7 +203,7 @@ Object.keys(marks).sort().forEach(function (k) {
     "stroke-width": 1.5, "stroke-dasharray": "6,4" }));
   svg.appendChild(el("text", { x: bx + 4, y: PAD.t - 4, fill: text2, "font-size": 11 }, marks[k].spec));
 });
-data.forEach(function (d) {
+data.forEach(function (d, i) {
   // One line per spec segment; a segment with a single run is drawn as a dot.
   d.segments.forEach(function (seg) {
     if (seg.length === 1) {
@@ -210,9 +218,19 @@ data.forEach(function (d) {
   var lastP = d.series[d.series.length - 1];
   var lx = x(allDates.indexOf(lastP.date)), ly = y(lastP.percent);
   svg.appendChild(el("circle", { cx: lx, cy: ly, r: 4, fill: colorOf(d) }));
-  svg.appendChild(el("text", { x: lx + 8, y: ly + 4, fill: colorOf(d), "font-size": 12, "font-weight": 600 },
-    d.name + " " + fmt(lastP.percent)));
+  ends[i].x = lx + 8;
+  ends[i].y = ly;
 });
+// Close values would put names on top of each other: push neighbours apart evenly, none above the chart.
+ends.sort(function (a, b) { return a.y - b.y; });
+for (var pass = 0; pass < 100; pass++) {
+  ends[0].y = Math.max(ends[0].y, PAD.t);
+  for (var n = 1; n < ends.length; n++) {
+    var push = (14 - ends[n].y + ends[n - 1].y) / 2;
+    if (push > 0) { ends[n - 1].y -= push; ends[n].y += push; }
+  }
+}
+ends.forEach(function (e) { e.text.setAttribute("x", e.x); e.text.setAttribute("y", e.y + 4); });
 
 // hover crosshair + tooltip
 var tip = document.getElementById("tip");
