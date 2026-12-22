@@ -1,9 +1,11 @@
 package com.jdbccoverage.detector
 
+import com.github.javaparser.StaticJavaParser
 import com.github.javaparser.ast.CompilationUnit
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration
 import com.github.javaparser.ast.body.MethodDeclaration
 import com.github.javaparser.ast.expr.Expression
+import com.github.javaparser.ast.expr.NameExpr
 import com.github.javaparser.ast.stmt.ReturnStmt
 import com.github.javaparser.ast.stmt.Statement
 import com.jdbccoverage.model.ImplementationStatus
@@ -38,49 +40,52 @@ class ImplementationDetector(
 ) {
 
     /**
-     * Detect implementation status for a spec method in the given class.
-     * Searches the class and its parent classes in the source.
+     * Detect how [classDecl] implements [specMethod].
+     *
+     * Searches the class and then its superclasses found in the parsed sources. When
+     * none of them declares the method and the spec carries the JDK's default
+     * declaration ([MethodSignature.jdkDefault]), that declaration is classified
+     * instead and flagged [Detection.jdkDefault] (spec-3, design 4.3).
      */
     fun detect(
         specMethod: MethodSignature,
         classDecl: ClassOrInterfaceDeclaration,
-    ): ImplementationStatus {
-        // Search in the class itself
-        val method = findMatchingMethod(specMethod, classDecl)
-        if (method != null) {
-            return analyzeMethodBody(method)
-        }
+    ): Detection {
+        val chain = classChain(classDecl)
+        val driverMethod = chain.firstNotNullOfOrNull { findMatchingMethod(specMethod, it) }
+        val method = driverMethod
+            ?: specMethod.jdkDefault?.let { parseJdkDefault(it) }
+            ?: return Detection(ImplementationStatus.NotFound)
 
-        // Search in parent classes within the same compilation unit set
-        val parentResult = searchParentClasses(specMethod, classDecl)
-        if (parentResult != null) {
-            return parentResult
-        }
-
-        return ImplementationStatus.NotFound
+        val status = analyzeMethodBody(method, specMethod.fixedAnswer, chain)
+        return Detection(
+            status = status,
+            jdkDefault = driverMethod == null,
+            unusedParams = if (status in UNUSED_PARAM_STATUSES) unusedParameters(method) else emptyList(),
+        )
     }
 
     /**
-     * Walk up the inheritance chain looking for the method in parent classes.
+     * The class followed by its superclasses found in the parsed sources, nearest first.
+     * Stops at a class already in the chain, so a self-referencing `extends` cannot loop.
      */
-    private fun searchParentClasses(
-        specMethod: MethodSignature,
-        classDecl: ClassOrInterfaceDeclaration,
-    ): ImplementationStatus? {
-        val parentTypeName = classDecl.extendedTypes.firstOrNull()?.nameAsString
-            ?: return null
-
-        val parentClass = findClassByName(parentTypeName, classDecl)
-            ?: return null
-
-        val method = findMatchingMethod(specMethod, parentClass)
-        if (method != null) {
-            return analyzeMethodBody(method)
+    private fun classChain(classDecl: ClassOrInterfaceDeclaration): List<ClassOrInterfaceDeclaration> {
+        val chain = mutableListOf(classDecl)
+        while (true) {
+            val current = chain.last()
+            val parentName = current.extendedTypes.firstOrNull()?.nameAsString ?: break
+            val parent = findClassByName(parentName, current) ?: break
+            if (chain.any { it === parent }) break
+            chain += parent
         }
-
-        // Continue up the chain recursively
-        return searchParentClasses(specMethod, parentClass)
+        return chain
     }
+
+    /** Parse a JDK default declaration ([MethodSignature.jdkDefault]) into a method with a body. */
+    private fun parseJdkDefault(declaration: String): MethodDeclaration =
+        StaticJavaParser.parse("interface JdkDefault {\n$declaration}")
+            .findFirst(MethodDeclaration::class.java)
+            .orElseThrow { IllegalStateException("No method in jdkDefault declaration:\n$declaration") }
 
     /**
      * Find a class declaration by simple name.
@@ -203,6 +208,9 @@ class ImplementationDetector(
      *
      * 1. No body (abstract/interface)  → NotFound
      * 2. Empty body {}                 → ReturnsDefault
+     * 2a. spec-3: a [fixedAnswer] method whose body is
+     *     `(validation/logging call)* return <fixed value>;` → ConstantAnswer
+     *     ([isFixedValue]; static fields are looked up in [chain])
      *
      * Single-statement methods:
      * 3a. throw UnsupportedOperationException / SQLFeatureNotSupportedException → ThrowsUnsupported
@@ -221,13 +229,22 @@ class ImplementationDetector(
      * 4c. void method with only validation/logging calls               → ReturnsDefault
      * 4d. otherwise                                                    → FullyImplemented
      */
-    internal fun analyzeMethodBody(method: MethodDeclaration): ImplementationStatus {
+    internal fun analyzeMethodBody(
+        method: MethodDeclaration,
+        fixedAnswer: Boolean = false,
+        chain: List<ClassOrInterfaceDeclaration> = emptyList(),
+    ): ImplementationStatus {
         val body = method.body.orElse(null)
             ?: return ImplementationStatus.NotFound
 
         val statements = body.statements
         if (statements.isEmpty()) {
             return ImplementationStatus.ReturnsDefault
+        }
+
+        // spec-3 (design 4.2): a fixed-answer method answering with a constant is implemented.
+        if (fixedAnswer && isConstantAnswer(statements, chain)) {
+            return ImplementationStatus.ConstantAnswer
         }
 
         // ── Single-statement analysis ─────────────────────────────────────
@@ -464,6 +481,19 @@ class ImplementationDetector(
         val STUB_EXCEPTION_NAME_REGEX = Regex(
             """\b(?:NotUpdatable|OperationNotSupportedException|NotImplementedException|NotSupportedException)\b""",
         )
+
+        /** Upper-case constant name, e.g. `SQL_MAX_CHAR_LITERAL_LEN` (design 4.2). */
+        val CONSTANT_NAME_REGEX = Regex("[A-Z][A-Z0-9_]*")
+
+        /** Qualifier text read as a type name, e.g. `Connection`, `java.sql.Connection` (design 4.2). */
+        val TYPE_NAME_REGEX = Regex("""([a-z]\w*\.)*[A-Z]\w*""")
+
+        /** Statuses whose body gets [Detection.unusedParams] (design 4.4). */
+        val UNUSED_PARAM_STATUSES: Set<ImplementationStatus> = setOf(
+            ImplementationStatus.FullyImplemented,
+            ImplementationStatus.Delegates,
+            ImplementationStatus.Partial,
+        )
     }
 
     /**
@@ -482,6 +512,9 @@ class ImplementationDetector(
      * the same way (RETURNS_DEFAULT). Previously, the rule looked only at
      * "default" literals (false/null/0/"") which left ~250 supports*
      * methods misclassified as FullyImplemented.
+     *
+     * spec-3: a fixed-answer method that returns a constant never gets here;
+     * [isConstantAnswer] classifies it as ConstantAnswer first.
      *
      * Recognised shapes (all classified as ReturnsDefault):
      *   - void method,  all stmts are validation/logging
@@ -564,4 +597,76 @@ class ImplementationDetector(
         expr.isCharLiteralExpr -> true
         else -> false
     }
+
+    // ── spec-3: fixed answers and unused parameters ─────────────────────────
+
+    /** `(validation/logging call)* return <fixed value>;` with no statement cap (design 4.2). */
+    private fun isConstantAnswer(
+        statements: List<Statement>,
+        chain: List<ClassOrInterfaceDeclaration>,
+    ): Boolean {
+        val last = statements.last()
+        val expr = if (last.isReturnStmt) last.asReturnStmt().expression.orElse(null) else null
+        return expr != null &&
+            isFixedValue(expr, chain) &&
+            statements.dropLast(1).all { isValidationOrLoggingCall(it) }
+    }
+
+    /**
+     * A fixed value (design 4.2): a non-null literal; a static field, meaning an upper-case
+     * constant name, a static field declared in [chain], `this.` such a field, or a field
+     * qualified by a type name (`Type.X`, `pkg.Type.X`); or an expression built only from
+     * those with parentheses, unary, cast, and binary operators (string concatenation included).
+     * Method calls, instance fields, conditionals, object creation, and null are not fixed.
+     */
+    private fun isFixedValue(expr: Expression, chain: List<ClassOrInterfaceDeclaration>): Boolean = when {
+        expr.isNullLiteralExpr -> false
+        expr.isLiteralExpr -> true
+        expr.isEnclosedExpr -> isFixedValue(expr.asEnclosedExpr().inner, chain)
+        expr.isUnaryExpr -> isFixedValue(expr.asUnaryExpr().expression, chain)
+        expr.isCastExpr -> isFixedValue(expr.asCastExpr().expression, chain)
+        expr.isBinaryExpr ->
+            isFixedValue(expr.asBinaryExpr().left, chain) && isFixedValue(expr.asBinaryExpr().right, chain)
+        expr.isNameExpr -> expr.asNameExpr().nameAsString.let { name ->
+            CONSTANT_NAME_REGEX.matches(name) || isStaticField(name, chain)
+        }
+        expr.isFieldAccessExpr -> expr.asFieldAccessExpr().let { access ->
+            if (access.scope.isThisExpr) {
+                isStaticField(access.nameAsString, chain)
+            } else {
+                TYPE_NAME_REGEX.matches(access.scope.toString())
+            }
+        }
+        else -> false
+    }
+
+    /** True if a class in [chain] declares a static field named [name]. */
+    private fun isStaticField(name: String, chain: List<ClassOrInterfaceDeclaration>): Boolean =
+        chain.any { cls ->
+            cls.fields.any { field -> field.isStatic && field.variables.any { it.nameAsString == name } }
+        }
+
+    /**
+     * Parameters the body never references by name (design 4.4). References inside lambdas
+     * and anonymous classes count, because every [NameExpr] in the body is collected.
+     */
+    private fun unusedParameters(method: MethodDeclaration): List<String> {
+        val body = method.body.orElse(null) ?: return emptyList()
+        val referenced = body.findAll(NameExpr::class.java).map { it.nameAsString }.toSet()
+        return method.parameters.map { it.nameAsString }.filterNot { it in referenced }
+    }
 }
+
+/**
+ * What [ImplementationDetector.detect] found for one spec method.
+ *
+ * @property jdkDefault true when [status] comes from the JDK's default declaration
+ *     because the driver does not declare the method (design 4.3)
+ * @property unusedParams parameters the classified body never references; only for
+ *     FULLY_IMPLEMENTED, DELEGATES, and PARTIAL (design 4.4)
+ */
+data class Detection(
+    val status: ImplementationStatus,
+    val jdkDefault: Boolean = false,
+    val unusedParams: List<String> = emptyList(),
+)

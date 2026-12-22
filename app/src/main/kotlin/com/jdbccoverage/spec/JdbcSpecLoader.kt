@@ -91,15 +91,20 @@ class JdbcSpecLoader {
 
     companion object {
         /**
-         * Frozen spec identifier stamped into every snapshot. Bump ONLY when the
-         * bundled YAML set, its scope, or the metric's grouping changes — a bump
-         * rebases the daily history.
+         * Frozen spec identifier stamped into every snapshot. Bump it whenever the
+         * numbers change meaning: the bundled YAML set, its scope, the metric's
+         * grouping, or the classification rules. A bump rebases the daily history.
          *
          * spec-2: same 34 interfaces / 889 methods as spec-1, but coverage is now
          * reported per [SpecGroup] — the headline is MAIN (816), with PERIPHERAL (60)
          * and XA/JTA (13) as separate metrics (previously one flat 889 number).
+         *
+         * spec-3: same methods and groups; the classification changes. Fixed-answer
+         * methods answering with a constant count as implemented (CONSTANT_ANSWER),
+         * methods left to a JDK default are classified by that default, and more entry
+         * classes are pinned. See docs/superpowers/specs/2026-12-22-spec3-classification-design.md.
          */
-        const val SPEC_VERSION = "spec-2"
+        const val SPEC_VERSION = "spec-3"
 
         /**
          * The 34 measured JDBC interfaces (JDK 26 / Temurin 26.0.1, verified by reflection).

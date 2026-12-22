@@ -22,7 +22,7 @@ import java.time.Instant
 import java.util.concurrent.Callable
 
 /** Single source of truth for the tool version (shown in --version and stamped into reports). */
-const val TOOL_VERSION = "2.0.0"
+const val TOOL_VERSION = "2.1.0"
 
 @Command(
     name = "jdbc-coverage",
@@ -155,10 +155,13 @@ internal fun runAnalysis(
 
         val methodResults = methods.map { specMethod ->
             if (classDecl != null) {
+                val detection = detector.detect(specMethod, classDecl)
                 MethodResult(
                     specMethod = specMethod,
-                    status = detector.detect(specMethod, classDecl),
+                    status = detection.status,
                     implementingClass = implClassName,
+                    jdkDefault = detection.jdkDefault,
+                    unusedParams = detection.unusedParams,
                 )
             } else {
                 MethodResult(specMethod = specMethod, status = ImplementationStatus.NotFound)

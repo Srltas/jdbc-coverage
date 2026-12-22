@@ -283,6 +283,8 @@ class ImplementationDetectorTest {
     }
 
     // ── Bug 9: ANY literal return after validation is also a stub ───────────
+    // These use the default fixedAnswer = false. Fixed-answer methods (spec-3)
+    // answer with constants and are covered in ImplementationDetectorSpec3Test.
 
     @Test
     fun `Bug 9 should classify checkIsOpen then return true as ReturnsDefault`() {
