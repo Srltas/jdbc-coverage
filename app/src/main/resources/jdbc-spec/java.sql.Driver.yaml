@@ -17,10 +17,12 @@ methods:
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMinorVersion
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getPropertyInfo
   params:
   - String
@@ -31,6 +33,7 @@ methods:
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: getParentLogger
   params: []
   returns: Logger

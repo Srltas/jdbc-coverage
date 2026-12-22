@@ -34,3 +34,7 @@ methods:
   params: []
   returns: PooledConnectionBuilder
   since: 4.3
+  jdkDefault: |
+    default PooledConnectionBuilder createPooledConnectionBuilder() throws SQLException {
+          throw new SQLFeatureNotSupportedException("createPooledConnectionBuilder not implemented");
+    }

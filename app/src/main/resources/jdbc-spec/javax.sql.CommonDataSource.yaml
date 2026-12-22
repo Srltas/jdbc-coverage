@@ -28,3 +28,7 @@ methods:
   params: []
   returns: ShardingKeyBuilder
   since: 4.3
+  jdkDefault: |
+    default ShardingKeyBuilder createShardingKeyBuilder() throws SQLException {
+        throw new SQLFeatureNotSupportedException("createShardingKeyBuilder not implemented");
+    }

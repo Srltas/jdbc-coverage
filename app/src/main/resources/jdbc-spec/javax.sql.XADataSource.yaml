@@ -34,3 +34,7 @@ methods:
   params: []
   returns: XAConnectionBuilder
   since: 4.3
+  jdkDefault: |
+    default XAConnectionBuilder createXAConnectionBuilder() throws SQLException {
+          throw new SQLFeatureNotSupportedException("createXAConnectionBuilder not implemented");
+    }

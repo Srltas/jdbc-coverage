@@ -655,12 +655,22 @@ methods:
   - SQLType
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void registerOutParameter(int parameterIndex, SQLType sqlType)
+        throws SQLException {
+        throw new SQLFeatureNotSupportedException("registerOutParameter not implemented");
+    }
 - name: registerOutParameter
   params:
   - String
   - SQLType
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void registerOutParameter(String parameterName, SQLType sqlType)
+        throws SQLException {
+        throw new SQLFeatureNotSupportedException("registerOutParameter not implemented");
+    }
 - name: registerOutParameter
   params:
   - int
@@ -668,6 +678,11 @@ methods:
   - int
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void registerOutParameter(int parameterIndex, SQLType sqlType,
+            int scale) throws SQLException {
+        throw new SQLFeatureNotSupportedException("registerOutParameter not implemented");
+    }
 - name: registerOutParameter
   params:
   - int
@@ -675,6 +690,11 @@ methods:
   - String
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void registerOutParameter (int parameterIndex, SQLType sqlType,
+            String typeName) throws SQLException {
+        throw new SQLFeatureNotSupportedException("registerOutParameter not implemented");
+    }
 - name: registerOutParameter
   params:
   - String
@@ -682,6 +702,11 @@ methods:
   - int
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void registerOutParameter(String parameterName, SQLType sqlType,
+            int scale) throws SQLException {
+        throw new SQLFeatureNotSupportedException("registerOutParameter not implemented");
+    }
 - name: registerOutParameter
   params:
   - String
@@ -689,6 +714,11 @@ methods:
   - String
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void registerOutParameter (String parameterName, SQLType sqlType,
+            String typeName) throws SQLException {
+        throw new SQLFeatureNotSupportedException("registerOutParameter not implemented");
+    }
 - name: setObject
   params:
   - String
@@ -696,6 +726,11 @@ methods:
   - SQLType
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void setObject(String parameterName, Object x, SQLType targetSqlType)
+       throws SQLException {
+       throw new SQLFeatureNotSupportedException("setObject not implemented");
+    }
 - name: setObject
   params:
   - String
@@ -704,3 +739,8 @@ methods:
   - int
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void setObject(String parameterName, Object x, SQLType targetSqlType,
+            int scaleOrLength) throws SQLException {
+       throw new SQLFeatureNotSupportedException("setObject not implemented");
+    }

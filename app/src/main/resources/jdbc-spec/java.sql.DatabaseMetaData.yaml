@@ -6,22 +6,27 @@ methods:
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: allTablesAreSelectable
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: dataDefinitionCausesTransactionCommit
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: dataDefinitionIgnoredInTransactions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: doesMaxRowSizeIncludeBlobs
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: getBestRowIdentifier
   params:
   - String
@@ -35,10 +40,12 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getCatalogTerm
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getCatalogs
   params: []
   returns: ResultSet
@@ -73,6 +80,7 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getDatabaseProductVersion
   params: []
   returns: String
@@ -81,22 +89,27 @@ methods:
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getDriverMajorVersion
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getDriverMinorVersion
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getDriverName
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getDriverVersion
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getExportedKeys
   params:
   - String
@@ -108,10 +121,12 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getIdentifierQuoteString
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getImportedKeys
   params:
   - String
@@ -132,86 +147,107 @@ methods:
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxCatalogNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxCharLiteralLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxColumnNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxColumnsInGroupBy
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxColumnsInIndex
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxColumnsInOrderBy
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxColumnsInSelect
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxColumnsInTable
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxConnections
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxCursorNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxIndexLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxProcedureNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxRowSize
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxSchemaNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxStatementLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxStatements
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxTableNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxTablesInSelect
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getMaxUserNameLength
   params: []
   returns: int
   since: 1.0
+  fixedAnswer: true
 - name: getNumericFunctions
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getPrimaryKeys
   params:
   - String
@@ -231,6 +267,7 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getProcedures
   params:
   - String
@@ -242,10 +279,12 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getSchemaTerm
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getSchemas
   params: []
   returns: ResultSet
@@ -254,14 +293,17 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getStringFunctions
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getSystemFunctions
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getTablePrivileges
   params:
   - String
@@ -285,6 +327,7 @@ methods:
   params: []
   returns: String
   since: 1.0
+  fixedAnswer: true
 - name: getTypeInfo
   params: []
   returns: ResultSet
@@ -308,6 +351,7 @@ methods:
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: isReadOnly
   params: []
   returns: boolean
@@ -316,290 +360,361 @@ methods:
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: nullsAreSortedAtEnd
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: nullsAreSortedAtStart
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: nullsAreSortedHigh
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: nullsAreSortedLow
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: storesLowerCaseIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: storesLowerCaseQuotedIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: storesMixedCaseIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: storesMixedCaseQuotedIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: storesUpperCaseIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: storesUpperCaseQuotedIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsANSI92EntryLevelSQL
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsANSI92FullSQL
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsANSI92IntermediateSQL
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsAlterTableWithAddColumn
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsAlterTableWithDropColumn
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCatalogsInDataManipulation
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCatalogsInIndexDefinitions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCatalogsInPrivilegeDefinitions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCatalogsInProcedureCalls
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCatalogsInTableDefinitions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsColumnAliasing
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsConvert
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsConvert
   params:
   - int
   - int
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCoreSQLGrammar
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsCorrelatedSubqueries
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsDataDefinitionAndDataManipulationTransactions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsDataManipulationTransactionsOnly
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsDifferentTableCorrelationNames
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsExpressionsInOrderBy
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsExtendedSQLGrammar
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsFullOuterJoins
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsGroupBy
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsGroupByBeyondSelect
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsGroupByUnrelated
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsIntegrityEnhancementFacility
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsLikeEscapeClause
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsLimitedOuterJoins
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsMinimumSQLGrammar
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsMixedCaseIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsMixedCaseQuotedIdentifiers
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsMultipleResultSets
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsMultipleTransactions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsNonNullableColumns
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsOpenCursorsAcrossCommit
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsOpenCursorsAcrossRollback
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsOpenStatementsAcrossCommit
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsOpenStatementsAcrossRollback
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsOrderByUnrelated
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsOuterJoins
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsPositionedDelete
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsPositionedUpdate
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSchemasInDataManipulation
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSchemasInIndexDefinitions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSchemasInPrivilegeDefinitions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSchemasInProcedureCalls
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSchemasInTableDefinitions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSelectForUpdate
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsStoredProcedures
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSubqueriesInComparisons
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSubqueriesInExists
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSubqueriesInIns
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsSubqueriesInQuantifieds
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsTableCorrelationNames
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsTransactionIsolationLevel
   params:
   - int
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsTransactions
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsUnion
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: supportsUnionAll
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: usesLocalFilePerTable
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: usesLocalFiles
   params: []
   returns: boolean
   since: 1.0
+  fixedAnswer: true
 - name: deletesAreDetected
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: getConnection
   params: []
   returns: Connection
@@ -617,56 +732,67 @@ methods:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: othersDeletesAreVisible
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: othersInsertsAreVisible
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: othersUpdatesAreVisible
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: ownDeletesAreVisible
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: ownInsertsAreVisible
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: ownUpdatesAreVisible
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: supportsBatchUpdates
   params: []
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: supportsResultSetConcurrency
   params:
   - int
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: supportsResultSetType
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: updatesAreDetected
   params:
   - int
   returns: boolean
   since: 2.0
+  fixedAnswer: true
 - name: getAttributes
   params:
   - String
@@ -687,18 +813,22 @@ methods:
   params: []
   returns: int
   since: 3.0
+  fixedAnswer: true
 - name: getJDBCMinorVersion
   params: []
   returns: int
   since: 3.0
+  fixedAnswer: true
 - name: getResultSetHoldability
   params: []
   returns: int
   since: 3.0
+  fixedAnswer: true
 - name: getSQLStateType
   params: []
   returns: int
   since: 3.0
+  fixedAnswer: true
 - name: getSuperTables
   params:
   - String
@@ -717,35 +847,43 @@ methods:
   params: []
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: supportsGetGeneratedKeys
   params: []
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: supportsMultipleOpenResults
   params: []
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: supportsNamedParameters
   params: []
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: supportsResultSetHoldability
   params:
   - int
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: supportsSavepoints
   params: []
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: supportsStatementPooling
   params: []
   returns: boolean
   since: 3.0
+  fixedAnswer: true
 - name: autoCommitFailureClosesAllResultSets
   params: []
   returns: boolean
   since: 4.0
+  fixedAnswer: true
 - name: getClientInfoProperties
   params: []
   returns: ResultSet
@@ -769,6 +907,7 @@ methods:
   params: []
   returns: RowIdLifetime
   since: 4.0
+  fixedAnswer: true
 - name: getSchemas
   params:
   - String
@@ -779,10 +918,12 @@ methods:
   params: []
   returns: boolean
   since: 4.0
+  fixedAnswer: true
 - name: generatedKeyAlwaysReturned
   params: []
   returns: boolean
   since: 4.1
+  fixedAnswer: true
 - name: getPseudoColumns
   params:
   - String
@@ -795,11 +936,26 @@ methods:
   params: []
   returns: long
   since: 4.2
+  fixedAnswer: true
+  jdkDefault: |
+    default long getMaxLogicalLobSize() throws SQLException {
+        return 0;
+    }
 - name: supportsRefCursors
   params: []
   returns: boolean
   since: 4.2
+  fixedAnswer: true
+  jdkDefault: |
+    default boolean supportsRefCursors() throws SQLException{
+        return false;
+    }
 - name: supportsSharding
   params: []
   returns: boolean
   since: 4.3
+  fixedAnswer: true
+  jdkDefault: |
+    default boolean supportsSharding() throws SQLException {
+        return false;
+    }

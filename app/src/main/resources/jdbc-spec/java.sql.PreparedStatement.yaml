@@ -340,6 +340,10 @@ methods:
   params: []
   returns: long
   since: 4.2
+  jdkDefault: |
+    default long executeLargeUpdate() throws SQLException {
+        throw new UnsupportedOperationException("executeLargeUpdate not implemented");
+    }
 - name: setObject
   params:
   - int
@@ -347,6 +351,11 @@ methods:
   - SQLType
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void setObject(int parameterIndex, Object x, SQLType targetSqlType)
+      throws SQLException {
+        throw new SQLFeatureNotSupportedException("setObject not implemented");
+    }
 - name: setObject
   params:
   - int
@@ -355,3 +364,8 @@ methods:
   - int
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void setObject(int parameterIndex, Object x, SQLType targetSqlType,
+             int scaleOrLength) throws SQLException {
+        throw new SQLFeatureNotSupportedException("setObject not implemented");
+    }

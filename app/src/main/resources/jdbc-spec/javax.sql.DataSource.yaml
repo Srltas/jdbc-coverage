@@ -34,3 +34,7 @@ methods:
   params: []
   returns: ConnectionBuilder
   since: 4.3
+  jdkDefault: |
+    default ConnectionBuilder createConnectionBuilder() throws SQLException {
+          throw new SQLFeatureNotSupportedException("createConnectionBuilder not implemented");
+    }

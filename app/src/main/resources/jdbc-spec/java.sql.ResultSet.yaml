@@ -1034,6 +1034,11 @@ methods:
   - SQLType
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void updateObject(int columnIndex, Object x, SQLType targetSqlType)
+            throws SQLException {
+        throw new SQLFeatureNotSupportedException("updateObject not implemented");
+    }
 - name: updateObject
   params:
   - String
@@ -1041,6 +1046,11 @@ methods:
   - SQLType
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void updateObject(String columnLabel, Object x,
+            SQLType targetSqlType) throws SQLException {
+        throw new SQLFeatureNotSupportedException("updateObject not implemented");
+    }
 - name: updateObject
   params:
   - int
@@ -1049,6 +1059,11 @@ methods:
   - int
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void updateObject(int columnIndex, Object x,
+            SQLType targetSqlType, int scaleOrLength)  throws SQLException {
+       throw new SQLFeatureNotSupportedException("updateObject not implemented");
+    }
 - name: updateObject
   params:
   - String
@@ -1057,3 +1072,8 @@ methods:
   - int
   returns: void
   since: 4.2
+  jdkDefault: |
+    default void updateObject(String columnLabel, Object x,
+            SQLType targetSqlType, int scaleOrLength) throws SQLException {
+        throw new SQLFeatureNotSupportedException("updateObject not implemented");
+    }

@@ -83,6 +83,8 @@ class JdbcSpecLoader {
                 parameterTypes = params,
                 returnType = returns,
                 jdbcVersion = JdbcVersion.fromString(since) ?: JdbcVersion.V1_0,
+                fixedAnswer = methodNode.get("fixedAnswer")?.asBoolean() ?: false,
+                jdkDefault = methodNode.get("jdkDefault")?.asText(),
             )
         }
     }

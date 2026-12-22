@@ -264,27 +264,47 @@ methods:
   params: []
   returns: void
   since: 4.3
+  jdkDefault: |
+    default void beginRequest() throws SQLException {
+    }
 - name: endRequest
   params: []
   returns: void
   since: 4.3
+  jdkDefault: |
+    default void endRequest() throws SQLException {
+    }
 - name: setShardingKey
   params:
   - ShardingKey
   returns: void
   since: 4.3
+  jdkDefault: |
+    default void setShardingKey(ShardingKey shardingKey) throws SQLException {
+        throw new SQLFeatureNotSupportedException("setShardingKey not implemented");
+    }
 - name: setShardingKey
   params:
   - ShardingKey
   - ShardingKey
   returns: void
   since: 4.3
+  jdkDefault: |
+    default void setShardingKey(ShardingKey shardingKey, ShardingKey superShardingKey)
+            throws SQLException {
+        throw new SQLFeatureNotSupportedException("setShardingKey not implemented");
+    }
 - name: setShardingKeyIfValid
   params:
   - ShardingKey
   - int
   returns: boolean
   since: 4.3
+  jdkDefault: |
+    default boolean setShardingKeyIfValid(ShardingKey shardingKey, int timeout)
+            throws SQLException {
+        throw new SQLFeatureNotSupportedException("setShardingKeyIfValid not implemented");
+    }
 - name: setShardingKeyIfValid
   params:
   - ShardingKey
@@ -292,24 +312,47 @@ methods:
   - int
   returns: boolean
   since: 4.3
+  jdkDefault: |
+    default boolean setShardingKeyIfValid(ShardingKey shardingKey,
+            ShardingKey superShardingKey, int timeout)
+            throws SQLException {
+        throw new SQLFeatureNotSupportedException("setShardingKeyIfValid not implemented");
+    }
 - name: enquoteIdentifier
   params:
   - String
   - boolean
   returns: String
   since: 4.5
+  jdkDefault: |
+    default String enquoteIdentifier(String identifier, boolean alwaysDelimit) throws SQLException {
+        String delimiter = this.getMetaData().getIdentifierQuoteString();
+        return SQLUtils.enquoteIdentifier(delimiter, identifier, alwaysDelimit);
+    }
 - name: enquoteLiteral
   params:
   - String
   returns: String
   since: 4.5
+  jdkDefault: |
+    default String enquoteLiteral(String val) throws SQLException {
+        return SQLUtils.enquoteLiteral(val);
+    }
 - name: enquoteNCharLiteral
   params:
   - String
   returns: String
   since: 4.5
+  jdkDefault: |
+    default String enquoteNCharLiteral(String val) throws SQLException {
+        return SQLUtils.enquoteNCharLiteral(val);
+    }
 - name: isSimpleIdentifier
   params:
   - String
   returns: boolean
   since: 4.5
+  jdkDefault: |
+    default boolean isSimpleIdentifier(String identifier) throws SQLException {
+        return SQLUtils.isSimpleIdentifier(identifier);
+    }

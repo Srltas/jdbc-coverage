@@ -115,3 +115,7 @@ methods:
   - Class
   returns: T
   since: 4.2
+  jdkDefault: |
+    default <T> T readObject(Class<T> type) throws SQLException {
+       throw new SQLFeatureNotSupportedException();
+    }

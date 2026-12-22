@@ -3,6 +3,7 @@ package com.jdbccoverage.spec
 import com.jdbccoverage.model.JdbcScope
 import com.jdbccoverage.model.JdbcVersion
 import com.jdbccoverage.model.SpecGroup
+import com.jdbccoverage.report.json.createObjectMapper
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -152,5 +153,86 @@ class JdbcSpecLoaderTest {
         assertThat(byGroup[SpecGroup.PERIPHERAL]).isEqualTo(60)
         assertThat(byGroup[SpecGroup.XA]).isEqualTo(13)
         assertThat(byGroup.values.sum()).isEqualTo(889)
+    }
+
+    @Test
+    fun `parses fixedAnswer and jdkDefault traits`() {
+        // Given
+        val yaml = """
+            methods:
+            - name: supportsRefCursors
+              params: []
+              returns: boolean
+              since: 4.2
+              fixedAnswer: true
+              jdkDefault: |
+                default boolean supportsRefCursors() throws SQLException {
+                    return false;
+                }
+            - name: getURL
+              params: []
+              returns: String
+              since: 1.0
+        """.trimIndent()
+
+        // When
+        val (refCursors, url) = loader.parseYaml("java.sql.DatabaseMetaData", yaml.byteInputStream())
+
+        // Then
+        assertThat(refCursors.fixedAnswer).isTrue()
+        assertThat(refCursors.jdkDefault)
+            .isEqualTo("default boolean supportsRefCursors() throws SQLException {\n    return false;\n}\n")
+        assertThat(url.fixedAnswer).isFalse()
+        assertThat(url.jdkDefault).isNull()
+    }
+
+    @Test
+    fun `spec-3 marks 147 fixed-answer methods`() {
+        // When
+        val fixed = loader.loadAll().filter { it.fixedAnswer }
+
+        // Then
+        assertThat(fixed.groupingBy { it.interfaceName }.eachCount()).containsExactlyInAnyOrderEntriesOf(
+            mapOf("java.sql.DatabaseMetaData" to 144, "java.sql.Driver" to 3),
+        )
+        assertThat(fixed.filter { it.jdbcVersion.ordinal <= JdbcVersion.V4_2.ordinal }).hasSize(146)
+        val dmd = loader.loadInterface("java.sql.DatabaseMetaData").associateBy { it.matchKey }
+        listOf("getDatabaseProductName()", "supportsConvert(int,int)", "getRowIdLifetime()").forEach {
+            assertThat(dmd.getValue(it).fixedAnswer).describedAs(it).isTrue()
+        }
+        listOf(
+            "getURL()", "getUserName()", "getDatabaseProductVersion()", "getDatabaseMajorVersion()",
+            "getDatabaseMinorVersion()", "isReadOnly()", "getTables(String,String,String,String[])",
+        ).forEach {
+            assertThat(dmd.getValue(it).fixedAnswer).describedAs(it).isFalse()
+        }
+    }
+
+    @Test
+    fun `spec-3 carries 50 JDK default declarations`() {
+        // When
+        val withDefault = loader.loadAll().filter { it.jdkDefault != null }
+        val largeCount = loader.loadInterface("java.sql.Statement").single { it.matchKey == "getLargeUpdateCount()" }
+
+        // Then
+        assertThat(withDefault).hasSize(50)
+        assertThat(withDefault.filter { it.jdbcVersion.ordinal <= JdbcVersion.V4_2.ordinal }).hasSize(27)
+        assertThat(largeCount.jdkDefault)
+            .startsWith("default long getLargeUpdateCount() throws SQLException {")
+            .contains("throw new UnsupportedOperationException(\"getLargeUpdateCount not implemented\");")
+    }
+
+    @Test
+    fun `spec traits are not written to JSON`() {
+        // Given
+        val refCursors = loader.loadInterface("java.sql.DatabaseMetaData").single { it.matchKey == "supportsRefCursors()" }
+
+        // When
+        val json = createObjectMapper().writeValueAsString(refCursors)
+
+        // Then
+        assertThat(refCursors.fixedAnswer).isTrue()
+        assertThat(refCursors.jdkDefault).isNotNull()
+        assertThat(json).contains("\"matchKey\"").doesNotContain("fixedAnswer").doesNotContain("jdkDefault")
     }
 }
