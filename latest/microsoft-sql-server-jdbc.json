@@ -1,7 +1,7 @@
 {
   "driverName" : "Microsoft SQL Server JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/mssql-jdbc/src/main/java",
-  "analyzedAt" : "2026-12-23T00:14:31.317336080Z",
+  "analyzedAt" : "2026-12-24T00:02:25.875111859Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
@@ -14536,7 +14536,7 @@
   "profileUsed" : "mssql",
   "specVersion" : "spec-3",
   "toolVersion" : "2.1.0",
-  "sourceCommit" : "1c3f66e1ae554e46d4189e6f9a2f41eb16cd6a2a",
+  "sourceCommit" : "3f02f94009325f4e4c423bd83c4f115038b4260d",
   "totalMethods" : 816,
   "totalImplemented" : 756,
   "totalStub" : 20,
