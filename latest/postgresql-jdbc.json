@@ -1,7 +1,7 @@
 {
   "driverName" : "PostgreSQL JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/pgjdbc/pgjdbc/src/main/java",
-  "analyzedAt" : "2026-12-26T23:28:16.634393932Z",
+  "analyzedAt" : "2026-12-27T23:34:26.970485480Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "org.postgresql.Driver",
@@ -118,11 +118,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 7,
     "implemented" : 7,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "java.sql.Connection",
     "implementingClass" : "org.postgresql.jdbc.PgConnection",
@@ -1119,11 +1119,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 82.25806451612904,
     "total" : 62,
     "implemented" : 51,
     "stub" : 11,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 82.25806451612904
   }, {
     "interfaceName" : "java.sql.Statement",
     "implementingClass" : "org.postgresql.jdbc.PgStatement",
@@ -1992,11 +1992,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 94.44444444444444,
     "total" : 54,
     "implemented" : 51,
     "stub" : 3,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 94.44444444444444
   }, {
     "interfaceName" : "java.sql.PreparedStatement",
     "implementingClass" : "org.postgresql.jdbc.PgPreparedStatement",
@@ -2929,11 +2929,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 72.41379310344827,
     "total" : 58,
     "implemented" : 42,
     "stub" : 16,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 72.41379310344827
   }, {
     "interfaceName" : "java.sql.CallableStatement",
     "implementingClass" : "org.postgresql.jdbc.PgCallableStatement",
@@ -4874,11 +4874,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 21.487603305785125,
     "total" : 121,
     "implemented" : 26,
     "stub" : 95,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 21.487603305785125
   }, {
     "interfaceName" : "java.sql.ResultSet",
     "implementingClass" : "org.postgresql.jdbc.PgResultSet",
@@ -7971,11 +7971,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 80.31088082901555,
     "total" : 193,
     "implemented" : 155,
     "stub" : 38,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 80.31088082901555
   }, {
     "interfaceName" : "java.sql.DatabaseMetaData",
     "implementingClass" : "org.postgresql.jdbc.PgDatabaseMetaData",
@@ -10812,11 +10812,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 97.17514124293785,
     "total" : 177,
     "implemented" : 172,
     "stub" : 5,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 97.17514124293785
   }, {
     "interfaceName" : "java.sql.ResultSetMetaData",
     "implementingClass" : "org.postgresql.jdbc.PgResultSetMetaData",
@@ -11157,11 +11157,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 76.19047619047619,
     "total" : 21,
     "implemented" : 16,
     "stub" : 5,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 76.19047619047619
   }, {
     "interfaceName" : "java.sql.ParameterMetaData",
     "implementingClass" : "org.postgresql.jdbc.PgParameterMetaData",
@@ -11310,11 +11310,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 77.77777777777779,
     "total" : 9,
     "implemented" : 7,
     "stub" : 2,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 77.77777777777779
   }, {
     "interfaceName" : "java.sql.Savepoint",
     "implementingClass" : "org.postgresql.jdbc.PSQLSavepoint",
@@ -11351,11 +11351,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 2,
     "implemented" : 2,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "java.sql.Blob",
     "implementingClass" : "org.postgresql.jdbc.PgBlob",
@@ -11552,11 +11552,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 12,
     "implemented" : 12,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "java.sql.Clob",
     "implementingClass" : "org.postgresql.jdbc.PgClob",
@@ -11785,11 +11785,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 14,
     "implemented" : 14,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "java.sql.Array",
     "implementingClass" : "org.postgresql.jdbc.PgArray",
@@ -11986,11 +11986,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 12,
     "implemented" : 12,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "java.sql.Struct",
     "implementingClass" : null,
@@ -12043,11 +12043,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 3,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 3
+    "notFound" : 3,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.Ref",
     "implementingClass" : null,
@@ -12116,11 +12116,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 4,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 4
+    "notFound" : 4,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.RowId",
     "implementingClass" : null,
@@ -12189,11 +12189,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 4,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 4
+    "notFound" : 4,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.SQLXML",
     "implementingClass" : "org.postgresql.jdbc.PgSQLXML",
@@ -12358,11 +12358,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 10,
     "implemented" : 10,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "java.sql.Wrapper",
     "implementingClass" : "org.postgresql.jdbc.PgConnection",
@@ -12399,11 +12399,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 2,
     "implemented" : 2,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "javax.sql.CommonDataSource",
     "implementingClass" : "org.postgresql.xa.PGXADataSource",
@@ -12504,11 +12504,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 50.0,
     "total" : 6,
     "implemented" : 3,
     "stub" : 3,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 50.0
   }, {
     "interfaceName" : "javax.sql.DataSource",
     "implementingClass" : "org.postgresql.ds.PGSimpleDataSource",
@@ -12625,11 +12625,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 57.14285714285714,
     "total" : 7,
     "implemented" : 4,
     "stub" : 3,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 57.14285714285714
   }, {
     "interfaceName" : "javax.sql.ConnectionPoolDataSource",
     "implementingClass" : "org.postgresql.ds.PGConnectionPoolDataSource",
@@ -12746,11 +12746,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 57.14285714285714,
     "total" : 7,
     "implemented" : 4,
     "stub" : 3,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 57.14285714285714
   }, {
     "interfaceName" : "javax.sql.XADataSource",
     "implementingClass" : "org.postgresql.xa.PGXADataSource",
@@ -12867,11 +12867,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 57.14285714285714,
     "total" : 7,
     "implemented" : 4,
     "stub" : 3,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 57.14285714285714
   }, {
     "interfaceName" : "javax.sql.PooledConnection",
     "implementingClass" : "org.postgresql.ds.PGPooledConnection",
@@ -12972,11 +12972,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
-    "coveragePercent" : 66.66666666666666,
     "total" : 6,
     "implemented" : 4,
     "stub" : 2,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 66.66666666666666
   }, {
     "interfaceName" : "javax.sql.XAConnection",
     "implementingClass" : "org.postgresql.xa.PGXAConnection",
@@ -12997,11 +12997,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 1,
     "implemented" : 1,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   }, {
     "interfaceName" : "javax.sql.PooledConnectionBuilder",
     "implementingClass" : null,
@@ -13086,11 +13086,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 5,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 5
+    "notFound" : 5,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "javax.sql.XAConnectionBuilder",
     "implementingClass" : null,
@@ -13175,11 +13175,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 5,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 5
+    "notFound" : 5,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.ConnectionBuilder",
     "implementingClass" : null,
@@ -13264,11 +13264,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 5,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 5
+    "notFound" : 5,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.ShardingKeyBuilder",
     "implementingClass" : null,
@@ -13305,11 +13305,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 2,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 2
+    "notFound" : 2,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.SQLInput",
     "implementingClass" : null,
@@ -13762,11 +13762,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 28,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 28
+    "notFound" : 28,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.SQLOutput",
     "implementingClass" : null,
@@ -14219,11 +14219,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 28,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 28
+    "notFound" : 28,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.SQLType",
     "implementingClass" : null,
@@ -14276,11 +14276,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 3,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 3
+    "notFound" : 3,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "java.sql.DriverAction",
     "implementingClass" : null,
@@ -14301,11 +14301,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
-    "coveragePercent" : 0.0,
     "total" : 1,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 1
+    "notFound" : 1,
+    "coveragePercent" : 0.0
   }, {
     "interfaceName" : "javax.transaction.xa.XAResource",
     "implementingClass" : "org.postgresql.xa.PGXAConnection",
@@ -14470,11 +14470,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 70.0,
     "total" : 10,
     "implemented" : 7,
     "stub" : 3,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 70.0
   }, {
     "interfaceName" : "javax.transaction.xa.Xid",
     "implementingClass" : "org.postgresql.xa.RecoveredXid",
@@ -14527,11 +14527,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
-    "coveragePercent" : 100.0,
     "total" : 3,
     "implemented" : 3,
     "stub" : 0,
-    "notFound" : 0
+    "notFound" : 0,
+    "coveragePercent" : 100.0
   } ],
   "profileUsed" : "pgjdbc",
   "specVersion" : "spec-3",
