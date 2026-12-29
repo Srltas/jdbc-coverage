@@ -1,7 +1,7 @@
 {
   "driverName" : "CUBRID JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/cubrid-jdbc/src/jdbc",
-  "analyzedAt" : "2026-12-27T23:34:21.168310796Z",
+  "analyzedAt" : "2026-12-29T02:51:18.943799763Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDriver",
@@ -14536,7 +14536,7 @@
   "profileUsed" : "cubrid",
   "specVersion" : "spec-3",
   "toolVersion" : "2.1.0",
-  "sourceCommit" : "d57d05011732293cd7f35f170edd632287c1dd13",
+  "sourceCommit" : "75f26527b811a00e35b8419055fee5e09da5a81f",
   "totalMethods" : 816,
   "totalImplemented" : 577,
   "totalStub" : 180,
