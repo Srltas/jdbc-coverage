@@ -119,7 +119,7 @@ class JdbcSpecLoaderTest {
     }
 
     @Test
-    fun `frozen spec-3 interface list is pinned`() {
+    fun `frozen spec-4 interface list is pinned`() {
         assertThat(JdbcSpecLoader.JDBC_INTERFACES).hasSize(34)
         assertThat(JdbcSpecLoader.JDBC_INTERFACES).doesNotContain(
             "java.sql.SQLData",
@@ -131,23 +131,23 @@ class JdbcSpecLoaderTest {
     }
 
     @Test
-    fun `frozen spec-3 has exactly 889 methods`() {
+    fun `frozen spec-4 has exactly 889 methods`() {
         assertThat(loader.loadAll()).hasSize(889)
     }
 
     @Test
-    fun `spec version constant is spec-3`() {
-        assertThat(JdbcSpecLoader.SPEC_VERSION).isEqualTo("spec-3")
+    fun `spec version constant is spec-4`() {
+        assertThat(JdbcSpecLoader.SPEC_VERSION).isEqualTo("spec-4")
     }
 
     @Test
-    fun `spec-3 has 849 methods at or below JDBC 4-2`() {
+    fun `spec-4 has 849 methods at or below JDBC 4-2`() {
         val upTo42 = loader.loadAll().filter { it.jdbcVersion.ordinal <= JdbcVersion.V4_2.ordinal }
         assertThat(upTo42).hasSize(849)
     }
 
     @Test
-    fun `spec-3 partitions methods into MAIN 816, PERIPHERAL 60, XA 13`() {
+    fun `spec-4 partitions methods into MAIN 816, PERIPHERAL 60, XA 13`() {
         val byGroup = loader.loadAll().groupingBy { JdbcScope.groupOf(it.interfaceName) }.eachCount()
         assertThat(byGroup[SpecGroup.MAIN]).isEqualTo(816)
         assertThat(byGroup[SpecGroup.PERIPHERAL]).isEqualTo(60)
@@ -187,7 +187,7 @@ class JdbcSpecLoaderTest {
     }
 
     @Test
-    fun `spec-3 marks 147 fixed-answer methods`() {
+    fun `spec-4 marks 147 fixed-answer methods`() {
         // When
         val fixed = loader.loadAll().filter { it.fixedAnswer }
 
@@ -209,7 +209,7 @@ class JdbcSpecLoaderTest {
     }
 
     @Test
-    fun `spec-3 carries 50 JDK default declarations`() {
+    fun `spec-4 carries 50 JDK default declarations`() {
         // When
         val withDefault = loader.loadAll().filter { it.jdkDefault != null }
         val largeCount = loader.loadInterface("java.sql.Statement").single { it.matchKey == "getLargeUpdateCount()" }

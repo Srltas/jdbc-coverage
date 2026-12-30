@@ -234,7 +234,6 @@ class ImplementationDetectorTest {
 
     @Test
     fun `Bug 8 should classify validation plus logging plus return as ReturnsDefault`() {
-        // 3-statement body still within the size<=3 bound
         val method = parseMethod("""
             public String getCursorName() throws SQLException {
                 checkIsOpen();

@@ -12,10 +12,10 @@
 #    situation. We pin the canonical implementor for the four most-affected
 #    interfaces.
 #
-# 2. Stub helper method. SQLServerException.throwNotSupportedException(...)
-#    is a static helper that itself throws but doesn't contain the `throw`
-#    keyword textually. The generic detector classifies methods using it as
-#    Partial; this profile reclassifies them as stubs (THROWS_SQL_EXCEPTION).
+# 2. Stub helper methods. The static helpers of SQLServerException listed below
+#    always throw, but a call to them doesn't contain the `throw` keyword. The
+#    generic detector takes methods that do nothing but call one for implemented;
+#    this profile reclassifies them as stubs.
 
 name: mssql
 displayName: "Microsoft SQL Server JDBC"
@@ -34,4 +34,8 @@ entryClasses:
 
 stubHelpers:
   - callPattern: "SQLServerException.throwNotSupportedException"
+    classify: THROWS_SQL_EXCEPTION
+  - callPattern: "SQLServerException.throwFeatureNotSupportedException"
+    classify: THROWS_UNSUPPORTED
+  - callPattern: "SQLServerException.makeFromDriverError"
     classify: THROWS_SQL_EXCEPTION

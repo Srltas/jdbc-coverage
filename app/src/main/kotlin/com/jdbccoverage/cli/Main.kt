@@ -22,7 +22,7 @@ import java.time.Instant
 import java.util.concurrent.Callable
 
 /** Single source of truth for the tool version (shown in --version and stamped into reports). */
-const val TOOL_VERSION = "2.1.0"
+const val TOOL_VERSION = "2.2.0"
 
 @Command(
     name = "jdbc-coverage",

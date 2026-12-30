@@ -6,6 +6,7 @@ import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration
 import com.github.javaparser.ast.body.MethodDeclaration
 import com.github.javaparser.ast.expr.Expression
 import com.github.javaparser.ast.expr.NameExpr
+import com.github.javaparser.ast.stmt.IfStmt
 import com.github.javaparser.ast.stmt.ReturnStmt
 import com.github.javaparser.ast.stmt.Statement
 import com.jdbccoverage.model.ImplementationStatus
@@ -26,8 +27,8 @@ import com.jdbccoverage.profile.StubHelper
  *
  * @param stubHelpers driver-specific helper-method calls that themselves
  *     throw an exception (e.g., MSSQL's
- *     `SQLServerException.throwNotSupportedException`). When a method body's
- *     terminal statement is a call matching one of these patterns, the
+ *     `SQLServerException.throwNotSupportedException`). When a method body
+ *     always reaches a call matching one of these patterns, the
  *     method is classified as a stub of the helper's declared type.
  *
  * @param extraStubExceptionClasses driver-specific exception class names
@@ -204,7 +205,8 @@ class ImplementationDetector(
     /**
      * Analyze the body of a method to determine implementation level.
      *
-     * Classification rules (applied in order):
+     * Classification rules (applied in order; a body inside a lock is judged by the
+     * statements inside, see [openLock]):
      *
      * 1. No body (abstract/interface)  → NotFound
      * 2. Empty body {}                 → ReturnsDefault
@@ -223,10 +225,10 @@ class ImplementationDetector(
      * 3f. try wrapping a single delegation → Delegates
      *
      * Multi-statement methods:
-     * 4a. Throw-only body (setup/logging + final throw) → stub
+     * 4a. Throw-only body (always reaches a throw)                     → stub
      *     (classified as ThrowsUnsupported / ThrowsSqlException based on throw type)
      * 4b. Contains "not supported" throw pattern AND other real logic → Partial
-     * 4c. void method with only validation/logging calls               → ReturnsDefault
+     * 4c. Only validation/logging calls, then at most a literal return → ReturnsDefault
      * 4d. otherwise                                                    → FullyImplemented
      */
     internal fun analyzeMethodBody(
@@ -237,7 +239,7 @@ class ImplementationDetector(
         val body = method.body.orElse(null)
             ?: return ImplementationStatus.NotFound
 
-        val statements = body.statements
+        val statements = openLock(body.statements)
         if (statements.isEmpty()) {
             return ImplementationStatus.ReturnsDefault
         }
@@ -313,10 +315,7 @@ class ImplementationDetector(
         //
         //   public void setSchema(String s)               // generic JDBC stub
         //   { checkOpen(); }                              → ReturnsDefault (void)
-        //
-        // Bounded to short bodies (<=3 statements) so that genuine logic isn't
-        // mistakenly demoted.
-        if (statements.size <= 3 && looksLikeNoopWithValidation(method, statements)) {
+        if (looksLikeNoopWithValidation(method, statements)) {
             return ImplementationStatus.ReturnsDefault
         }
 
@@ -362,17 +361,20 @@ class ImplementationDetector(
     }
 
     /**
-     * Bug 4: detect "throw-only" multi-statement methods — the body's final
-     * statement is a throw and there is no `return` anywhere reachable, so all
-     * paths end in throwing. Returns the appropriate stub status (by throw
-     * type) when applicable, otherwise null.
+     * Bug 4: detect "throw-only" methods: the body always reaches a `throw`, or a
+     * driver-specific helper that throws ([matchStubHelper]), because no `return`
+     * comes before it. Returns the appropriate stub status (by throw type) when
+     * applicable, otherwise null.
      *
      * Examples matched:
-     *   MSSQL stub:
+     *   MSSQL stubs:
      *     if (loggerExternal.isLoggable(FINER)) loggerExternal.entering(...);
      *     MessageFormat form = new MessageFormat(...);
      *     Object[] msgArgs = {"executeQuery()"};
      *     throw new SQLServerException(this, form.format(msgArgs), null, 0, false);
+     *
+     *     SQLServerException.throwNotSupportedException(stmt.connection, stmt);
+     *     return null;                            (spec-4: never runs)
      *
      *   CUBRID stub:
      *     SQLClientInfoException clientEx = new SQLClientInfoException();
@@ -380,44 +382,37 @@ class ImplementationDetector(
      *     throw clientEx;
      *
      * Examples NOT matched (fall through to Partial / FullyImplemented):
-     *   - try { … return x; } catch { throw … }   — body's last stmt is try, not throw
-     *   - if (x) throw …; return real;            — has a return path
+     *   - try { … return x; } catch { throw … }   (the throw is not on every path)
+     *   - if (x) throw …; return real;            (has a return path)
      */
     private fun classifyAsThrowOnlyIfApplicable(
         statements: List<Statement>,
     ): ImplementationStatus? {
-        val last = statements.lastOrNull() ?: return null
-        // If any statement (anywhere, including nested) returns a value, the
-        // method has at least one non-throwing path → not a pure stub.
-        val hasReturn = statements.any { it.findAll(ReturnStmt::class.java).isNotEmpty() }
-        if (hasReturn) return null
-
-        // (a) Direct `throw …` statement at the end
-        if (last.isThrowStmt) {
-            return classifyThrow(last.asThrowStmt().expression.toString())
-        }
-
-        // (b) Driver-specific stub helper call at the end (e.g. MSSQL's
-        //     SQLServerException.throwNotSupportedException(con, this);). The
-        //     helper itself throws but the keyword `throw` is absent.
-        val helperMatch = matchStubHelper(last)
-        if (helperMatch != null) {
-            return when (helperMatch.classify) {
-                ClassifyAs.THROWS_UNSUPPORTED -> ImplementationStatus.ThrowsUnsupported
-                ClassifyAs.THROWS_SQL_EXCEPTION -> ImplementationStatus.ThrowsSqlException
+        for (stmt in statements) {
+            if (stmt.isThrowStmt) {
+                return classifyThrow(stmt.asThrowStmt().expression.toString())
             }
+            val helper = matchStubHelper(stmt)
+            if (helper != null) {
+                return when (helper.classify) {
+                    ClassifyAs.THROWS_UNSUPPORTED -> ImplementationStatus.ThrowsUnsupported
+                    ClassifyAs.THROWS_SQL_EXCEPTION -> ImplementationStatus.ThrowsSqlException
+                }
+            }
+            // A return, nested ones included, means some path ends without throwing.
+            if (stmt.findAll(ReturnStmt::class.java).isNotEmpty()) return null
         }
-
         return null
     }
 
     /**
      * Returns the first [StubHelper] whose `callPattern` textually appears in
      * the given statement, or null when no profile helper matches. Used to
-     * detect driver-specific "throwing helper" method calls.
+     * detect driver-specific "throwing helper" method calls. A call inside an
+     * `if` or another block is on one path only and does not match.
      */
     private fun matchStubHelper(stmt: Statement): StubHelper? {
-        if (stubHelpers.isEmpty()) return null
+        if (!stmt.isExpressionStmt) return null
         val text = stmt.toString()
         return stubHelpers.firstOrNull { text.contains(it.callPattern) }
     }
@@ -552,8 +547,12 @@ class ImplementationDetector(
      *
      * Used to detect void methods that override but do nothing meaningful:
      *   public void setSchema(String s) { checkOpen(); }
+     *
+     * spec-4: an `if` around nothing but such calls counts as well, e.g.
+     *   if (logger.isLoggable(Level.FINER)) { logger.entering(...); }
      */
     private fun isValidationOrLoggingCall(stmt: Statement): Boolean {
+        if (stmt.isIfStmt) return guardsOnlyValidationOrLogging(stmt.asIfStmt())
         if (!stmt.isExpressionStmt) return false
         val expr = stmt.asExpressionStmt().expression
         if (!expr.isMethodCallExpr) return false
@@ -596,6 +595,40 @@ class ImplementationDetector(
         expr.isStringLiteralExpr -> true
         expr.isCharLiteralExpr -> true
         else -> false
+    }
+
+    private fun guardsOnlyValidationOrLogging(guard: IfStmt): Boolean {
+        val then = guard.thenStmt
+        val guarded = if (then.isBlockStmt) then.asBlockStmt().statements else listOf(then)
+        return guard.elseStmt.isEmpty && guarded.all { isValidationOrLoggingCall(it) }
+    }
+
+    // ── spec-4: bodies inside a lock ────────────────────────────────────────
+
+    /**
+     * When a body only holds a lock around its work, returns the statements inside the
+     * lock, so that it is judged like the same body without one. Recognised shapes:
+     *   try (ResourceLock ignore = lock.obtain()) { … }
+     *   lock.lock(); try { … } finally { lock.unlock(); }
+     *
+     * A try with a catch, another resource, or other cleanup does work of its own and stays.
+     */
+    private fun openLock(statements: List<Statement>): List<Statement> {
+        val locked = statements.lastOrNull()?.toTryStmt()?.orElse(null) ?: return statements
+        val holdsOnlyLock = locked.catchClauses.isEmpty() &&
+            locked.resources.all { isLockResource(it) } &&
+            locked.finallyBlock.map { block -> block.statements.all { isCallTo("unlock", it) } }.orElse(true)
+        if (!holdsOnlyLock) return statements
+        return statements.dropLast(1).filterNot { isCallTo("lock", it) } + locked.tryBlock.statements
+    }
+
+    private fun isLockResource(resource: Expression): Boolean =
+        resource.isVariableDeclarationExpr &&
+            resource.asVariableDeclarationExpr().elementType.asString().endsWith("Lock")
+
+    private fun isCallTo(methodName: String, stmt: Statement): Boolean {
+        val expr = stmt.toExpressionStmt().orElse(null)?.expression ?: return false
+        return expr.isMethodCallExpr && expr.asMethodCallExpr().nameAsString == methodName
     }
 
     // ── spec-3: fixed answers and unused parameters ─────────────────────────

@@ -103,8 +103,13 @@ class JdbcSpecLoader {
          * methods answering with a constant count as implemented (CONSTANT_ANSWER),
          * methods left to a JDK default are classified by that default, and more entry
          * classes are pinned. See docs/superpowers/specs/2026-12-22-spec3-classification-design.md.
+         *
+         * spec-4: same methods and groups; stubs that some drivers write in another style
+         * (guarded logging, a lock around the body, code after a throwing helper, more than
+         * three checks) no longer count as implemented.
+         * See docs/superpowers/specs/2026-12-30-spec4-classification-design.md.
          */
-        const val SPEC_VERSION = "spec-3"
+        const val SPEC_VERSION = "spec-4"
 
         /**
          * The 34 measured JDBC interfaces (JDK 26 / Temurin 26.0.1, verified by reflection).
