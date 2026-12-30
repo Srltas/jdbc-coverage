@@ -44,10 +44,12 @@ class JdbcInterfaceResolver {
      * @param overrides explicit mapping of JDBC interface FQN → implementing class FQN.
      *   Overrides auto-detection for the specified interfaces.
      *   Example: `"java.sql.Connection" to "com.mysql.cj.jdbc.ConnectionImpl"`
+     * @param allowMissing skip an override whose class is not in the sources instead of failing
      */
     fun resolve(
         compilationUnits: List<CompilationUnit>,
         overrides: Map<String, String> = emptyMap(),
+        allowMissing: Boolean = false,
     ): Map<String, ClassOrInterfaceDeclaration> {
         // Bug 2: include nested classes too — some drivers expose JDBC interface
         // implementations only via inner classes (e.g., MariaDB XAResource).
@@ -65,6 +67,8 @@ class JdbcInterfaceResolver {
             val classDecl = findClassByFqcn(allClasses, classFqcn)
             if (classDecl != null) {
                 result[jdbcInterface] = classDecl
+            } else if (allowMissing) {
+                System.err.println("Warning: skipping the pin of $jdbcInterface, '$classFqcn' is not in the sources")
             } else {
                 throw IllegalStateException(
                     "Entry class '$classFqcn' (pinned for $jdbcInterface) not found in parsed sources. " +

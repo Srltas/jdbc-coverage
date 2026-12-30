@@ -51,6 +51,7 @@ class JdbcCoverageCommand : Runnable {
  * @param driverName report display name (auto-detected from the first path if null)
  * @param entryClasses explicit "iface=class" pins from the CLI (win over profile pins)
  * @param profileName bundled profile name; null = auto-detect by package prefix
+ * @param allowMissingPins measure even when a pinned class is not in the sources
  * @return [AnalysisReport] or null if the pipeline fails
  */
 internal fun runAnalysis(
@@ -59,6 +60,7 @@ internal fun runAnalysis(
     entryClasses: List<String> = emptyList(),
     profileName: String? = null,
     maxVersion: com.jdbccoverage.model.JdbcVersion? = null,
+    allowMissingPins: Boolean = false,
 ): AnalysisReport? {
     val invalidPaths = sourcePaths.filter { !Files.isDirectory(it) }
     if (invalidPaths.isNotEmpty()) {
@@ -127,7 +129,7 @@ internal fun runAnalysis(
 
     print("Resolving JDBC interface implementations... ")
     val implementors = try {
-        JdbcInterfaceResolver().resolve(compilationUnits, allOverrides)
+        JdbcInterfaceResolver().resolve(compilationUnits, allOverrides, allowMissingPins)
     } catch (e: IllegalStateException) {
         println()
         System.err.println("Error: ${e.message}")
@@ -327,6 +329,15 @@ class AnalyzeCommand : Callable<Int> {
     var profileName: String? = null
 
     @Option(
+        names = ["--allow-missing-pins"],
+        description = [
+            "Do not fail when a pinned class is not in the sources. Only for measuring",
+            "older sources, from before the driver had that class.",
+        ],
+    )
+    var allowMissingPins: Boolean = false
+
+    @Option(
         names = ["--jdbc-version"],
         description = [
             "Only include spec methods introduced at or before this JDBC version (e.g. 4.2).",
@@ -387,6 +398,7 @@ class AnalyzeCommand : Callable<Int> {
             entryClasses = entryClasses,
             profileName = profileName,
             maxVersion = maxVersion,
+            allowMissingPins = allowMissingPins,
         ) ?: return 1
         println()
         dispatchOutputs(outputs, report)

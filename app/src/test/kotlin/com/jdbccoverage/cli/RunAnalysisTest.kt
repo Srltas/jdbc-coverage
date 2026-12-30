@@ -51,4 +51,24 @@ class RunAnalysisTest {
         assertThat(refCursors.status).isEqualTo(ImplementationStatus.NotFound)
         assertThat(refCursors.jdkDefault).isFalse()
     }
+
+    @Test
+    fun `measures older sources without the pinned class only when asked to`() {
+        // Given: CUBRID sources from before the driver had the Savepoint class its profile pins
+        val pkg = Files.createDirectories(tempDir.resolve("cubrid/jdbc/driver"))
+        Files.writeString(
+            pkg.resolve("CUBRIDDriver.java"),
+            "package cubrid.jdbc.driver; public class CUBRIDDriver implements java.sql.Driver {}",
+        )
+
+        // When
+        val strict = runAnalysis(listOf(tempDir), driverName = "X")
+        val lenient = runAnalysis(listOf(tempDir), driverName = "X", allowMissingPins = true)
+
+        // Then
+        assertThat(strict).isNull()
+        val classes = checkNotNull(lenient).interfaces.associate { it.interfaceName to it.implementingClass }
+        assertThat(classes["java.sql.Driver"]).isEqualTo("cubrid.jdbc.driver.CUBRIDDriver")
+        assertThat(classes["java.sql.Savepoint"]).isNull()
+    }
 }
