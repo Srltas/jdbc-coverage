@@ -138,6 +138,68 @@ class DashboardRendererTest {
         assertThat(newSpec).contains("\"prevPercent\":null")
     }
 
+    /** The recent changes data block of a page rendered from one list of entries per driver. */
+    private fun recentChanges(vararg drivers: List<HistoryEntry>): JsonNode {
+        val html = DashboardRenderer().render(drivers.map { DriverDashboardData(slug = "any", entries = it, latest = null) })
+        return ObjectMapper().readTree(html.substringAfter("id=\"changes-data\">").substringBefore("</script>"))
+    }
+
+    @Test
+    fun `recent changes lists every day a method changed, newest first`() {
+        // Given
+        val changes = recentChanges(
+            listOf(
+                entry("2026-07-04", 40.0),
+                entry(
+                    "2026-07-05",
+                    41.0,
+                    changes = listOf(
+                        MethodChange("java.sql.Connection", "Connection.setSchema(String)", "NOT_FOUND", "FULLY_IMPLEMENTED"),
+                        MethodChange("java.sql.Blob", "Blob.free()", "THROWS_UNSUPPORTED", "DELEGATES"),
+                    ),
+                ),
+                entry("2026-07-06", 41.0),
+            ),
+            listOf(
+                entry("2026-07-04", 50.0),
+                entry(
+                    "2026-07-06",
+                    49.9,
+                    changes = listOf(
+                        MethodChange("java.sql.Clob", "Clob.free()", "FULLY_IMPLEMENTED", "RETURNS_DEFAULT"),
+                    ),
+                ),
+            ),
+        )
+
+        // Then
+        assertThat(changes.map { listOf(it["date"].asText(), it["driver"].asInt(), it["previous"].asDouble(), it["percent"].asDouble()) })
+            .containsExactly(listOf("2026-07-06", 1, 50.0, 49.9), listOf("2026-07-05", 0, 40.0, 41.0))
+        assertThat(changes[1]["methods"].names()).containsExactly("Connection.setSchema(String)", "Blob.free()")
+        val status = changes[0]["methods"][0]
+        assertThat(status["before"]["label"].asText()).isEqualTo("Fully Implemented")
+        assertThat(status["before"]["level"].asText()).isEqualTo("IMPLEMENTED")
+        assertThat(status["after"]["label"].asText()).isEqualTo("Returns Default")
+        assertThat(status["after"]["level"].asText()).isEqualTo("STUB")
+    }
+
+    @Test
+    fun `recent changes lists a new spec version without comparing across it`() {
+        // Given: as in the spec-2 history, the first day under a new spec may lack specChanged
+        val changes = recentChanges(
+            listOf(
+                entry("2026-07-05", 40.0, spec = "spec-1"),
+                entry("2026-07-06", 42.0, spec = "spec-2"),
+                entry("2026-07-07", 42.0, spec = "spec-2"),
+            ),
+        )
+
+        // Then
+        assertThat(changes.map { it["date"].asText() to it["spec"].asText() }).containsExactly("2026-07-06" to "spec-2")
+        assertThat(changes[0]["previous"].isNull).isTrue()
+        assertThat(changes[0]["methods"]).isEmpty()
+    }
+
     private fun method(name: String, status: ImplementationStatus, version: JdbcVersion = JdbcVersion.V1_0) = MethodResult(
         MethodSignature("java.sql.${name.substringBefore('.')}", name.substringAfter('.'), listOf("int"), "void", version),
         status,

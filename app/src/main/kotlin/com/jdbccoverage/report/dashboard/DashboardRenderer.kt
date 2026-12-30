@@ -2,6 +2,7 @@ package com.jdbccoverage.report.dashboard
 
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.jdbccoverage.history.HistoryEntry
+import com.jdbccoverage.model.ImplementationStatus
 import com.jdbccoverage.model.ImplementationStatus.Companion.toLevel1
 import com.jdbccoverage.model.JdbcScope
 import com.jdbccoverage.model.SpecGroup
@@ -48,7 +49,10 @@ class DashboardRenderer {
                     ),
             )
         }
-        return TEMPLATE.replace("__DATA__", embed(payload)).replace("__MAP__", embed(methodMap(drivers)))
+        return TEMPLATE
+            .replace("__DATA__", embed(payload))
+            .replace("__MAP__", embed(methodMap(drivers)))
+            .replace("__CHANGES__", embed(recentChanges(drivers)))
     }
 
     // An unescaped </script> inside the JSON would close the data block early.
@@ -76,13 +80,38 @@ class DashboardRenderer {
                     "versions" to iface.methods.map { it.specMethod.jdbcVersion.display },
                 )
             },
-            "statuses" to statuses.map { mapOf("label" to it.label, "level" to it.toLevel1()) },
+            "statuses" to statuses.map { describe(it) },
             "drivers" to reports.map { report ->
                 val status = report.interfaces.flatMap { it.methods }.associate { it.specMethod.displayName to it.status }
                 mapOf("name" to report.driverName, "statuses" to methods.map { statuses.indexOf(status.getValue(it)) })
             },
         )
     }
+
+    /** Data of the recent changes: every run that found changed methods or started a new spec version, newest first. */
+    private fun recentChanges(drivers: List<DriverDashboardData>): List<Map<String, Any?>> =
+        drivers
+            .flatMapIndexed { i, d -> d.entries.zipWithNext { previous, entry -> Triple(i, previous, entry) } }
+            .filter { (_, previous, entry) -> entry.changes.isNotEmpty() || entry.specVersion != previous.specVersion }
+            .sortedByDescending { (_, _, entry) -> entry.date }
+            .map { (driver, previous, entry) ->
+                mapOf(
+                    "date" to entry.date,
+                    "driver" to driver,
+                    "spec" to entry.specVersion,
+                    "previous" to previous.overallPercent.takeIf { entry.specVersion == previous.specVersion },
+                    "percent" to entry.overallPercent,
+                    "methods" to entry.changes.map {
+                        mapOf(
+                            "name" to it.method,
+                            "before" to describe(ImplementationStatus.fromKey(it.before)),
+                            "after" to describe(ImplementationStatus.fromKey(it.after)),
+                        )
+                    },
+                )
+            }
+
+    private fun describe(status: ImplementationStatus) = mapOf("label" to status.label, "level" to status.toLevel1())
 
     companion object {
         // Validated categorical palette (dataviz six-checks, light surface):
@@ -121,9 +150,11 @@ private val TEMPLATE = """
 <style>
 :root {
   --surface: #fcfcfb; --text: #1a1a19; --text-2: #57564e; --grid: #e4e3dd; --card: #f4f3ef;
+  --impl: #1a63a6; --stub: #c1121f; --hollow: #8b919d;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --surface: #1a1a19; --text: #ffffff; --text-2: #c3c2b7; --grid: #3a3935; --card: #242320; }
+  :root { --surface: #1a1a19; --text: #ffffff; --text-2: #c3c2b7; --grid: #3a3935; --card: #242320;
+          --impl: #4d9be0; --stub: #f0525e; --hollow: #6f7683; }
 }
 * { box-sizing: border-box; }
 body { margin: 2rem auto; max-width: 1000px; padding: 0 1rem; background: var(--surface);
@@ -131,7 +162,8 @@ body { margin: 2rem auto; max-width: 1000px; padding: 0 1rem; background: var(--
 h1 { font-size: 1.5rem; margin-bottom: .25rem; }
 h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
 .meta { color: var(--text-2); font-size: .85rem; margin-top: 0; }
-#chart-wrap { position: relative; overflow-x: auto; }
+#chart-wrap { position: relative; }
+#chart { max-width: 100%; height: auto; }
 #tip { position: absolute; pointer-events: none; background: var(--card); color: var(--text);
        border: 1px solid var(--grid); border-radius: 6px; padding: .4rem .6rem;
        font-size: .8rem; white-space: nowrap; }
@@ -143,12 +175,17 @@ th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(-
 th { color: var(--text-2); font-weight: 600; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .up { color: #008300; } .down { color: #b3261e; } .flat { color: var(--text-2); }
+@media (prefers-color-scheme: dark) { .up { color: #4cc24c; } .down { color: #f0525e; } }
+#today .flat { white-space: nowrap; }
 details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
-.change { font-family: ui-monospace, monospace; font-size: .82rem; }
+.day summary { font-weight: 400; font-variant-numeric: tabular-nums; }
+.day summary > span { display: inline-block; margin-right: .9rem; }
+.day summary > span:nth-child(2) { min-width: 12.5rem; }
+.day summary > span:nth-child(3) { min-width: 5.5rem; }
+.change { font-size: .85rem; padding: .1rem 0 .1rem 1.1rem; }
+.change code, #map-read code { overflow-wrap: anywhere; }
 .spec-note { color: var(--text-2); font-size: .8rem; }
 .spec-note a { color: inherit; }
-#map { --impl: #1a63a6; --stub: #c1121f; --hollow: #8b919d; }
-@media (prefers-color-scheme: dark) { #map { --impl: #4d9be0; --stub: #f0525e; --hollow: #6f7683; } }
 #map-drivers { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; }
 #map-drivers label { position: relative; border: 1px solid var(--grid); border-radius: 6px;
                      padding: .3rem .7rem; font-size: .85rem; cursor: pointer; }
@@ -160,7 +197,7 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 .sq.NOT_FOUND { background: none; box-shadow: inset 0 0 0 1.5px var(--hollow); }
 .sq.current { outline: 2px solid var(--text); outline-offset: 1px; }
 #map-legend, #map-read { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: 0; font-size: .88rem; }
-#map-legend .sq, #map-read .sq { width: 11px; height: 11px; margin-right: .4rem; vertical-align: -1px; }
+#map-legend .sq, #map-read .sq, .change .sq { width: 11px; height: 11px; margin-right: .4rem; vertical-align: -1px; }
 #map-body { display: flex; flex-wrap: wrap; gap: 14px 26px; margin: .9rem 0; }
 #map-body > div { max-width: 100%; }
 #map-body > .wide { flex: 1 0 100%; }
@@ -170,6 +207,19 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 .cells .sq { scroll-margin-bottom: 10rem; }
 #map-read { position: sticky; bottom: 0; padding: .55rem 0; background: var(--surface); border-top: 1px solid var(--grid); }
 #map-read .method { flex: 1 0 100%; }
+@media (max-width: 640px) {
+  #details table { font-size: .8rem; }
+  #details th, #details td { padding: .35rem .2rem; }
+  #details td:first-child { overflow-wrap: anywhere; }
+  /* The table of today takes two lines per driver: name and commit, then the numbers. */
+  #today, #today thead, #today tbody { display: block; }
+  #today tr { display: grid; grid-template-columns: 1.3fr repeat(5, 1fr); gap: .1rem .3rem; padding: .4rem 0;
+              border-bottom: 1px solid var(--grid); }
+  #today th, #today td { padding: 0; border: 0; }
+  #today th { font-size: .75rem; }
+  #today tr > :first-child { grid-column: 1 / 5; }
+  #today tr > :last-child { grid-area: 1 / 5 / 2 / 7; text-align: right; }
+}
 </style>
 </head>
 <body>
@@ -178,7 +228,7 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 
 <h2>Trend</h2>
 <div id="chart-wrap">
-  <svg id="chart" viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="Coverage trend by driver"></svg>
+  <svg id="chart" role="img" aria-label="Coverage trend by driver"></svg>
   <div id="tip" hidden></div>
 </div>
 <div id="legend"></div>
@@ -201,7 +251,8 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 <p id="map-read" aria-live="polite">Point at a square to see the method and its status in every driver. With the keyboard: left and right move by method, up and down by interface.</p>
 </section>
 
-<h2>Changes since previous run</h2>
+<h2>Recent changes</h2>
+<p class="spec-note">Days on which the status of a method changed. Open a day to see its methods.</p>
 <div id="changes"></div>
 
 <h2>Per-driver detail</h2>
@@ -209,6 +260,7 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 
 <script type="application/json" id="data">__DATA__</script>
 <script type="application/json" id="map-data">__MAP__</script>
+<script type="application/json" id="changes-data">__CHANGES__</script>
 <script>
 "use strict";
 var data = JSON.parse(document.getElementById("data").textContent);
@@ -217,32 +269,51 @@ data.forEach(function (d) { d.series = [].concat.apply([], d.segments); });
 var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 function colorOf(d) { return dark ? d.colorDark : d.color; }
 function fmt(x) { return x == null ? "-" : x.toFixed(1); }
+function deltaHtml(before, now) {
+  var delta = now - before;
+  return before == null ? '<span class="flat">-</span>'
+    : Math.abs(delta) < 0.05 ? '<span class="flat">=</span>'
+    : delta > 0 ? '<span class="up">+' + delta.toFixed(1) + '</span>'
+    : '<span class="down">' + delta.toFixed(1) + '</span>';
+}
+function add(parent, tag, className, text) {
+  var e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
 
 // meta line
 var allDates = [];
 data.forEach(function (d) { d.series.forEach(function (p) { allDates.push(p.date); }); });
 allDates = Array.from(new Set(allDates)).sort();
+var lastD = allDates[allDates.length - 1];
+var newest = data.filter(function (d) { return d.last.date === lastD; })[0].last;
 document.getElementById("meta").textContent =
-  "Generated " + allDates[allDates.length - 1] + " - spec " + data[0].last.specVersion +
-  " - tool v" + data[0].last.toolVersion;
+  "Generated " + lastD + " - " + newest.specVersion + " - tool v" + newest.toolVersion;
 
 // ---- trend chart -----------------------------------------------------------
-var W = 960, H = 380, PAD = { l: 48, r: 0, t: 16, b: 32 };
+var wrap = document.getElementById("chart-wrap");
+var W = Math.min(960, wrap.clientWidth), H = 380, PAD = { l: 48, r: 0, t: 16, b: 32 };
 var svgNS = "http://www.w3.org/2000/svg";
 var svg = document.getElementById("chart");
+svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+svg.setAttribute("width", W);
 function el(tag, attrs, text) {
   var e = document.createElementNS(svgNS, tag);
   Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
   if (text) e.textContent = text;
   return e;
 }
-// Driver names at the line ends, created first because the right margin has to fit the longest one.
+// Labels at the right edge, created first because the margin has to fit the longest one.
+// On a phone there is no room for the driver names, which the legend repeats.
 var ends = data.map(function (d) {
-  var name = el("text", { fill: colorOf(d), "font-size": 12, "font-weight": 600 },
-    d.name + " " + fmt(d.series[d.series.length - 1].percent));
-  svg.appendChild(name);
-  PAD.r = Math.max(PAD.r, name.getComputedTextLength() + 16);
-  return { text: name };
+  var label = el("text", { fill: colorOf(d), "font-size": 12, "font-weight": 600 },
+    (W < 640 ? "" : d.name + " ") + fmt(d.last.overallPercent));
+  svg.appendChild(label);
+  PAD.r = Math.max(PAD.r, label.getComputedTextLength() + 16);
+  return { text: label };
 });
 var iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
 function x(i) { return PAD.l + (allDates.length < 2 ? iw / 2 : i * iw / (allDates.length - 1)); }
@@ -254,7 +325,7 @@ var text2 = css.getPropertyValue("--text-2").trim();
   svg.appendChild(el("line", { x1: PAD.l, y1: y(v), x2: W - PAD.r, y2: y(v), stroke: gridColor, "stroke-width": 1 }));
   svg.appendChild(el("text", { x: PAD.l - 8, y: y(v) + 4, "text-anchor": "end", fill: text2, "font-size": 11 }, String(v)));
 });
-var first = allDates[0], mid = allDates[Math.floor((allDates.length - 1) / 2)], lastD = allDates[allDates.length - 1];
+var first = allDates[0], mid = allDates[Math.floor((allDates.length - 1) / 2)];
 [[first, 0], [mid, Math.floor((allDates.length - 1) / 2)], [lastD, allDates.length - 1]].forEach(function (pair) {
   svg.appendChild(el("text", { x: x(pair[1]), y: H - 8, "text-anchor": "middle", fill: text2, "font-size": 11 }, pair[0]));
 });
@@ -285,7 +356,6 @@ data.forEach(function (d, i) {
   var lastP = d.series[d.series.length - 1];
   var lx = x(allDates.indexOf(lastP.date)), ly = y(lastP.percent);
   svg.appendChild(el("circle", { cx: lx, cy: ly, r: 4, fill: colorOf(d) }));
-  ends[i].x = lx + 8;
   ends[i].y = ly;
 });
 // Close values would put names on top of each other: push neighbours apart evenly, none above the chart.
@@ -297,7 +367,7 @@ for (var pass = 0; pass < 100; pass++) {
     if (push > 0) { ends[n - 1].y -= push; ends[n].y += push; }
   }
 }
-ends.forEach(function (e) { e.text.setAttribute("x", e.x); e.text.setAttribute("y", e.y + 4); });
+ends.forEach(function (e) { e.text.setAttribute("x", W - PAD.r + 8); e.text.setAttribute("y", e.y + 4); });
 
 // hover crosshair + tooltip
 var tip = document.getElementById("tip");
@@ -318,7 +388,7 @@ svg.addEventListener("mousemove", function (ev) {
   });
   tip.innerHTML = lines.join("<br>");
   tip.hidden = false;
-  tip.style.left = Math.min(x(idx) / W * 100, 75) + "%";
+  tip.style.left = Math.min(x(idx) * rect.width / W, wrap.clientWidth - tip.offsetWidth) + "px";
   tip.style.top = "10px";
 });
 svg.addEventListener("mouseleave", function () { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
@@ -335,18 +405,15 @@ data.forEach(function (d) {
 var tbody = document.querySelector("#today tbody");
 data.forEach(function (d) {
   var last = d.last;
-  var delta = d.prevPercent == null ? null : last.overallPercent - d.prevPercent;
-  var deltaHtml = delta == null ? '<span class="flat">-</span>'
-    : Math.abs(delta) < 0.05 ? '<span class="flat">=</span>'
-    : delta > 0 ? '<span class="up">+' + delta.toFixed(1) + '</span>'
-    : '<span class="down">' + delta.toFixed(1) + '</span>';
+  // A driver that could not be measured today keeps its last numbers, so say how old they are.
+  var asOf = last.date === lastD ? "" : ' <span class="flat">as of ' + last.date + "</span>";
   var c42 = (last.cumulative || []).filter(function (c) { return c.version === "4.2"; })[0];
   var c42Html = c42 ? (100 * c42.implemented / c42.total).toFixed(1) : "-";
   var commit = last.sourceCommit ? last.sourceCommit.substring(0, 10) : "-";
   var tr = document.createElement("tr");
-  tr.innerHTML = '<td><span class="chip" style="background:' + colorOf(d) + '"></span>' + last.driverName + "</td>" +
+  tr.innerHTML = '<td><span class="chip" style="background:' + colorOf(d) + '"></span>' + last.driverName + asOf + "</td>" +
     '<td class="num"><b>' + fmt(last.overallPercent) + '%</b></td>' +
-    '<td class="num">' + deltaHtml + "</td>" +
+    '<td class="num">' + deltaHtml(d.prevPercent, last.overallPercent) + "</td>" +
     '<td class="num">' + c42Html + "%</td>" +
     '<td class="num">' + last.implemented + "</td>" +
     '<td class="num">' + last.stub + "</td>" +
@@ -367,13 +434,6 @@ data.forEach(function (d) {
     starts.push(methods.length);
     f.methods.forEach(function (m, j) { methods.push({ name: f.name + "." + m, version: f.versions[j], iface: k }); });
   });
-  function add(parent, tag, className, text) {
-    var e = document.createElement(tag);
-    if (className) e.className = className;
-    if (text) e.textContent = text;
-    parent.appendChild(e);
-    return e;
-  }
   function statusAt(d, i) { return map.statuses[d.statuses[i]]; }
   function draw() {
     var n = { IMPLEMENTED: 0, STUB: 0, NOT_FOUND: 0 };
@@ -435,34 +495,34 @@ data.forEach(function (d) {
   draw();
 })();
 
-// ---- changes ---------------------------------------------------------------
-var changesDiv = document.getElementById("changes");
-data.forEach(function (d) {
-  var h = document.createElement("h3");
-  h.textContent = d.name;
-  h.style.fontSize = ".95rem";
-  changesDiv.appendChild(h);
-  if (d.last.specChanged) {
-    var note = document.createElement("p");
-    note.className = "spec-note";
-    note.textContent = "Spec version changed - deltas not comparable for this run.";
-    changesDiv.appendChild(note);
-  }
-  var changes = d.last.changes || [];
-  if (changes.length === 0) {
-    var p = document.createElement("p");
-    p.className = "spec-note";
-    p.textContent = "No changes.";
-    changesDiv.appendChild(p);
-  } else {
-    changes.forEach(function (c) {
-      var line = document.createElement("div");
-      line.className = "change";
-      line.textContent = c.method + ": " + c.before + " -> " + c.after;
-      changesDiv.appendChild(line);
+// ---- recent changes --------------------------------------------------------
+(function () {
+  var changes = JSON.parse(document.getElementById("changes-data").textContent), shown = 10;
+  var list = document.getElementById("changes");
+  if (!changes.length) add(list, "p", "spec-note", "No changes yet.");
+  changes.forEach(function (c, i) {
+    if (i === shown) {
+      list = add(list, "details");
+      add(list, "summary", "", "Older changes (" + (changes.length - shown) + ")");
+    }
+    var d = data[c.driver], newSpec = c.previous == null, count = c.methods.length;
+    var day = add(list, "details", "day");
+    add(day, "summary").innerHTML = "<span>" + c.date + "</span>" +
+      '<span><span class="chip" style="background:' + colorOf(d) + '"></span>' + d.name + "</span>" +
+      "<span><b>" + fmt(c.percent) + "%</b> " + deltaHtml(c.previous, c.percent) + "</span>" +
+      "<span>" + (newSpec ? "new " + c.spec : count + (count === 1 ? " method" : " methods")) + "</span>";
+    if (newSpec) {
+      add(day, "p", "spec-note", "First run under " + c.spec + ", so it cannot be compared with the day before.");
+    }
+    c.methods.forEach(function (m) {
+      var line = add(day, "div", "change");
+      add(line, "i", "sq " + m.before.level);
+      add(line, "i", "sq " + m.after.level);
+      add(line, "code", "", m.name);
+      add(line, "span", "flat", " " + m.before.label + " \u2192 " + m.after.label);
     });
-  }
-});
+  });
+})();
 
 // ---- per-driver detail -----------------------------------------------------
 var details = document.getElementById("details");
