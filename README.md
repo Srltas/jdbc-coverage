@@ -6,7 +6,7 @@ CUBRID JDBC의 스펙 확장(→ JDBC 4.2, 이후 4.3+) 진행률을 매일 추�
 
 - 메서드 본문을 분석해 8단계로 분류하고(구현/스텁/부재), 스텁(`throw UnsupportedOperationException`,
   기본값만 반환 등)은 구현으로 치지 않습니다. 분류 규칙: [docs/ANALYSIS_RULES.md](docs/ANALYSIS_RULES.md)
-- 스펙은 JDK 26 기준 34개 인터페이스 **889 메서드로 동결**(`spec-3`)되어 있습니다. 대표 커버리지는
+- 스펙은 JDK 26 기준 34개 인터페이스 **889 메서드로 동결**(`spec-4`)되어 있습니다. 대표 커버리지는
   **주력 JDBC 816개** 기준이고, **주변부 60개**·**XA/JTA 13개**는 별도 지표로 병기합니다 —
   선별·분류 기준은 [측정 스코프](#측정-스코프)를 참조하세요. 스펙이나 분류 규칙이 바뀌면
   히스토리 전체의 의미가 변하므로, 변경 시 spec 버전을 올려야 합니다.
@@ -42,6 +42,7 @@ jdbc-coverage dashboard ./reports -o ./reports/index.html
 | `-n <name>` | 드라이버 표시 이름 | 경로에서 자동 감지 |
 | `--profile <name>` | 번들 프로파일 (`cubrid` `mysql` `mariadb` `pgjdbc` `mssql`) | 패키지명 자동 감지 |
 | `--entry-class <iface>=<class>` | 구현 클래스 수동 고정 (반복 가능) | 프로파일/자동 탐지 |
+| `--allow-missing-pins` | 고정한 클래스가 소스에 없어도 그 고정만 건너뛰고 분석. 그 클래스가 생기기 전의 과거 소스를 잴 때만 사용 | 분석 실패 |
 | `--jdbc-version <ver>` | 스펙 상한 (예: `4.2`) | 전체 스펙 |
 | `--history <dir>` | 히스토리 디렉터리에 기록 | — |
 
@@ -66,10 +67,11 @@ jdbc-coverage dashboard ./reports -o ./reports/index.html
   보지 않습니다. 대표 클래스가 아닌 구현 클래스(예: 메타데이터 조회가 돌려주는 ResultSet)도 재지
   않습니다.
 - **감사 결과** (2026-12-22, CUBRID ab164c88의 889개 전수, [docs/audit/](docs/audit/README.md)):
-  주력 JDBC 816개에서 메서드별 구현 여부가 감사와 96.8% 일치했습니다. 감사로 잰 구현율은 69.5%,
-  도구 값은 70.7%입니다.
-- **읽는 법**: 같은 spec 버전 안에서 한 드라이버의 추이는 믿을 만합니다. 절대값과 드라이버 간
-  비교는 참고치입니다. 코드 스타일에 따라 오차가 드라이버마다 다르게 들어가기 때문입니다.
+  주력 JDBC 816개에서 메서드별 구현 여부가 감사와 97.1% 일치했습니다. 감사로 잰 구현율은 69.5%,
+  도구 값은 70.5%입니다.
+- **읽는 법**: 같은 spec 버전 안에서 한 드라이버의 추이는 믿을 만합니다. spec-4부터 같은 스텁은
+  어느 드라이버에서나 똑같이 셉니다. 그래도 절대값과 드라이버 간 비교는 참고치입니다. 전수 감사를
+  한 드라이버는 CUBRID뿐이기 때문입니다.
 - **메서드별 `status`는 보조 신호입니다.** 완료 판정은 이슈, PR, 테스트로 하세요.
 
 ## 매일 자동 실행 (GitHub Actions)
@@ -77,8 +79,26 @@ jdbc-coverage dashboard ./reports -o ./reports/index.html
 `.github/workflows/daily.yml`이 매일 5개 드라이버를 분석해 `gh-pages` 브랜치에 히스토리를
 쌓고 대시보드를 게시합니다. 수동 실행: Actions 탭 → daily-coverage → Run workflow.
 
+- 드라이버마다 따로 잽니다. 하나가 실패해도 나머지는 기록하고 게시하며, 작업은 마지막에 실패로 끝납니다.
+- 재지 못한 드라이버는 마지막 값이 남고, 대시보드의 이름 옆에 `as of` 날짜가 붙습니다.
+- 기록의 날짜는 한국 시간입니다. 이 방식으로 바꾸기 전의 행은 UTC 날짜라서 하루씩 겹치거나 빈 곳이 있습니다.
+
 대시보드의 Method map은 표준 메서드 하나를 칸 하나로 그려, 드라이버마다 어떤 메서드가 구현, 스텁,
-없음인지 보여 줍니다. 같은 메서드는 드라이버와 날짜가 달라도 늘 같은 자리에 있습니다.
+없음인지 보여 줍니다. 같은 메서드는 드라이버와 날짜가 달라도 늘 같은 자리에 있습니다. Recent changes는
+메서드의 상태가 바뀐 날을 새 것부터 보여 줍니다.
+
+### 지난 기록 다시 재기
+
+판정 규칙이나 스펙을 바꾸면 이전 숫자와 비교할 수 없어 그래프의 선이 끊깁니다. 아래 스크립트는 기록된
+커밋을 모두 지금 규칙으로 다시 재서, 지난 기록까지 한 기준으로 맞춥니다.
+
+```bash
+git worktree add ../coverage-site gh-pages
+python3 scripts/remeasure_history.py ../coverage-site app/build/install/jdbc-coverage/bin/jdbc-coverage ../coverage-drivers ../coverage-remeasured
+```
+
+끝나면 `gh-pages`의 `history/`와 `latest/`를 `../coverage-remeasured`의 것으로 바꾸고,
+`jdbc-coverage dashboard`로 `index.html`을 다시 그려 함께 커밋합니다.
 
 ## 측정 스코프
 

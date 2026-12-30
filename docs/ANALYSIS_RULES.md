@@ -111,7 +111,7 @@ CompilationUnit으로 파싱된 모든 `.java` 파일에서:
 - `class` 키워드 사용 (enum/interface 제외)
 - 그 클래스가 **목표 JDBC 인터페이스를 직접 또는 transitive로 구현**
 
-[JdbcInterfaceResolver.kt:43-50](../app/src/main/kotlin/com/jdbccoverage/resolver/JdbcInterfaceResolver.kt:43)
+[JdbcInterfaceResolver.kt:57-60](../app/src/main/kotlin/com/jdbccoverage/resolver/JdbcInterfaceResolver.kt:57)
 
 > **알려진 한계**: `enum` 클래스는 후보에서 빠짐. MySQL의 `MysqlType` enum이 `java.sql.SQLType`을 구현하지만 인식 안 됨. 영향: 4,480 분류 중 3건(0.07%). § 6 참조.
 
@@ -129,13 +129,13 @@ CompilationUnit으로 파싱된 모든 `.java` 파일에서:
 | 6 | **Leaf subclass > superclass** | `SQLServerConnection43`이 `SQLServerConnection`보다 우선 (JDBC 4.3+ 메서드 포함) |
 | 7 | **메서드 수 많은 것** | 그래도 동률이면 가장 풍부한 구현 |
 
-[JdbcInterfaceResolver.kt:167-225](../app/src/main/kotlin/com/jdbccoverage/resolver/JdbcInterfaceResolver.kt:167)
+[JdbcInterfaceResolver.kt:177-226](../app/src/main/kotlin/com/jdbccoverage/resolver/JdbcInterfaceResolver.kt:177)
 
 #### Primary interface match (우선순위 5) 세부
 
 각 클래스의 "primary JDBC interface"는 그 클래스가 구현하는 JDBC 인터페이스 중 **가장 specific한 것** (다른 후보가 extend하지 않는 leaf).
 
-`JDBC_INTERFACE_ANCESTORS` 테이블 ([resolver:382-431](../app/src/main/kotlin/com/jdbccoverage/resolver/JdbcInterfaceResolver.kt:382)):
+`JDBC_INTERFACE_ANCESTORS` 테이블 ([resolver:408-445](../app/src/main/kotlin/com/jdbccoverage/resolver/JdbcInterfaceResolver.kt:408)):
 - `CallableStatement → {PreparedStatement, Statement, Wrapper}`
 - `PreparedStatement → {Statement, Wrapper}`
 - `NClob → {Clob}`
@@ -153,6 +153,8 @@ CompilationUnit으로 파싱된 모든 `.java` 파일에서:
 | CLI `--entry-class iface=class` | **최우선** | `--entry-class java.sql.Connection=com.foo.MyConn` |
 | Profile YAML `entryClasses` | CLI 다음 | `entryClasses: { java.sql.Connection: com.foo.MyConn }` |
 | 자동 탐색 | fallback | (위 둘이 없을 때) |
+
+지정한 클래스가 소스에 없으면 분석이 실패한다. 숫자가 조용히 바뀌는 것을 막기 위해서다. 드라이버에 그 클래스가 생기기 전의 과거 소스를 잴 때만 `--allow-missing-pins`로 그 지정을 건너뛴다.
 
 ### 2.4 검증 (Layer 2)
 
@@ -172,7 +174,7 @@ Entry class에서 시작해서 spec method와 일치하는 소스 method를 찾�
 2. **파라미터 개수 일치**
 3. **파라미터 타입 일치** (정규화 후)
 
-[ImplementationDetector.kt:162-171](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:162)
+[ImplementationDetector.kt:163-172](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:163)
 
 ### 3.2 파라미터 타입 정규화
 
@@ -184,7 +186,7 @@ Entry class에서 시작해서 spec method와 일치하는 소스 method를 찾�
 | FQN ↔ Simple name 양방 매칭 | `java.lang.String` ↔ `String` |
 | Varargs 변환 | `String...` → `String[]` |
 
-[ImplementationDetector.kt:181-202](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:181)
+[ImplementationDetector.kt:182-203](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:182)
 
 ### 3.3 상속 체인 탐색
 
@@ -198,7 +200,7 @@ SQLServerPreparedStatement
 SQLServerStatement       ← 여기서 executeQuery(String) 발견
 ```
 
-[ImplementationDetector.kt:72-82](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:72)
+[ImplementationDetector.kt:73-83](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:73)
 
 ### 3.4 같은 simple name이 여러 package에 있을 때
 
@@ -206,7 +208,7 @@ SQLServerStatement       ← 여기서 executeQuery(String) 발견
 - 참조 클래스(자식 클래스)와 **같은 패키지**의 것을 우선
 - 그래도 없으면 첫 번째 후보
 
-[ImplementationDetector.kt:99-125](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:99)
+[ImplementationDetector.kt:100-126](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:100)
 
 ### 3.5 매칭 실패 시
 
@@ -237,7 +239,7 @@ SQLServerStatement       ← 여기서 executeQuery(String) 발견
 
 ### 4.2 분류 의사결정 흐름 (Decision Tree)
 
-분류할 body는 드라이버 메서드의 body다. 드라이버가 메서드를 선언하지 않았고 스펙에 `jdkDefault`가 있으면, 그 JDK 선언의 body를 같은 트리로 분류한다(§ 4.9).
+분류할 body는 드라이버 메서드의 body다. 드라이버가 메서드를 선언하지 않았고 스펙에 `jdkDefault`가 있으면, 그 JDK 선언의 body를 같은 트리로 분류한다(§ 4.9). 잠금으로만 감싼 body는 잠금 안쪽의 문장으로 분류한다(§ 4.11, spec-4).
 
 ```
 analyzeMethodBody(method, fixedAnswer, chain)
@@ -253,16 +255,15 @@ analyzeMethodBody(method, fixedAnswer, chain)
 │   └─ try { return <method-call>() } catch (…) → DELEGATES
 │
 └─ 다중 statement
-    ├─ A. 마지막이 throw + 본문에 return 없음 → classifyThrow() [§ 4.3]
-    │     (= throw-only body: setup/logging + 최종 throw)
-    ├─ B. 마지막이 stubHelper 호출 + 본문에 return 없음 [Profile only]
+    ├─ A. 바깥 단계에 throw가 있고 그 앞에 return 없음 → classifyThrow() [§ 4.3]
+    │     (= throw-only body: setup/logging + throw, § 4.6)
+    ├─ B. 바깥 단계에 stubHelper 호출이 있고 그 앞에 return 없음 [Profile only]
     │     → profile에 정의된 classify (THROWS_UNSUPPORTED 또는 THROWS_SQL_EXCEPTION)
     ├─ C. 본문 어디든 unsupported throw 패턴 있음 → PARTIAL
     │     (즉 일부 경로는 throw, 다른 경로는 정상 — 우리는 보수적으로 PARTIAL로 봄)
-    ├─ D. statements ≤ 3 AND
-    │     "validation/logging only" 또는
+    ├─ D. "validation/logging only" 또는
     │     "validation/logging + 마지막 return literal"
-    │     → RETURNS_DEFAULT [Bug 8 + Bug 9]
+    │     → RETURNS_DEFAULT [Bug 8 + Bug 9, spec-4부터 문장 수 제한 없음]
     │     예:
     │       public void setSchema(String s) { checkOpen(); }           ← void no-op
     │       public boolean isReadOnly() { checkOpen(); return false; } ← literal false
@@ -272,7 +273,7 @@ analyzeMethodBody(method, fixedAnswer, chain)
     └─ E. 그 외 → FULLY_IMPLEMENTED
 ```
 
-[ImplementationDetector.kt:232-324](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:232)
+[ImplementationDetector.kt:234-323](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:234)
 
 ### 4.3 throw 분류 (classifyThrow)
 
@@ -287,7 +288,7 @@ analyzeMethodBody(method, fixedAnswer, chain)
 | Profile `stubExceptionClasses`에 명시된 이름 | `THROWS_SQL_EXCEPTION` |
 | 그 외 | `THROWS_UNSUPPORTED` (fallback) |
 
-[ImplementationDetector.kt:339-353](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:339)
+[ImplementationDetector.kt:338-352](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:338)
 
 ### 4.4 "Validation/Logging call" 정의
 
@@ -296,7 +297,9 @@ analyzeMethodBody(method, fixedAnswer, chain)
 - `log*`, `trace*`, `debug*`, `warn*`
 - 정확히 일치: `info`, `fine`, `finer`, `finest`, `entering`, `exiting`, `severe`
 
-[ImplementationDetector.kt:556-569](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:556)
+**spec-4**: `else`가 없고 안에 위와 같은 호출만 있는 `if`도 validation/logging으로 본다. 예: `if (logger.isLoggable(FINER)) { logger.entering(...); }`
+
+[ImplementationDetector.kt:554-604](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:554)
 
 ### 4.5 "Literal expression" 정의 (Bug 9)
 
@@ -311,11 +314,11 @@ analyzeMethodBody(method, fixedAnswer, chain)
 
 **spec-3**: `fixedAnswer` 메서드에서는 null이 아닌 리터럴이 고정 답이므로 § 4.8의 CONSTANT_ANSWER가 먼저 적용된다. 이 절의 규칙은 그 밖의 메서드와 `return null`에 적용된다.
 
-[ImplementationDetector.kt:590-599](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:590)
+[ImplementationDetector.kt:589-598](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:589)
 
 ### 4.6 Throw-only body 판정 (Bug 4)
 
-"마지막 statement가 throw이고 본문에 return statement가 없는" body는 모든 경로가 throw로 종료된다고 판정 (PARTIAL이 아닌 stub). 예:
+본문의 바깥 단계에서 throw를 만나고 그 앞에 return이 없으면, 모든 경로가 throw로 끝난다고 판정 (PARTIAL이 아닌 stub). 예:
 
 ```java
 public final ResultSet executeQuery(String sql) {
@@ -327,9 +330,21 @@ public final ResultSet executeQuery(String sql) {
 // → classifyThrow → THROWS_SQL_EXCEPTION (SQLServerException 매칭)
 ```
 
-본문에 `return`이 있으면 (어딘가에 정상 경로 존재) → PARTIAL로 fallback.
+throw 앞에 `return`이 있으면 (어딘가에 정상 경로 존재) → PARTIAL로 fallback.
 
-[ImplementationDetector.kt:386-412](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:386)
+프로파일의 stubHelper 호출(§ 5.2)도 throw와 똑같이 본다. **spec-4**부터는 throw나 helper 호출 뒤에 붙은 문장을 보지 않는다. 실행되지 않기 때문이다:
+
+```java
+public Array getArray(int i) throws SQLServerException {
+    SQLServerException.throwNotSupportedException(stmt.connection, stmt);
+    return null;  // 컴파일을 위한 문장, 실행되지 않음
+}
+// → THROWS_SQL_EXCEPTION
+```
+
+`if` 안에 있는 helper 호출은 한 갈래일 뿐이므로 해당하지 않는다.
+
+[ImplementationDetector.kt:388-406](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:388)
 
 ### 4.7 검증 (Layer 3)
 
@@ -371,6 +386,19 @@ JDK 26 body의 판정: 예외를 던지는 32개는 THROWS_UNSUPPORTED, 빈 body
 
 CUBRID ab164c88에서는 36개 메서드에 붙는다. 생성 키 오버로드 6개(예: `executeUpdate(String,int[])`의 `columnIndexes`)처럼 인자를 버리는 결함과, 카탈로그 인자처럼 무시하는 게 정당한 경우가 섞여 있어서 표시로만 둔다.
 
+### 4.11 잠금으로 감싼 본문 (spec-4)
+
+드라이버마다 잠금을 거는 모양이 다르다. 본문이 잠금만 걸고 그 안에서 일하면, 잠금을 벗기고 안쪽 문장을 § 4.2의 트리로 분류한다. 인식하는 모양은 두 가지다.
+
+```java
+try (ResourceLock ignore = lock.obtain()) { … }        // 자원의 형식 이름이 Lock으로 끝남
+lock.lock(); try { … } finally { lock.unlock(); }      // finally에 unlock()만 있음
+```
+
+`catch`가 있거나, 다른 자원을 열거나, `finally`에서 다른 일을 하는 `try`는 그 자체가 하는 일이 있으므로 벗기지 않는다.
+
+[ImplementationDetector.kt:616-623](../app/src/main/kotlin/com/jdbccoverage/detector/ImplementationDetector.kt:616)
+
 ---
 
 ## 5. Driver Profile — 드라이버별 튜닝
@@ -411,7 +439,7 @@ stubHelpers:
     classify: THROWS_SQL_EXCEPTION
 ```
 
-이 helper 호출이 multi-statement body의 마지막 statement이고 본문에 return이 없으면 throw처럼 취급 → classify에 명시된 stub 분류 적용.
+본문의 바깥 단계에서 이 helper를 호출하고 그 앞에 return이 없으면 throw처럼 취급 → classify에 명시된 stub 분류 적용 (§ 4.6).
 
 #### (c) `stubExceptionClasses` — 추가 stub exception
 `classifyThrow()` 분류에서 인식할 driver-specific exception 클래스명 추가.
@@ -430,7 +458,7 @@ none                    (generic 분석만)
 
 | Profile | entry class 명시 | stubHelper | stubException |
 |---|---|---|---|
-| **mssql** | Connection→SQLServerConnection43, Statement/PreparedStatement/CallableStatement 각각, Wrapper (5개) | `SQLServerException.throwNotSupportedException` | 없음 |
+| **mssql** | Connection→SQLServerConnection43, Statement/PreparedStatement/CallableStatement 각각, Wrapper (5개) | `SQLServerException`의 `throwNotSupportedException`, `throwFeatureNotSupportedException`, `makeFromDriverError` | 없음 |
 | **mysql** | 14개 인터페이스 명시 (Wrapper 포함) | 없음 | `NotUpdatable`, `OperationNotSupportedException` |
 | **pgjdbc** | 14개 인터페이스 명시 (Wrapper 포함) | 없음 | 없음 |
 | **mariadb** | 12개 인터페이스 명시 (Wrapper 포함) | 없음 | 없음 |
@@ -454,21 +482,9 @@ spec-3부터 5개 프로파일 모두 `java.sql.Wrapper`를 Connection 핀 클�
 
 **우회**: 해당 메서드를 NOT_FOUND로 보고. 실제 보고 시 별도 주석.
 
-### 6.2 Helper 호출 + 리터럴 return 패턴 (Bug 10)
+### 6.2 Helper 호출 + 리터럴 return 패턴 (Bug 10): spec-4에서 해결
 
-**증상**: 다음 패턴이 PARTIAL로 분류되지만 사실상 stub:
-```java
-public Array getArray(int i) throws SQLException {
-    SQLServerException.throwNotSupportedException(stmt.connection, stmt);
-    return null;  // unreachable
-}
-```
-
-마지막 statement가 `return null`이라 throw-only body 검사 fail. stubHelper 검사도 마지막이 throw가 아니라 통과 못함. 결과적으로 PARTIAL.
-
-**영향**: MSSQL 약 29건, MySQL 약 10건. 총 ~40건 / 4,480 = 0.9%.
-
-**우회**: 해당 패턴은 실제로 stub이지만 PARTIAL로 보수 분류. 보고서에서 명시.
+helper를 호출하고 `return null;`을 붙인 메서드가 spec-3까지는 PARTIAL로 나왔다. spec-4부터 stub으로 분류한다(§ 4.6).
 
 ### 6.3 RowSet 계열 제외
 
@@ -487,22 +503,22 @@ public Array getArray(int i) throws SQLException {
 | 한계 | 영향 (4,480 분류 중) | 비중 |
 |---|---|---|
 | Enum 미인식 | 3 | 0.07% |
-| Helper + literal return 패턴 | ~40 | 0.9% |
+| Helper + literal return 패턴 (spec-4에서 해결) | ~40 | 0.9% |
 | 기타 분류 모호 케이스 | ~20 | 0.45% |
 | **합계 (보수적)** | **~63** | **~1.4%** |
 
 → 당시(2026-05) 분류 정의 기준으로 분석기 정확도 약 98.6%. 분류 정의 자체가 실제와 맞는지는 2026-12-22 감사에서 다시 쟀다(§ 6.7, § 9).
 
-### 6.7 감사에서 남는 오판 유형 (spec-3)
+### 6.7 감사에서 남는 오판 유형 (spec-4)
 
-2026-12-22 감사(CUBRID ab164c88, § 9)에서 spec-3 규칙으로도 실제와 다르게 나오는 29개의 유형이다. 규칙으로 막아도 효과가 작아 알려진 한계로 둔다.
+2026-12-22 감사(CUBRID ab164c88, § 9)에서 spec-4 규칙으로도 실제와 다르게 나오는 27개의 유형이다. 규칙으로 막아도 효과가 작아 알려진 한계로 둔다.
 
 | 유형 | 도구 판정 | 감사 판정 | 개수와 예 |
 |---|---|---|---|
 | 핵심 인자를 버리는 오버로드 | 구현 | 미구현 | 6개: 생성 키 `executeUpdate(String,int[])` 등. `unusedParams`가 모두 표시한다 |
 | 쓰기 전용 필드 | 구현 | 미구현 | 4개: DataSource 계열 setLoginTimeout (저장하지만 아무도 읽지 않음) |
 | 빈 결과 반환, 출력만 함 | 구현 | 미구현 | 2개: getVersionColumns, XAResource.forget |
-| 규격이 허용하는 최소 동작 | 구현 | 미구현 (엄격 기준) | 9개: getClientInfo(), rowInserted 등 |
+| 규격이 허용하는 최소 동작 | 구현 | 미구현 (엄격 기준) | 7개: getClientInfo(), getPropertyInfo 등 |
 | 개념이 없는 DB의 완전한 최소 동작 | 스텁 | 구현 | 8개: getCatalog, setCatalog, getCatalogSeparator 등 |
 
 ---
@@ -583,7 +599,8 @@ public Array getArray(int i) throws SQLException {
 | Layer 1 — Spec 완전성 | JDK 26 reflection ground truth vs 우리 spec | **100% 일치** (34/34, 889/889) |
 | Layer 2 — Source Matching | 5드라이버 658 NOT_FOUND를 grep으로 cross-check | False NOT_FOUND **3 / 658 (0.46%)** |
 | Layer 3: Classification (2026-05) | 독립 분류기와 4,480쌍 비교 | 동의율 **87.1%**, 진짜 오류 ~40건 |
-| 감사 (2026-12-22) | CUBRID ab164c88의 889개 전수: 리플렉션, LLM 에이전트 5개의 블라인드 검토, 직접 판정 | 메서드 찾기 889/889 일치. MAIN 구현 여부 일치 spec-2 81.9%, spec-3 **96.8%** |
+| 감사 (2026-12-22) | CUBRID ab164c88의 889개 전수: 리플렉션, LLM 에이전트 5개의 블라인드 검토, 직접 판정 | 메서드 찾기 889/889 일치. MAIN 구현 여부 일치 spec-2 81.9%, spec-3 96.8%, spec-4 **97.1%** |
+| 드라이버 간 확인 (2026-12-30) | 5개 드라이버의 구현 판정 전체를 독립 스크립트 두 개로 확인: 호출을 따라가 정상으로 돌아올 길이 있는지, 로그·검사·잠금을 걷어 내고 남는 일이 있는지 | 스텁인데 구현으로 센 메서드 spec-3 45개, spec-4 **0개** |
 
 Layer 3과 예전에 적던 종합 정확도(~98.6%)는 그때의 분류 정의와 얼마나 일치하는지를 잰 수치였다. 2026-12-22 감사는 분류 정의가 실제 구현 여부와 맞는지를 쟀고, 그 결과로 spec-3 규칙을 정했다. 감사 자료와 재현 방법: [docs/audit/](audit/README.md).
 
@@ -611,12 +628,14 @@ Layer 3과 예전에 적던 종합 정확도(~98.6%)는 그때의 분류 정의�
 | 7 | JSON 직렬화 | `THROWS_SQLEXCEPTION` → `THROWS_SQL_EXCEPTION` 키 일관성 |
 | 8 | analyzeMethodBody | `validation_call(); return literal-default;` → RETURNS_DEFAULT |
 | 9 | isLiteralExpression | `return true`/`return 100`/`return "CUBRID"` 등 모든 리터럴을 default로 인정 |
-| 10 | (알려진 한계) | helper-call + literal return 패턴은 여전히 PARTIAL (보수적) |
+| 10 | (해결됨, 16번) | helper-call + literal return 패턴이 PARTIAL로 분류됨 |
 | 11 | (알려진 한계) | enum 후보 미인식 (MysqlType) |
 | 12 | analyzeMethodBody | spec-3: `fixedAnswer` 메서드의 상수 답 → CONSTANT_ANSWER (§ 4.8). Bug 9는 그 밖의 메서드에만 적용 |
 | 13 | detect | spec-3: 재정의하지 않은 JDK 기본 메서드를 JDK 선언으로 분류하고 `jdkDefault: true` 기록 (§ 4.9) |
 | 14 | 출력 | spec-3: 메서드마다 `level`, `jdkDefault`, `unusedParams` 기록 (§ 4.10) |
 | 15 | Profile | spec-3: 5개 프로파일 Wrapper 핀, CUBRID는 구현하는 인터페이스 20개 전부 핀 (§ 5.4) |
+| 16 | analyzeMethodBody | spec-4: 같은 스텁을 드라이버마다 다르게 세던 네 경우를 맞춤. 로그만 남기는 `if`(§ 4.4), 예외 helper 뒤의 return(§ 4.6), 잠금으로 감싼 본문(§ 4.11), 문장 3개 제한 폐지(§ 4.2) |
+| 17 | Profile | spec-4: MSSQL stubHelper 2개 추가 (§ 5.4) |
 
 ---
 
