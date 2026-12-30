@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.2.21"
-javaparser = "3.26.4"
+javaparser = "3.28.2"
 picocli = "4.7.6"
 jackson = "2.18.3"
 junit = "5.12.1"

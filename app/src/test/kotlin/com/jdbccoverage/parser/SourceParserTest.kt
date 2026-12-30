@@ -41,4 +41,35 @@ class SourceParserTest {
         assertThat(parser.getParseStats().failures).isEmpty()
         assertThat(units).hasSize(1)
     }
+
+    @Test
+    fun `parses syntax added after Java 21`() {
+        Files.writeString(
+            dir.resolve("Newer.java"),
+            """
+            import module java.base;
+
+            public class Newer extends Thread {
+                Newer(String name) {
+                    if (name.isEmpty()) throw new IllegalArgumentException();
+                    super(name);
+                }
+
+                static boolean isNumber(String text) {
+                    try {
+                        Integer.parseInt(text);
+                        return true;
+                    } catch (NumberFormatException _) {
+                        return false;
+                    }
+                }
+            }
+            """.trimIndent(),
+        )
+
+        val parser = SourceParser(listOf(dir))
+        parser.parseAll()
+
+        assertThat(parser.getParseStats().failures).isEmpty()
+    }
 }
