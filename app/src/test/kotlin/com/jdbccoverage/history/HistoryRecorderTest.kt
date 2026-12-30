@@ -79,6 +79,31 @@ class HistoryRecorderTest {
     }
 
     @Test
+    fun `same-day rerun keeps the changes the first run found`() {
+        val recorder = HistoryRecorder(dir)
+        recorder.record(report(ImplementationStatus.ThrowsUnsupported), LocalDate.parse("2026-07-05"))
+        recorder.record(report(ImplementationStatus.Delegates), LocalDate.parse("2026-07-06"))
+        val unchanged = recorder.record(report(ImplementationStatus.Delegates), LocalDate.parse("2026-07-06"))
+        val changedAgain = recorder.record(report(ImplementationStatus.FullyImplemented), LocalDate.parse("2026-07-06"))
+        val undone = recorder.record(report(ImplementationStatus.ThrowsUnsupported), LocalDate.parse("2026-07-06"))
+
+        assertThat(unchanged.changes.map { it.before to it.after }).containsExactly("THROWS_UNSUPPORTED" to "DELEGATES")
+        assertThat(changedAgain.changes.map { it.before to it.after })
+            .containsExactly("THROWS_UNSUPPORTED" to "FULLY_IMPLEMENTED")
+        assertThat(undone.changes).isEmpty()
+    }
+
+    @Test
+    fun `same-day rerun keeps the spec change mark`() {
+        val recorder = HistoryRecorder(dir)
+        recorder.record(report(ImplementationStatus.ThrowsUnsupported, specVersion = "spec-1"), LocalDate.parse("2026-07-05"))
+        recorder.record(report(ImplementationStatus.Delegates, specVersion = "spec-2"), LocalDate.parse("2026-07-06"))
+        val rerun = recorder.record(report(ImplementationStatus.Delegates, specVersion = "spec-2"), LocalDate.parse("2026-07-06"))
+
+        assertThat(rerun.specChanged).isTrue()
+    }
+
+    @Test
     fun `spec version mismatch records specChanged without deltas`() {
         val recorder = HistoryRecorder(dir)
         recorder.record(report(ImplementationStatus.ThrowsUnsupported, specVersion = "spec-1"), LocalDate.parse("2026-07-05"))
