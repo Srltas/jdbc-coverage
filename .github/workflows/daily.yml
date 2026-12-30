@@ -17,6 +17,10 @@ concurrency:
 jobs:
   coverage:
     runs-on: ubuntu-latest
+    env:
+      # History rows carry the local date. Scheduled runs start hours late, which
+      # crosses midnight in UTC but not in Korea.
+      TZ: Asia/Seoul
     steps:
       - name: Checkout checker
         uses: actions/checkout@v4
@@ -36,32 +40,35 @@ jobs:
         working-directory: checker
         run: ./gradlew :app:installDist
 
-      # 타 드라이버는 default 브랜치 최신을 추적한다. 스냅샷에 commit hash가
-      # 각인되므로 수치 변동의 원인(드라이버 변경)을 추적할 수 있다.
-      - name: Checkout drivers
-        run: |
-          git clone --depth 1 https://github.com/CUBRID/cubrid-jdbc.git drivers/cubrid-jdbc
-          git clone --depth 1 https://github.com/pgjdbc/pgjdbc.git drivers/pgjdbc
-          git clone --depth 1 https://github.com/mysql/mysql-connector-j.git drivers/mysql-connector-j
-          git clone --depth 1 https://github.com/mariadb-corporation/mariadb-connector-j.git drivers/mariadb-connector-j
-          git clone --depth 1 https://github.com/microsoft/mssql-jdbc.git drivers/mssql-jdbc
-
       - name: Checkout history (gh-pages)
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: site
 
-      # 소스 경로는 2026-05-21 검증 캠페인과 동일한 경로(수치 연속성).
-      # mysql은 멀티 모듈 루트를 통째로 넘기고 프로파일 핀에 의존한다.
-      - name: Analyze drivers
+      # Every driver is measured at the head of its default branch; the commit is
+      # stamped into the snapshot, so a change in the numbers can be traced to it.
+      # The source roots stay as they are for comparable numbers. MySQL is a
+      # multi-module repository, passed whole, and relies on its profile pins.
+      # A driver that fails is skipped so that the others are still recorded.
+      - name: Measure drivers
+        id: measure
         run: |
           CHECKER=checker/app/build/install/jdbc-coverage/bin/jdbc-coverage
-          "$CHECKER" analyze drivers/cubrid-jdbc/src/jdbc              -n "CUBRID JDBC"                --history site
-          "$CHECKER" analyze drivers/pgjdbc/pgjdbc/src/main/java       -n "PostgreSQL JDBC"            --history site
-          "$CHECKER" analyze drivers/mysql-connector-j                 -n "MySQL Connector/J"          --history site
-          "$CHECKER" analyze drivers/mariadb-connector-j/src/main/java -n "MariaDB Connector/J"        --history site
-          "$CHECKER" analyze drivers/mssql-jdbc/src/main/java          -n "Microsoft SQL Server JDBC"  --history site
+          measure() { # display name, GitHub repository, source root
+            dir="drivers/${2#*/}"
+            if git clone --depth 1 "https://github.com/$2.git" "$dir" &&
+              "$CHECKER" analyze "$dir/$3" -n "$1" --history site; then
+              return
+            fi
+            echo "::error::$1 was not measured"
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          }
+          measure "CUBRID JDBC"               CUBRID/cubrid-jdbc                      src/jdbc
+          measure "PostgreSQL JDBC"           pgjdbc/pgjdbc                           pgjdbc/src/main/java
+          measure "MySQL Connector/J"         mysql/mysql-connector-j                 .
+          measure "MariaDB Connector/J"       mariadb-corporation/mariadb-connector-j src/main/java
+          measure "Microsoft SQL Server JDBC" microsoft/mssql-jdbc                    src/main/java
 
       - name: Render dashboard
         run: checker/app/build/install/jdbc-coverage/bin/jdbc-coverage dashboard site -o site/index.html
@@ -72,5 +79,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "coverage: $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "coverage: $(date +%F)" || echo "nothing to commit"
           git push origin gh-pages
+
+      # Comes last, so that a failed driver is reported without holding back the others.
+      - name: Fail if a driver was not measured
+        if: steps.measure.outputs.failed == 'true'
+        run: exit 1
