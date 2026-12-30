@@ -7,8 +7,9 @@ Usage:
 <result.json> must come from `jdbc-coverage analyze ... -o json:<file>` run on the
 audited CUBRID commit (see README.md). The script prints:
 
-  * exact mismatches between each method's status and the audit's spec3_expected
-    column (skipped with --no-expected, for example when checking a spec-2 run),
+  * exact mismatches between each method's status and the audit's expected column for
+    the result's spec version, such as spec4_expected (skipped with --no-expected, for
+    example when checking a spec-2 run, which has no such column),
   * implemented-vs-not agreement with the audited labels (strict and lenient),
   * per-status precision and the list of disagreements.
 
@@ -63,7 +64,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("result")
     ap.add_argument("--tsv", default=str(DEFAULT_TSV))
-    ap.add_argument("--no-expected", action="store_true", help="skip the exact spec3_expected check")
+    ap.add_argument("--no-expected", action="store_true", help="skip the exact status check")
     args = ap.parse_args()
 
     audit = load_audit(args.tsv)
@@ -82,8 +83,9 @@ def main():
     keys = [k for k in audit if k in result]
     mismatches = []
     if not args.no_expected:
-        mismatches = [(k, audit[k]["spec3_expected"], result[k][0]) for k in keys if audit[k]["spec3_expected"] != result[k][0]]
-        print(f"\nexact status check against spec3_expected: {len(keys) - len(mismatches)}/{len(keys)} match")
+        column = report["specVersion"].replace("-", "") + "_expected"
+        mismatches = [(k, audit[k][column], result[k][0]) for k in keys if audit[k][column] != result[k][0]]
+        print(f"\nexact status check against {column}: {len(keys) - len(mismatches)}/{len(keys)} match")
         for (iface, method), want, got in mismatches:
             print(f"  MISMATCH {iface.split('.')[-1]}.{method}: expected {want}, got {got}")
 

@@ -5,7 +5,7 @@ jdbc-coverage가 메서드마다 내린 판정이 실제 구현과 맞는지, CU
 이 결과는 두 곳에 쓰입니다.
 
 - spec-3 분류 개편의 근거입니다. 설계는 `docs/superpowers/specs/2026-12-22-spec3-classification-design.md`에 있습니다.
-- spec-3 구현을 검증하는 기준입니다.
+- 판정 규칙을 바꿀 때마다 결과를 검증하는 기준입니다. spec-4까지 대조했습니다.
 
 | 파일 | 내용 |
 |---|---|
@@ -41,7 +41,7 @@ jdbc-coverage가 메서드마다 내린 판정이 실제 구현과 맞는지, CU
 | `interface`, `method` | 인터페이스 FQN과 matchKey (예: `executeUpdate(String,int[])`) |
 | `since`, `group` | 메서드가 추가된 JDBC 버전, 지표 그룹 (MAIN, PERIPHERAL, XA) |
 | `spec2_status` | 감사 시점에 도구(2.0.0, spec-2)가 낸 상태 |
-| `spec3_expected` | spec-3 설계 규칙으로 예상한 상태 |
+| `spec3_expected`, `spec4_expected` | 각 규칙 버전에서 나와야 하는 상태. 둘은 `ResultSet.rowInserted()`와 `rowUpdated()`만 다릅니다. |
 | `audit_label` | 최종 판정 |
 | `reviewer_label` | 검토자의 원래 라벨. 직접 판정한 메서드는 `-` |
 | `note` | 근거 한 줄. 줄 번호는 위 커밋 기준 |
@@ -81,35 +81,37 @@ jdbc-coverage가 메서드마다 내린 판정이 실제 구현과 맞는지, CU
 
 ## 결과
 
-| CUBRID MAIN 816 | spec-2 (도구 2.0.0) | spec-3 (설계 예상) | 감사 |
-|---|---:|---:|---:|
-| 구현율 | 55.8% | 70.7% | 69.5% (관대 70.8%) |
-| MAIN ≤4.2 구현율 | 58.6% | 72.9% | 71.6% (관대 72.8%) |
-| 메서드별 구현 여부 일치 | 81.9% | 96.8% | |
+| CUBRID MAIN 816 | spec-2 (도구 2.0.0) | spec-3 | spec-4 | 감사 |
+|---|---:|---:|---:|---:|
+| 구현율 | 55.8% | 70.7% | 70.5% | 69.5% (관대 70.8%) |
+| MAIN ≤4.2 구현율 | 58.6% | 72.9% | 72.7% | 71.6% (관대 72.8%) |
+| 메서드별 구현 여부 일치 | 81.9% | 96.8% | 97.1% | |
 
 상태별로 맞는 비율 (전체 889개, 엄격 기준):
 
-| 상태 | spec-2 | spec-3 예상 |
-|---|---:|---:|
-| THROWS_UNSUPPORTED | 140/140 | 156/156 |
-| NOT_FOUND | 138/151 | 119/119 |
-| CONSTANT_ANSWER | | 123/123 |
-| FULLY_IMPLEMENTED | 393/412 | 385/404 |
-| DELEGATES | 54/56 | 61/63 |
-| RETURNS_DEFAULT | 13/130 | 16/24 |
+| 상태 | spec-2 | spec-3 | spec-4 |
+|---|---:|---:|---:|
+| THROWS_UNSUPPORTED | 140/140 | 156/156 | 156/156 |
+| NOT_FOUND | 138/151 | 119/119 | 119/119 |
+| CONSTANT_ANSWER | | 123/123 | 123/123 |
+| FULLY_IMPLEMENTED | 393/412 | 385/404 | 385/402 |
+| DELEGATES | 54/56 | 61/63 | 61/63 |
+| RETURNS_DEFAULT | 13/130 | 16/24 | 18/26 |
 
 spec-2의 RETURNS_DEFAULT 130개 중 117개는 정당한 고정 답이나 완전한 최소 동작입니다. spec-3의 고정 답 규칙이 이 문제를 해결합니다.
 
-## spec-3에서도 남는 불일치 29개 (엄격 기준)
+spec-4는 `rowInserted()`와 `rowUpdated()`를 스텁으로 바로잡았습니다. 상태 검사 3개 뒤에 `false`를 돌려주는 메서드라, 그때까지는 문장 수 제한 때문에 구현으로 셌습니다.
 
-**구현으로 세지만 실제로는 미구현 21개**
+## spec-4에서도 남는 불일치 27개 (엄격 기준)
+
+**구현으로 세지만 실제로는 미구현 19개**
 
 - NAME_ONLY 6개: 생성 키 오버로드입니다. `unusedParams` 표시가 6개를 모두 잡습니다.
 - PLACEHOLDER 6개
   - DataSource 계열 setLoginTimeout 4개: 필드에 저장하지만 아무도 읽지 않습니다.
   - getVersionColumns: 늘 빈 결과를 돌려줍니다.
   - XAResource.forget: 디버그 출력만 합니다.
-- SPEC_MINIMAL 9개: getPropertyInfo, getClientInfo(), setClientInfo 2개, getClientInfoProperties, rowInserted, rowUpdated, XAResource.getTransactionTimeout, setTransactionTimeout
+- SPEC_MINIMAL 7개: getPropertyInfo, getClientInfo(), setClientInfo 2개, getClientInfoProperties, XAResource.getTransactionTimeout, setTransactionTimeout
 
 **스텁으로 세지만 실제로는 완전한 구현 8개**
 
@@ -145,7 +147,7 @@ spec-2의 RETURNS_DEFAULT 130개 중 117개는 정당한 고정 답이나 완전
 
 ## 검증에 쓰는 법
 
-spec-3 구현을 마친 뒤 감사한 커밋을 다시 분석해 대조합니다.
+판정 규칙을 바꾼 뒤 감사한 커밋을 다시 분석해 대조합니다. 스크립트는 결과의 규칙 버전에 맞는 열(예: `spec4_expected`)과 비교합니다. 새 규칙 버전에는 새 열이 필요합니다.
 
 ```bash
 git -C <cubrid-jdbc> checkout ab164c88af72cfd18a65b0640595bc3d270e0cfb
@@ -153,12 +155,12 @@ app/build/install/jdbc-coverage/bin/jdbc-coverage analyze <cubrid-jdbc>/src/jdbc
 python3 docs/audit/compare.py /tmp/cubrid.json
 ```
 
-- **기대 결과**: 정확 비교가 889/889로 맞아야 합니다. 그리고 MAIN의 엄격 기준 일치율이 96.8%여야 합니다.
-- **차이가 나면**: 구현 오류인지 예상 오류인지 가립니다. 예상 오류이면 `spec3_expected`를 고치고 그 이유를 커밋 메시지에 남깁니다.
+- **기대 결과**: 정확 비교가 889/889로 맞아야 합니다. 그리고 MAIN의 엄격 기준 일치율이 97.1%여야 합니다(spec-3은 96.8%).
+- **차이가 나면**: 구현 오류인지 예상 오류인지 가립니다. 예상 오류이면 그 버전의 열을 고치고 그 이유를 커밋 메시지에 남깁니다.
 - **spec-2 결과를 볼 때**: `--no-expected`를 붙이면 정확 비교를 건너뜁니다.
 
 ## 한계
 
 - 검토자는 LLM 에이전트이고, 메서드마다 한 명입니다. 도구와 검토자가 같은 판정을 낸 메서드는 다시 보지 않았습니다. 그래서 둘이 같은 방향으로 틀린 경우는 놓쳤을 수 있습니다.
 - FIXED_ANSWER, SPEC_MINIMAL, PLACEHOLDER의 경계는 판단에 기댑니다. 경계에 있는 메서드는 위 판정 규칙에 모두 적었습니다.
-- 한 드라이버의 한 커밋만 감사했고, 다른 드라이버는 감사하지 않았습니다. 실행해서 동작을 확인하지도 않았습니다.
+- 한 드라이버의 한 커밋만 감사했고, 다른 드라이버는 감사하지 않았습니다. 다른 드라이버는 스텁을 구현으로 세지 않는지만 2026-12-30에 스크립트로 확인했습니다(`docs/ANALYSIS_RULES.md` 9장). 실행해서 동작을 확인하지는 않았습니다.
