@@ -1,7 +1,7 @@
 {
   "driverName" : "PostgreSQL JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/pgjdbc/pgjdbc/src/main/java",
-  "analyzedAt" : "2026-12-31T00:56:08.680696654Z",
+  "analyzedAt" : "2027-01-01T01:17:09.589625771Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "org.postgresql.Driver",
@@ -11634,12 +11634,12 @@
         "displayName" : "Clob.position(String, long)",
         "matchKey" : "position(String,long)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pattern", "start" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11650,12 +11650,12 @@
         "displayName" : "Clob.position(Clob, long)",
         "matchKey" : "position(Clob,long)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pattern", "start" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11666,12 +11666,12 @@
         "displayName" : "Clob.setAsciiStream(long)",
         "matchKey" : "setAsciiStream(long)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11682,12 +11682,12 @@
         "displayName" : "Clob.setCharacterStream(long)",
         "matchKey" : "setCharacterStream(long)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11698,12 +11698,12 @@
         "displayName" : "Clob.setString(long, String)",
         "matchKey" : "setString(long,String)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos", "str" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11714,12 +11714,12 @@
         "displayName" : "Clob.setString(long, String, int, int)",
         "matchKey" : "setString(long,String,int,int)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos", "str", "offset", "len" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11762,12 +11762,12 @@
         "displayName" : "Clob.getCharacterStream(long, long)",
         "matchKey" : "getCharacterStream(long,long)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "org.postgresql.jdbc.PgClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos", "length" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11786,10 +11786,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 14,
-    "implemented" : 14,
-    "stub" : 0,
+    "implemented" : 7,
+    "stub" : 7,
     "notFound" : 0,
-    "coveragePercent" : 100.0
+    "coveragePercent" : 50.0
   }, {
     "interfaceName" : "java.sql.Array",
     "implementingClass" : "org.postgresql.jdbc.PgArray",
@@ -14534,22 +14534,22 @@
     "coveragePercent" : 100.0
   } ],
   "profileUsed" : "pgjdbc",
-  "specVersion" : "spec-3",
-  "toolVersion" : "2.1.0",
+  "specVersion" : "spec-4",
+  "toolVersion" : "2.2.0",
   "sourceCommit" : "f1ede1e830fed4601ad9010945707c1c0fc56d61",
   "totalMethods" : 816,
-  "totalImplemented" : 599,
-  "totalStub" : 189,
+  "totalImplemented" : 592,
+  "totalStub" : 196,
   "totalNotFound" : 28,
-  "overallCoveragePercent" : 73.40686274509804,
+  "overallCoveragePercent" : 72.54901960784314,
   "groupBreakdown" : {
     "MAIN" : {
       "group" : "MAIN",
       "total" : 816,
-      "implemented" : 599,
-      "stub" : 189,
+      "implemented" : 592,
+      "stub" : 196,
       "notFound" : 28,
-      "coveragePercent" : 73.40686274509804
+      "coveragePercent" : 72.54901960784314
     },
     "PERIPHERAL" : {
       "group" : "PERIPHERAL",
@@ -14578,24 +14578,24 @@
     },
     "V2_0" : {
       "total" : 166,
-      "implemented" : 153,
-      "stub" : 9,
+      "implemented" : 151,
+      "stub" : 11,
       "notFound" : 4,
-      "coveragePercent" : 92.16867469879519
+      "coveragePercent" : 90.96385542168674
     },
     "V3_0" : {
       "total" : 144,
-      "implemented" : 71,
-      "stub" : 70,
+      "implemented" : 67,
+      "stub" : 74,
       "notFound" : 3,
-      "coveragePercent" : 49.30555555555556
+      "coveragePercent" : 46.52777777777778
     },
     "V4_0" : {
       "total" : 145,
-      "implemented" : 67,
-      "stub" : 74,
+      "implemented" : 66,
+      "stub" : 75,
       "notFound" : 4,
-      "coveragePercent" : 46.206896551724135
+      "coveragePercent" : 45.51724137931035
     },
     "V4_1" : {
       "total" : 15,
@@ -14627,12 +14627,12 @@
     }
   },
   "statusDistribution" : {
-    "Fully Implemented" : 369,
+    "Fully Implemented" : 362,
     "Constant Answer" : 130,
     "Delegates" : 93,
     "Returns Default" : 25,
     "Partial" : 7,
-    "Throws Unsupported" : 164,
+    "Throws Unsupported" : 171,
     "Not Found" : 28
   },
   "cumulativeCoverage" : [ {
@@ -14643,37 +14643,37 @@
   }, {
     "version" : "V2_0",
     "total" : 447,
-    "implemented" : 426,
-    "coveragePercent" : 95.30201342281879
+    "implemented" : 424,
+    "coveragePercent" : 94.85458612975391
   }, {
     "version" : "V3_0",
     "total" : 591,
-    "implemented" : 497,
-    "coveragePercent" : 84.0947546531303
+    "implemented" : 491,
+    "coveragePercent" : 83.07952622673434
   }, {
     "version" : "V4_0",
     "total" : 736,
-    "implemented" : 564,
-    "coveragePercent" : 76.63043478260869
+    "implemented" : 557,
+    "coveragePercent" : 75.67934782608695
   }, {
     "version" : "V4_1",
     "total" : 751,
-    "implemented" : 577,
-    "coveragePercent" : 76.83089214380826
+    "implemented" : 570,
+    "coveragePercent" : 75.89880159786951
   }, {
     "version" : "V4_2",
     "total" : 776,
-    "implemented" : 586,
-    "coveragePercent" : 75.51546391752578
+    "implemented" : 579,
+    "coveragePercent" : 74.61340206185567
   }, {
     "version" : "V4_3",
     "total" : 808,
-    "implemented" : 591,
-    "coveragePercent" : 73.14356435643565
+    "implemented" : 584,
+    "coveragePercent" : 72.27722772277228
   }, {
     "version" : "V4_5",
     "total" : 816,
-    "implemented" : 599,
-    "coveragePercent" : 73.40686274509804
+    "implemented" : 592,
+    "coveragePercent" : 72.54901960784314
   } ]
 }

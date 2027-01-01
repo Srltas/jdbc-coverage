@@ -1,7 +1,7 @@
 {
   "driverName" : "MySQL Connector/J",
-  "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/mysql-connector-j",
-  "analyzedAt" : "2026-12-31T00:56:20.214751045Z",
+  "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/mysql-connector-j/.",
+  "analyzedAt" : "2027-01-01T01:17:23.775726340Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "com.mysql.cj.jdbc.Driver",
@@ -11417,12 +11417,12 @@
         "displayName" : "Blob.position(byte[], long)",
         "matchKey" : "position(byte[],long)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.mysql.cj.jdbc.Blob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pattern", "start" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Blob",
@@ -11553,10 +11553,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 12,
-    "implemented" : 12,
-    "stub" : 0,
+    "implemented" : 11,
+    "stub" : 1,
     "notFound" : 0,
-    "coveragePercent" : 100.0
+    "coveragePercent" : 91.66666666666666
   }, {
     "interfaceName" : "java.sql.Clob",
     "implementingClass" : "com.mysql.cj.jdbc.Clob",
@@ -12933,7 +12933,7 @@
         "displayName" : "PooledConnection.getConnection()",
         "matchKey" : "getConnection()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "DELEGATES",
       "implementingClass" : "com.mysql.cj.jdbc.MysqlPooledConnection",
       "sourceLocation" : null,
       "jdkDefault" : false,
@@ -14534,22 +14534,22 @@
     "coveragePercent" : 100.0
   } ],
   "profileUsed" : "mysql",
-  "specVersion" : "spec-3",
-  "toolVersion" : "2.1.0",
+  "specVersion" : "spec-4",
+  "toolVersion" : "2.2.0",
   "sourceCommit" : "fac9201148ebe3f84a5754cb86ebbacaf1cdce7f",
   "totalMethods" : 816,
-  "totalImplemented" : 726,
-  "totalStub" : 44,
+  "totalImplemented" : 725,
+  "totalStub" : 45,
   "totalNotFound" : 46,
-  "overallCoveragePercent" : 88.97058823529412,
+  "overallCoveragePercent" : 88.84803921568627,
   "groupBreakdown" : {
     "MAIN" : {
       "group" : "MAIN",
       "total" : 816,
-      "implemented" : 726,
-      "stub" : 44,
+      "implemented" : 725,
+      "stub" : 45,
       "notFound" : 46,
-      "coveragePercent" : 88.97058823529412
+      "coveragePercent" : 88.84803921568627
     },
     "PERIPHERAL" : {
       "group" : "PERIPHERAL",
@@ -14578,10 +14578,10 @@
     },
     "V2_0" : {
       "total" : 166,
-      "implemented" : 145,
-      "stub" : 7,
+      "implemented" : 144,
+      "stub" : 8,
       "notFound" : 14,
-      "coveragePercent" : 87.34939759036145
+      "coveragePercent" : 86.74698795180723
     },
     "V3_0" : {
       "total" : 144,
@@ -14627,12 +14627,12 @@
     }
   },
   "statusDistribution" : {
-    "Delegates" : 93,
-    "Fully Implemented" : 508,
+    "Delegates" : 94,
+    "Fully Implemented" : 507,
     "Constant Answer" : 114,
-    "Throws Unsupported" : 27,
+    "Throws Unsupported" : 28,
     "Returns Default" : 15,
-    "Partial" : 11,
+    "Partial" : 10,
     "Throws SQLException" : 2,
     "Not Found" : 46
   },
@@ -14644,37 +14644,37 @@
   }, {
     "version" : "V2_0",
     "total" : 447,
-    "implemented" : 419,
-    "coveragePercent" : 93.73601789709173
+    "implemented" : 418,
+    "coveragePercent" : 93.51230425055928
   }, {
     "version" : "V3_0",
     "total" : 591,
-    "implemented" : 548,
-    "coveragePercent" : 92.72419627749578
+    "implemented" : 547,
+    "coveragePercent" : 92.55499153976311
   }, {
     "version" : "V4_0",
     "total" : 736,
-    "implemented" : 676,
-    "coveragePercent" : 91.84782608695652
+    "implemented" : 675,
+    "coveragePercent" : 91.71195652173914
   }, {
     "version" : "V4_1",
     "total" : 751,
-    "implemented" : 689,
-    "coveragePercent" : 91.74434087882824
+    "implemented" : 688,
+    "coveragePercent" : 91.61118508655126
   }, {
     "version" : "V4_2",
     "total" : 776,
-    "implemented" : 714,
-    "coveragePercent" : 92.0103092783505
+    "implemented" : 713,
+    "coveragePercent" : 91.88144329896907
   }, {
     "version" : "V4_3",
     "total" : 808,
-    "implemented" : 719,
-    "coveragePercent" : 88.98514851485149
+    "implemented" : 718,
+    "coveragePercent" : 88.86138613861387
   }, {
     "version" : "V4_5",
     "total" : 816,
-    "implemented" : 726,
-    "coveragePercent" : 88.97058823529412
+    "implemented" : 725,
+    "coveragePercent" : 88.84803921568627
   } ]
 }

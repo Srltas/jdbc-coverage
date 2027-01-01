@@ -1,7 +1,7 @@
 {
   "driverName" : "Microsoft SQL Server JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/mssql-jdbc/src/main/java",
-  "analyzedAt" : "2026-12-31T00:56:31.660928426Z",
+  "analyzedAt" : "2027-01-01T01:17:38.767302064Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
@@ -47,7 +47,7 @@
         "displayName" : "Driver.getMajorVersion()",
         "matchKey" : "getMajorVersion()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "CONSTANT_ANSWER",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
       "sourceLocation" : null,
       "jdkDefault" : false,
@@ -63,7 +63,7 @@
         "displayName" : "Driver.getMinorVersion()",
         "matchKey" : "getMinorVersion()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "CONSTANT_ANSWER",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
       "sourceLocation" : null,
       "jdkDefault" : false,
@@ -95,7 +95,7 @@
         "displayName" : "Driver.jdbcCompliant()",
         "matchKey" : "jdbcCompliant()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "CONSTANT_ANSWER",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
       "sourceLocation" : null,
       "jdkDefault" : false,
@@ -296,12 +296,12 @@
         "displayName" : "Connection.isReadOnly()",
         "matchKey" : "isReadOnly()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -408,12 +408,12 @@
         "displayName" : "Connection.setReadOnly(boolean)",
         "matchKey" : "setReadOnly(boolean)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -712,12 +712,12 @@
         "displayName" : "Connection.createArrayOf(String, Object[])",
         "matchKey" : "createArrayOf(String,Object[])"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "typeName", "elements" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -792,12 +792,12 @@
         "displayName" : "Connection.createStruct(String, Object[])",
         "matchKey" : "createStruct(String,Object[])"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "typeName", "attributes" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -824,12 +824,12 @@
         "displayName" : "Connection.getClientInfo(String)",
         "matchKey" : "getClientInfo(String)"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -1000,12 +1000,12 @@
         "displayName" : "Connection.setShardingKey(ShardingKey)",
         "matchKey" : "setShardingKey(ShardingKey)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "shardingKey" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -1016,12 +1016,12 @@
         "displayName" : "Connection.setShardingKey(ShardingKey, ShardingKey)",
         "matchKey" : "setShardingKey(ShardingKey,ShardingKey)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "shardingKey", "superShardingKey" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -1032,12 +1032,12 @@
         "displayName" : "Connection.setShardingKeyIfValid(ShardingKey, int)",
         "matchKey" : "setShardingKeyIfValid(ShardingKey,int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "shardingKey", "timeout" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -1048,12 +1048,12 @@
         "displayName" : "Connection.setShardingKeyIfValid(ShardingKey, ShardingKey, int)",
         "matchKey" : "setShardingKeyIfValid(ShardingKey,ShardingKey,int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerConnection43",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "shardingKey", "superShardingKey", "timeout" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Connection",
@@ -1120,10 +1120,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 62,
-    "implemented" : 61,
-    "stub" : 1,
+    "implemented" : 52,
+    "stub" : 10,
     "notFound" : 0,
-    "coveragePercent" : 98.38709677419355
+    "coveragePercent" : 83.87096774193549
   }, {
     "interfaceName" : "java.sql.Statement",
     "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerStatement",
@@ -3219,12 +3219,12 @@
         "displayName" : "CallableStatement.getArray(int)",
         "matchKey" : "getArray(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterIndex" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -3299,12 +3299,12 @@
         "displayName" : "CallableStatement.getObject(int, Map)",
         "matchKey" : "getObject(int,Map)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterIndex", "map" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -3315,12 +3315,12 @@
         "displayName" : "CallableStatement.getRef(int)",
         "matchKey" : "getRef(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterIndex" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -3731,12 +3731,12 @@
         "displayName" : "CallableStatement.getURL(int)",
         "matchKey" : "getURL(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterIndex" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -3747,12 +3747,12 @@
         "displayName" : "CallableStatement.getURL(String)",
         "matchKey" : "getURL(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterName" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -4339,12 +4339,12 @@
         "displayName" : "CallableStatement.getRowId(int)",
         "matchKey" : "getRowId(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterIndex" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -4355,12 +4355,12 @@
         "displayName" : "CallableStatement.getRowId(String)",
         "matchKey" : "getRowId(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerCallableStatement",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "parameterName" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.CallableStatement",
@@ -4875,10 +4875,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 121,
-    "implemented" : 120,
-    "stub" : 1,
+    "implemented" : 113,
+    "stub" : 8,
     "notFound" : 0,
-    "coveragePercent" : 99.17355371900827
+    "coveragePercent" : 93.38842975206612
   }, {
     "interfaceName" : "java.sql.ResultSet",
     "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
@@ -4892,12 +4892,12 @@
         "displayName" : "ResultSet.clearWarnings()",
         "matchKey" : "clearWarnings()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5132,12 +5132,12 @@
         "displayName" : "ResultSet.getCursorName()",
         "matchKey" : "getCursorName()"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5484,12 +5484,12 @@
         "displayName" : "ResultSet.getUnicodeStream(int)",
         "matchKey" : "getUnicodeStream(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5500,12 +5500,12 @@
         "displayName" : "ResultSet.getUnicodeStream(String)",
         "matchKey" : "getUnicodeStream(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5516,12 +5516,12 @@
         "displayName" : "ResultSet.getWarnings()",
         "matchKey" : "getWarnings()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5660,12 +5660,12 @@
         "displayName" : "ResultSet.getArray(int)",
         "matchKey" : "getArray(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "i" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5676,12 +5676,12 @@
         "displayName" : "ResultSet.getArray(String)",
         "matchKey" : "getArray(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "colName" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5900,12 +5900,12 @@
         "displayName" : "ResultSet.getObject(int, Map)",
         "matchKey" : "getObject(int,Map)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5916,12 +5916,12 @@
         "displayName" : "ResultSet.getObject(String, Map)",
         "matchKey" : "getObject(String,Map)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "colName", "map" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5932,12 +5932,12 @@
         "displayName" : "ResultSet.getRef(int)",
         "matchKey" : "getRef(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "i" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -5948,12 +5948,12 @@
         "displayName" : "ResultSet.getRef(String)",
         "matchKey" : "getRef(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "colName" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -6268,12 +6268,12 @@
         "displayName" : "ResultSet.rowInserted()",
         "matchKey" : "rowInserted()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -6284,12 +6284,12 @@
         "displayName" : "ResultSet.rowUpdated()",
         "matchKey" : "rowUpdated()"
       },
-      "status" : "FULLY_IMPLEMENTED",
+      "status" : "RETURNS_DEFAULT",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
       "unusedParams" : [ ],
-      "level" : "IMPLEMENTED"
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -6956,12 +6956,12 @@
         "displayName" : "ResultSet.getURL(int)",
         "matchKey" : "getURL(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "columnIndex" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -6972,12 +6972,12 @@
         "displayName" : "ResultSet.getURL(String)",
         "matchKey" : "getURL(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "sColumn" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -7228,12 +7228,12 @@
         "displayName" : "ResultSet.getRowId(int)",
         "matchKey" : "getRowId(int)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "columnIndex" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -7244,12 +7244,12 @@
         "displayName" : "ResultSet.getRowId(String)",
         "matchKey" : "getRowId(String)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_SQL_EXCEPTION",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerResultSet",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "columnLabel" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.ResultSet",
@@ -7972,10 +7972,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 193,
-    "implemented" : 187,
-    "stub" : 6,
+    "implemented" : 170,
+    "stub" : 23,
     "notFound" : 0,
-    "coveragePercent" : 96.89119170984456
+    "coveragePercent" : 88.08290155440415
   }, {
     "interfaceName" : "java.sql.DatabaseMetaData",
     "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerDatabaseMetaData",
@@ -11529,12 +11529,12 @@
         "displayName" : "Blob.getBinaryStream(long, long)",
         "matchKey" : "getBinaryStream(long,long)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerBlob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos", "length" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Blob",
@@ -11553,10 +11553,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 12,
-    "implemented" : 12,
-    "stub" : 0,
+    "implemented" : 11,
+    "stub" : 1,
     "notFound" : 0,
-    "coveragePercent" : 100.0
+    "coveragePercent" : 91.66666666666666
   }, {
     "interfaceName" : "java.sql.Clob",
     "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerClob",
@@ -11762,12 +11762,12 @@
         "displayName" : "Clob.getCharacterStream(long, long)",
         "matchKey" : "getCharacterStream(long,long)"
       },
-      "status" : "PARTIAL",
+      "status" : "THROWS_UNSUPPORTED",
       "implementingClass" : "com.microsoft.sqlserver.jdbc.SQLServerClob",
       "sourceLocation" : null,
       "jdkDefault" : false,
-      "unusedParams" : [ "pos", "length" ],
-      "level" : "IMPLEMENTED"
+      "unusedParams" : [ ],
+      "level" : "STUB"
     }, {
       "specMethod" : {
         "interfaceName" : "java.sql.Clob",
@@ -11786,10 +11786,10 @@
       "level" : "IMPLEMENTED"
     } ],
     "total" : 14,
-    "implemented" : 14,
-    "stub" : 0,
+    "implemented" : 13,
+    "stub" : 1,
     "notFound" : 0,
-    "coveragePercent" : 100.0
+    "coveragePercent" : 92.85714285714286
   }, {
     "interfaceName" : "java.sql.Array",
     "implementingClass" : null,
@@ -14534,22 +14534,22 @@
     "coveragePercent" : 100.0
   } ],
   "profileUsed" : "mssql",
-  "specVersion" : "spec-3",
-  "toolVersion" : "2.1.0",
+  "specVersion" : "spec-4",
+  "toolVersion" : "2.2.0",
   "sourceCommit" : "bcec3d2d3dc104d20539de0b19a5898d9f4e530f",
   "totalMethods" : 816,
-  "totalImplemented" : 756,
-  "totalStub" : 20,
+  "totalImplemented" : 721,
+  "totalStub" : 55,
   "totalNotFound" : 40,
-  "overallCoveragePercent" : 92.64705882352942,
+  "overallCoveragePercent" : 88.3578431372549,
   "groupBreakdown" : {
     "MAIN" : {
       "group" : "MAIN",
       "total" : 816,
-      "implemented" : 756,
-      "stub" : 20,
+      "implemented" : 721,
+      "stub" : 55,
       "notFound" : 40,
-      "coveragePercent" : 92.64705882352942
+      "coveragePercent" : 88.3578431372549
     },
     "PERIPHERAL" : {
       "group" : "PERIPHERAL",
@@ -14571,31 +14571,31 @@
   "versionBreakdown" : {
     "V1_0" : {
       "total" : 281,
-      "implemented" : 279,
-      "stub" : 2,
+      "implemented" : 272,
+      "stub" : 9,
       "notFound" : 0,
-      "coveragePercent" : 99.28825622775801
+      "coveragePercent" : 96.79715302491103
     },
     "V2_0" : {
       "total" : 166,
-      "implemented" : 150,
-      "stub" : 2,
+      "implemented" : 139,
+      "stub" : 13,
       "notFound" : 14,
-      "coveragePercent" : 90.36144578313254
+      "coveragePercent" : 83.73493975903614
     },
     "V3_0" : {
       "total" : 144,
-      "implemented" : 135,
-      "stub" : 6,
+      "implemented" : 131,
+      "stub" : 10,
       "notFound" : 3,
-      "coveragePercent" : 93.75
+      "coveragePercent" : 90.97222222222221
     },
     "V4_0" : {
       "total" : 145,
-      "implemented" : 134,
-      "stub" : 6,
+      "implemented" : 125,
+      "stub" : 15,
       "notFound" : 5,
-      "coveragePercent" : 92.41379310344827
+      "coveragePercent" : 86.20689655172413
     },
     "V4_1" : {
       "total" : 15,
@@ -14613,10 +14613,10 @@
     },
     "V4_3" : {
       "total" : 32,
-      "implemented" : 11,
-      "stub" : 4,
+      "implemented" : 7,
+      "stub" : 8,
       "notFound" : 17,
-      "coveragePercent" : 34.375
+      "coveragePercent" : 21.875
     },
     "V4_5" : {
       "total" : 8,
@@ -14627,54 +14627,54 @@
     }
   },
   "statusDistribution" : {
-    "Fully Implemented" : 579,
-    "Partial" : 35,
-    "Throws Unsupported" : 7,
+    "Fully Implemented" : 569,
+    "Constant Answer" : 129,
+    "Returns Default" : 8,
+    "Partial" : 7,
+    "Throws Unsupported" : 13,
+    "Throws SQLException" : 34,
     "Delegates" : 16,
-    "Throws SQLException" : 12,
-    "Constant Answer" : 126,
-    "Returns Default" : 1,
     "Not Found" : 40
   },
   "cumulativeCoverage" : [ {
     "version" : "V1_0",
     "total" : 281,
-    "implemented" : 279,
-    "coveragePercent" : 99.28825622775801
+    "implemented" : 272,
+    "coveragePercent" : 96.79715302491103
   }, {
     "version" : "V2_0",
     "total" : 447,
-    "implemented" : 429,
-    "coveragePercent" : 95.9731543624161
+    "implemented" : 411,
+    "coveragePercent" : 91.94630872483222
   }, {
     "version" : "V3_0",
     "total" : 591,
-    "implemented" : 564,
-    "coveragePercent" : 95.43147208121827
+    "implemented" : 542,
+    "coveragePercent" : 91.70896785109983
   }, {
     "version" : "V4_0",
     "total" : 736,
-    "implemented" : 698,
-    "coveragePercent" : 94.83695652173914
+    "implemented" : 667,
+    "coveragePercent" : 90.625
   }, {
     "version" : "V4_1",
     "total" : 751,
-    "implemented" : 713,
-    "coveragePercent" : 94.94007989347537
+    "implemented" : 682,
+    "coveragePercent" : 90.81225033288948
   }, {
     "version" : "V4_2",
     "total" : 776,
-    "implemented" : 738,
-    "coveragePercent" : 95.10309278350515
+    "implemented" : 707,
+    "coveragePercent" : 91.1082474226804
   }, {
     "version" : "V4_3",
     "total" : 808,
-    "implemented" : 749,
-    "coveragePercent" : 92.69801980198021
+    "implemented" : 714,
+    "coveragePercent" : 88.36633663366337
   }, {
     "version" : "V4_5",
     "total" : 816,
-    "implemented" : 756,
-    "coveragePercent" : 92.64705882352942
+    "implemented" : 721,
+    "coveragePercent" : 88.3578431372549
   } ]
 }
