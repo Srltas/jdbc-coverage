@@ -1,7 +1,7 @@
 {
   "driverName" : "CUBRID JDBC",
   "sourcePath" : "/home/runner/work/jdbc-coverage/jdbc-coverage/drivers/cubrid-jdbc/src/jdbc",
-  "analyzedAt" : "2027-01-01T01:17:03.081660290Z",
+  "analyzedAt" : "2027-01-02T01:07:34.486828646Z",
   "interfaces" : [ {
     "interfaceName" : "java.sql.Driver",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDriver",
@@ -118,11 +118,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 100.0,
     "total" : 7,
     "implemented" : 7,
     "stub" : 0,
-    "notFound" : 0,
-    "coveragePercent" : 100.0
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.Connection",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDConnection",
@@ -1119,11 +1119,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 70.96774193548387,
     "total" : 62,
     "implemented" : 44,
     "stub" : 18,
-    "notFound" : 0,
-    "coveragePercent" : 70.96774193548387
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.Statement",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDStatement",
@@ -1992,11 +1992,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 72.22222222222221,
     "total" : 54,
     "implemented" : 39,
     "stub" : 15,
-    "notFound" : 0,
-    "coveragePercent" : 72.22222222222221
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.PreparedStatement",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDPreparedStatement",
@@ -2929,11 +2929,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 65.51724137931035,
     "total" : 58,
     "implemented" : 38,
     "stub" : 20,
-    "notFound" : 0,
-    "coveragePercent" : 65.51724137931035
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.CallableStatement",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDCallableStatement",
@@ -4874,11 +4874,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 70.24793388429752,
     "total" : 121,
     "implemented" : 85,
     "stub" : 36,
-    "notFound" : 0,
-    "coveragePercent" : 70.24793388429752
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.ResultSet",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDResultSet",
@@ -7971,11 +7971,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 65.28497409326425,
     "total" : 193,
     "implemented" : 126,
     "stub" : 67,
-    "notFound" : 0,
-    "coveragePercent" : 65.28497409326425
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.DatabaseMetaData",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDatabaseMetaData",
@@ -10812,11 +10812,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 94.91525423728814,
     "total" : 177,
     "implemented" : 168,
     "stub" : 9,
-    "notFound" : 0,
-    "coveragePercent" : 94.91525423728814
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.ResultSetMetaData",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDResultSetMetaData",
@@ -11157,11 +11157,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 76.19047619047619,
     "total" : 21,
     "implemented" : 16,
     "stub" : 5,
-    "notFound" : 0,
-    "coveragePercent" : 76.19047619047619
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.ParameterMetaData",
     "implementingClass" : null,
@@ -11310,11 +11310,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 9,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 9,
-    "coveragePercent" : 0.0
+    "notFound" : 9
   }, {
     "interfaceName" : "java.sql.Savepoint",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDSavepoint",
@@ -11351,11 +11351,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 100.0,
     "total" : 2,
     "implemented" : 2,
     "stub" : 0,
-    "notFound" : 0,
-    "coveragePercent" : 100.0
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.Blob",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDBlob",
@@ -11552,11 +11552,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 75.0,
     "total" : 12,
     "implemented" : 9,
     "stub" : 3,
-    "notFound" : 0,
-    "coveragePercent" : 75.0
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.Clob",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDClob",
@@ -11785,11 +11785,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 78.57142857142857,
     "total" : 14,
     "implemented" : 11,
     "stub" : 3,
-    "notFound" : 0,
-    "coveragePercent" : 78.57142857142857
+    "notFound" : 0
   }, {
     "interfaceName" : "java.sql.Array",
     "implementingClass" : null,
@@ -11986,11 +11986,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 12,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 12,
-    "coveragePercent" : 0.0
+    "notFound" : 12
   }, {
     "interfaceName" : "java.sql.Struct",
     "implementingClass" : null,
@@ -12043,11 +12043,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 3,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 3,
-    "coveragePercent" : 0.0
+    "notFound" : 3
   }, {
     "interfaceName" : "java.sql.Ref",
     "implementingClass" : null,
@@ -12116,11 +12116,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 4,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 4,
-    "coveragePercent" : 0.0
+    "notFound" : 4
   }, {
     "interfaceName" : "java.sql.RowId",
     "implementingClass" : null,
@@ -12189,11 +12189,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 4,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 4,
-    "coveragePercent" : 0.0
+    "notFound" : 4
   }, {
     "interfaceName" : "java.sql.SQLXML",
     "implementingClass" : null,
@@ -12358,11 +12358,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 10,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 10,
-    "coveragePercent" : 0.0
+    "notFound" : 10
   }, {
     "interfaceName" : "java.sql.Wrapper",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDConnection",
@@ -12399,11 +12399,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 100.0,
     "total" : 2,
     "implemented" : 2,
     "stub" : 0,
-    "notFound" : 0,
-    "coveragePercent" : 100.0
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.CommonDataSource",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDataSource",
@@ -12504,11 +12504,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
+    "coveragePercent" : 83.33333333333334,
     "total" : 6,
     "implemented" : 5,
     "stub" : 1,
-    "notFound" : 0,
-    "coveragePercent" : 83.33333333333334
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.DataSource",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDDataSource",
@@ -12625,11 +12625,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
+    "coveragePercent" : 85.71428571428571,
     "total" : 7,
     "implemented" : 6,
     "stub" : 1,
-    "notFound" : 0,
-    "coveragePercent" : 85.71428571428571
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.ConnectionPoolDataSource",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDConnectionPoolDataSource",
@@ -12746,11 +12746,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
+    "coveragePercent" : 85.71428571428571,
     "total" : 7,
     "implemented" : 6,
     "stub" : 1,
-    "notFound" : 0,
-    "coveragePercent" : 85.71428571428571
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.XADataSource",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDXADataSource",
@@ -12867,11 +12867,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
+    "coveragePercent" : 85.71428571428571,
     "total" : 7,
     "implemented" : 6,
     "stub" : 1,
-    "notFound" : 0,
-    "coveragePercent" : 85.71428571428571
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.PooledConnection",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDPooledConnection",
@@ -12972,11 +12972,11 @@
       "unusedParams" : [ ],
       "level" : "STUB"
     } ],
+    "coveragePercent" : 66.66666666666666,
     "total" : 6,
     "implemented" : 4,
     "stub" : 2,
-    "notFound" : 0,
-    "coveragePercent" : 66.66666666666666
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.XAConnection",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDXAConnection",
@@ -12997,11 +12997,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 100.0,
     "total" : 1,
     "implemented" : 1,
     "stub" : 0,
-    "notFound" : 0,
-    "coveragePercent" : 100.0
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.sql.PooledConnectionBuilder",
     "implementingClass" : null,
@@ -13086,11 +13086,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 5,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 5,
-    "coveragePercent" : 0.0
+    "notFound" : 5
   }, {
     "interfaceName" : "javax.sql.XAConnectionBuilder",
     "implementingClass" : null,
@@ -13175,11 +13175,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 5,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 5,
-    "coveragePercent" : 0.0
+    "notFound" : 5
   }, {
     "interfaceName" : "java.sql.ConnectionBuilder",
     "implementingClass" : null,
@@ -13264,11 +13264,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 5,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 5,
-    "coveragePercent" : 0.0
+    "notFound" : 5
   }, {
     "interfaceName" : "java.sql.ShardingKeyBuilder",
     "implementingClass" : null,
@@ -13305,11 +13305,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 2,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 2,
-    "coveragePercent" : 0.0
+    "notFound" : 2
   }, {
     "interfaceName" : "java.sql.SQLInput",
     "implementingClass" : null,
@@ -13762,11 +13762,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 28,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 28,
-    "coveragePercent" : 0.0
+    "notFound" : 28
   }, {
     "interfaceName" : "java.sql.SQLOutput",
     "implementingClass" : null,
@@ -14219,11 +14219,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 28,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 28,
-    "coveragePercent" : 0.0
+    "notFound" : 28
   }, {
     "interfaceName" : "java.sql.SQLType",
     "implementingClass" : null,
@@ -14276,11 +14276,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 3,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 3,
-    "coveragePercent" : 0.0
+    "notFound" : 3
   }, {
     "interfaceName" : "java.sql.DriverAction",
     "implementingClass" : null,
@@ -14301,11 +14301,11 @@
       "unusedParams" : [ ],
       "level" : "NOT_FOUND"
     } ],
+    "coveragePercent" : 0.0,
     "total" : 1,
     "implemented" : 0,
     "stub" : 0,
-    "notFound" : 1,
-    "coveragePercent" : 0.0
+    "notFound" : 1
   }, {
     "interfaceName" : "javax.transaction.xa.XAResource",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDXAResource",
@@ -14470,11 +14470,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 100.0,
     "total" : 10,
     "implemented" : 10,
     "stub" : 0,
-    "notFound" : 0,
-    "coveragePercent" : 100.0
+    "notFound" : 0
   }, {
     "interfaceName" : "javax.transaction.xa.Xid",
     "implementingClass" : "cubrid.jdbc.driver.CUBRIDXid",
@@ -14527,11 +14527,11 @@
       "unusedParams" : [ ],
       "level" : "IMPLEMENTED"
     } ],
+    "coveragePercent" : 100.0,
     "total" : 3,
     "implemented" : 3,
     "stub" : 0,
-    "notFound" : 0,
-    "coveragePercent" : 100.0
+    "notFound" : 0
   } ],
   "profileUsed" : "cubrid",
   "specVersion" : "spec-4",
